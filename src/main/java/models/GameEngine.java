@@ -1,5 +1,9 @@
 package main.java.models;
 
+import javax.swing.*;
+import java.awt.*;
+import java.awt.event.*;
+
 public class GameEngine {
     private Player activePlayer;
     private int currentLevel;
@@ -7,13 +11,14 @@ public class GameEngine {
     private Zombie[] activeZombies;
     private long levelStartTime;
     private boolean isGameOver;
-    private Statistics statistics;
     private Level[] levelList;
     private int remainingHP;
+    private int errorCount;
     
-    GameEngine(){}
+    public GameEngine(){}
     
-    public void startGame(){
+    public static void startGame(Timer timer){
+        timer.start();
         //reqires the rest of everything to fuction
     }
 
@@ -50,5 +55,19 @@ public class GameEngine {
 
     public void changeHP(int health){
         remainingHP = health;
+    }
+    
+    public static int calculateCurrentWPM(int timerValue, String text){
+        return text.length()*12/timerValue;
+    }
+
+    public float calcualteAccuracy(char[] correct, char[] input){
+        errorCount = 0;
+        for (int i = 0; i < input.length; i++) {
+            if (input[i] != correct[i]){
+                errorCount += 1;
+            }
+        }
+        return (((float)input.length - (float)errorCount) / (float)input.length) * 100;
     }
 }
