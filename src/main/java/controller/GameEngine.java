@@ -1,5 +1,6 @@
 package main.java.controller;
 
+import main.java.models.*;
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.*;
