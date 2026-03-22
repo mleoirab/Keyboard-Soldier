@@ -1,0 +1,173 @@
+import javax.swing.JLabel;
+import javax.swing.JPanel;
+import javax.swing.JPasswordField;
+import javax.swing.JTextField;
+import javax.swing.ButtonGroup;
+import javax.swing.JButton;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import javax.swing.JRadioButton;
+
+import java.util.Random;
+
+
+public class CreateAccount extends JPanel implements ActionListener{
+    private JLabel userLabel;
+    private JLabel passwordLabel;
+    private JTextField userText;
+    private JTextField passwordText;
+    private JButton loginButton;
+    private JButton createAccountButton;
+    private JLabel enterInfo;
+    private JRadioButton studentBtn;
+    private JRadioButton parentBtn;
+    private JLabel selectAccount;
+    private JLabel enterCodeLabel;
+    private JTextField enterCodeText;
+    private JButton createAccount;
+    private ScreenManager app;
+    private JTextField enterValidationText;
+    private JLabel enterValidationLabel;
+    private JLabel codeText;
+    private String code;
+    private JLabel accountExistsText;
+    private String username;
+    private String password;
+   
+    
+    public CreateAccount(ScreenManager app){
+        this.app=app;
+
+        setLayout(null);
+
+        enterInfo = new JLabel("Enter a Username and Password");
+        enterInfo.setBounds(10,0,80,25);
+        add(enterInfo);
+
+        userLabel = new JLabel("Username:");
+        userLabel.setBounds(10,20,80,25);
+        add(userLabel);
+        
+        userText = new JTextField();
+        userText.setBounds(100,20,165, 25);
+        add(userText);
+
+        passwordLabel = new JLabel("Password:");
+        passwordLabel.setBounds(10,50,80,25);
+        add(passwordLabel);
+
+        passwordText = new JTextField();
+        passwordText.setBounds(100,50,165,25);
+        add(passwordText);
+
+        selectAccount = new JLabel("Are You a Student or a Parent/Teacher?");
+        selectAccount.setBounds(10,70,165,25);
+        add(selectAccount);
+
+        studentBtn = new JRadioButton("Student");
+        parentBtn = new JRadioButton("Parent");
+
+        ButtonGroup group = new ButtonGroup();
+        group.add(studentBtn);
+        group.add(parentBtn);
+
+        studentBtn.setBounds(10,90,100,25);
+        parentBtn.setBounds(10,120,100,25);
+
+        add(studentBtn);
+        add(parentBtn);
+
+        //set visible in the if statement
+        enterCodeLabel = new JLabel("Enter your parent's account code to link the accounts");
+        enterCodeLabel.setBounds(10,140,300,25);
+        enterCodeLabel.setVisible(false);
+        add(enterCodeLabel);
+
+        enterCodeText = new JTextField();
+        enterCodeText.setBounds(10,160,165,25);
+        enterCodeText.setVisible(false);
+        add(enterCodeText);
+
+        enterValidationLabel = new JLabel("Security Question: What's your mother's maden name?");
+        enterValidationLabel.setBounds(10,140,500,25);
+        enterValidationLabel.setVisible(false);
+        add(enterValidationLabel);
+
+        enterValidationText = new JTextField();
+        enterValidationText.setBounds(10,160,500,25);
+        enterValidationText.setVisible(false);
+        add(enterValidationText);
+
+        //generate a code
+        code = generateCode();
+
+        codeText = new JLabel(code);
+        codeText.setBounds(10,180,500,25);
+        codeText.setVisible(false);
+        add(codeText);
+
+        accountExistsText = new JLabel("Username Already Exists! Choose a new username");
+        accountExistsText.setBounds(10,320,200,25);
+        accountExistsText.setVisible(false);
+        add(accountExistsText);
+
+        createAccount = new JButton("Create Account");
+        createAccount.setBounds(10, 300,200,25);
+        add(createAccount);
+
+        studentBtn.addActionListener(e -> {
+            enterCodeLabel.setVisible(true);
+            enterCodeText.setVisible(true);
+            enterValidationLabel.setVisible(false);
+            enterValidationText.setVisible(false);
+            codeText.setVisible(false);
+            revalidate();
+            repaint();
+        });
+
+        parentBtn.addActionListener(e -> {
+            enterCodeLabel.setVisible(false);
+            enterCodeText.setVisible(false);
+            enterValidationLabel.setVisible(true);
+            enterValidationText.setVisible(true);
+            codeText.setVisible(true);
+            revalidate();
+            repaint();
+        });
+
+        createAccount.addActionListener(e -> {
+            //if everything works then return to login screen
+            //right now it will just send you back to the login screen regardless
+            //accountExistsText.setVisible(true);
+
+            //create an account with these paramaters for user and password
+            username = userText.getText();
+            password = passwordText.getText();
+
+            //if it's a student
+            if(studentBtn.isSelected()){
+                //add a student to the database with those paramaters
+            }
+            else{
+                //add a student to the database with those paramaters
+            }
+            app.showScreen(ScreenManager.LOGIN);
+        });
+
+
+        setVisible(true);
+    }
+
+    public String generateCode(){
+            String characters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+            Random random = new Random();
+            String code = "";
+
+            for (int i = 0; i < 4; i++) {
+                int index = random.nextInt(characters.length());
+                code += characters.charAt(index);
+            }       
+
+            return code;
+        }
+}
