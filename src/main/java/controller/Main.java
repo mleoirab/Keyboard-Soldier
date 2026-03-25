@@ -1,3 +1,5 @@
+package main.java.controller;
+
 import javax.swing.SwingUtilities;
 
 public class Main {

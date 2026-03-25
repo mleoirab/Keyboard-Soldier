@@ -1,3 +1,5 @@
+package main.java.screens;
+
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JPasswordField;
@@ -5,6 +7,7 @@ import javax.swing.JTextField;
 import javax.swing.JButton;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import main.java.controller.ScreenManager;
 
 
 public class Login extends JPanel implements ActionListener{

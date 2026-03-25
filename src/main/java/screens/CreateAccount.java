@@ -1,3 +1,5 @@
+package main.java.screens;
+
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JPasswordField;
@@ -7,6 +9,7 @@ import javax.swing.JButton;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import javax.swing.JRadioButton;
+import main.java.controller.ScreenManager;
 
 import java.util.Random;
 
@@ -170,4 +173,9 @@ public class CreateAccount extends JPanel implements ActionListener{
 
             return code;
         }
+
+    @Override
+    public void actionPerformed(ActionEvent e) {
+        // Fill this function, the class cannot implement actionlistener without it.
+    }
 }
