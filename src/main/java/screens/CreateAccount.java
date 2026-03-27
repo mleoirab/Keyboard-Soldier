@@ -1,3 +1,8 @@
+package screens;
+
+import java.io.FileNotFoundException;
+import java.io.FileReader;
+
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JPasswordField;
@@ -36,6 +41,12 @@ public class CreateAccount extends JPanel implements ActionListener{
    
     
     public CreateAccount(ScreenManager app){
+        try{
+            FileReader reader = new FileReader("src/main/resources/data/players.json");
+        }
+        catch(FileNotFoundException e){
+            e.printStackTrace();
+        }
         this.app=app;
 
         setLayout(null);
@@ -61,7 +72,7 @@ public class CreateAccount extends JPanel implements ActionListener{
         add(passwordText);
 
         selectAccount = new JLabel("Are You a Student or a Parent/Teacher?");
-        selectAccount.setBounds(10,70,165,25);
+        selectAccount.setBounds(10,70,300,25);
         add(selectAccount);
 
         studentBtn = new JRadioButton("Student");
@@ -170,4 +181,10 @@ public class CreateAccount extends JPanel implements ActionListener{
 
             return code;
         }
+
+    @Override
+    public void actionPerformed(ActionEvent e) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'actionPerformed'");
+    }
 }

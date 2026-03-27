@@ -1,4 +1,4 @@
-package main.java.models;
+package models;
 /**
  * Player class handles all the actions and details related to the user playing the game
  * @author Fatima Bala

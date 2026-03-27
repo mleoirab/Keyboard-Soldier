@@ -1,4 +1,6 @@
+package controller;
 import javax.swing.SwingUtilities;
+import screens.ScreenManager;
 
 public class Main {
     

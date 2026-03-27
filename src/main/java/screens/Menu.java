@@ -1,3 +1,5 @@
+package screens;
+
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JPasswordField;
@@ -69,13 +71,13 @@ public class Menu extends JPanel implements ActionListener{
            app.showScreen(ScreenManager.LOGIN);
         }
         else if(e.getSource() == highScores){
-            //app.showScreen(ScreenManager.HIGH_SCORE);
+            app.showScreen(ScreenManager.LEADERBOARD);
         }
         else if(e.getSource() == tutorial){
             //app.showScreen(ScreenManager.TUTORIAL);
         }
         else if(e.getSource() == controls){
-            //app.showScreen(ScreenManager.CONTROLS);
+            app.showScreen(ScreenManager.PARENTAL);
         }
         else if(e.getSource() == exit){
             System.exit(0);
