@@ -1,5 +1,7 @@
 package main.java.models;
 
+import main.java.controller.GameEngine;
+
 public class Statistics {
     private float currentWPM;
     private float currentAccuracy;
