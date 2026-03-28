@@ -2,7 +2,7 @@ package tests.java.controller;
 
 import javax.swing.*;
 
-import main.java.models.GameEngine;
+import main.java.controller.GameEngine;
 
 import java.awt.*;
 import java.awt.event.*;

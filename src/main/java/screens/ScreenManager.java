@@ -1,8 +1,9 @@
-package screens;
+package main.java.controller;
 
 import javax.swing.JFrame;
 import javax.swing.JPanel;
 import java.awt.CardLayout;
+import main.java.screens.*;
 
 //class layout taken from this AI conversation: https://claude.ai/share/7d7e69b6-1746-42e0-8abe-be60baf1f664
 public class ScreenManager extends JFrame{
@@ -36,7 +37,7 @@ public class ScreenManager extends JFrame{
         setVisible(true);
 
         //screen that opens when you boot up the game
-        showScreen(MENU);
+        showScreen(LOGIN);
     }
 
     public void showScreen(String screenName){

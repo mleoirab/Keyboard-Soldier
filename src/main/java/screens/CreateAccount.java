@@ -1,7 +1,4 @@
-package screens;
-
-import java.io.FileNotFoundException;
-import java.io.FileReader;
+package main.java.screens;
 
 import javax.swing.JLabel;
 import javax.swing.JPanel;
@@ -12,6 +9,7 @@ import javax.swing.JButton;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import javax.swing.JRadioButton;
+import main.java.controller.ScreenManager;
 
 import java.util.Random;
 
@@ -41,12 +39,6 @@ public class CreateAccount extends JPanel implements ActionListener{
    
     
     public CreateAccount(ScreenManager app){
-        try{
-            FileReader reader = new FileReader("src/main/resources/data/players.json");
-        }
-        catch(FileNotFoundException e){
-            e.printStackTrace();
-        }
         this.app=app;
 
         setLayout(null);
@@ -184,7 +176,6 @@ public class CreateAccount extends JPanel implements ActionListener{
 
     @Override
     public void actionPerformed(ActionEvent e) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'actionPerformed'");
+        // Fill this function, the class cannot implement actionlistener without it.
     }
 }
