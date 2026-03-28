@@ -1,4 +1,4 @@
-package screens;
+package main.java.screens;
 
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
@@ -6,6 +6,7 @@ import java.awt.event.ActionListener;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JButton;
+import main.java.controller.ScreenManager;
 
 public class Shop extends JPanel implements ActionListener {
     private ScreenManager app;

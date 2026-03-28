@@ -1,4 +1,4 @@
-package screens;
+package main.java.screens;
 
 import javax.swing.JLabel;
 import javax.swing.JPanel;
@@ -8,6 +8,7 @@ import javax.swing.JButton;
 import java.awt.Button;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import main.java.controller.ScreenManager;
 
 public class ParentalControls extends JPanel implements ActionListener {
     private ScreenManager app;

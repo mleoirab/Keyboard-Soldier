@@ -2,6 +2,7 @@ package main.java.models;
 
 import java.util.ArrayList;
 import java.util.List;
+import main.java.controller.GameEngine;
 
 public class Leaderboard {
     private List<ScoreObj> highScores;
