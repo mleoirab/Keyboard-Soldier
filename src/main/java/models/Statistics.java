@@ -9,6 +9,7 @@ public class Statistics {
     private float peakWPM;
     private int score;
     private GameEngine gameEngine;
+    
 
     public Statistics(GameEngine gameEngine) {
         this.gameEngine = gameEngine;

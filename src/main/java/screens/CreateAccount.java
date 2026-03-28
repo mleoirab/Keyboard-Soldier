@@ -64,7 +64,7 @@ public class CreateAccount extends JPanel implements ActionListener{
         add(passwordText);
 
         selectAccount = new JLabel("Are You a Student or a Parent/Teacher?");
-        selectAccount.setBounds(10,70,165,25);
+        selectAccount.setBounds(10,70,300,25);
         add(selectAccount);
 
         studentBtn = new JRadioButton("Student");

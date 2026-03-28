@@ -16,7 +16,7 @@ public class ScreenManager extends JFrame{
     public static final String PLAYER = "PLAYER";
     public static final String PARENTAL = "PARENTAL";
     public static final String GAME = "GAME";
-    public static final String HIGH_SCORE = "HIGH_SCORE";
+    public static final String LEADERBOARD = "LEADERBOARD";
     public static final String SHOP = "SHOP";
     public static final String CREATE_ACCOUNT = "CREATE_ACCOUNT";
 
@@ -25,9 +25,11 @@ public class ScreenManager extends JFrame{
         screenContainer = new JPanel(cardLayout);
 
         //adds all the screens we have
-        screenContainer.add(new Login(this), LOGIN);
         screenContainer.add(new Menu(this), MENU);
+        screenContainer.add(new Login(this), LOGIN);
         screenContainer.add(new CreateAccount(this), CREATE_ACCOUNT);
+        screenContainer.add(new Leaderboard(this), LEADERBOARD);
+        screenContainer.add(new ParentalControls(this), PARENTAL);
 
         add(screenContainer);
         setSize(800,600);
@@ -35,7 +37,7 @@ public class ScreenManager extends JFrame{
         setVisible(true);
 
         //screen that opens when you boot up the game
-        showScreen(LOGIN);
+        showScreen(MENU);
     }
 
     public void showScreen(String screenName){

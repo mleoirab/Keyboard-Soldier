@@ -66,8 +66,7 @@ public class Login extends JPanel implements ActionListener{
             System.out.println(user + password);
         }
         else if(e.getSource() == createAccountButton){
-            System.out.println("go to create acc screen");
-            //app.showScreen(GameApp.CREATE_ACCOUNT);
+            app.showScreen(ScreenManager.CREATE_ACCOUNT);
         }
         
 
