@@ -1,4 +1,4 @@
-package main.java.screens;
+package screens;
 
 import javax.swing.JLabel;
 import javax.swing.JPanel;
@@ -9,7 +9,9 @@ import javax.swing.JButton;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import javax.swing.JRadioButton;
-import main.java.controller.ScreenManager;
+import controller.ScreenManager;
+import models.PlayerDatabase;
+import models.Player;
 
 import java.util.Random;
 
@@ -147,13 +149,29 @@ public class CreateAccount extends JPanel implements ActionListener{
             username = userText.getText();
             password = passwordText.getText();
 
-            //if it's a student
+            //check if player username exists
+            if(PlayerDatabase.findPlayer(username) !=null){
+                accountExistsText.setVisible(true);
+                revalidate();
+                repaint();
+                return;
+            }
+
+
+            String ID;
+            Player player;
+
             if(studentBtn.isSelected()){
                 //add a student to the database with those paramaters
+                ID = codeText.getText();
+                player = new Player(username,password,ID,Player.Role.CHILD);
             }
             else{
                 //add a student to the database with those paramaters
+                ID = code;
+                player = new Player(username,password,ID,Player.Role.PARENT);
             }
+            PlayerDatabase.addPlayer(player);
             app.showScreen(ScreenManager.LOGIN);
         });
 

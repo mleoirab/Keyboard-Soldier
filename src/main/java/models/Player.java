@@ -1,11 +1,11 @@
-package main.java.models;
+package models;
 /**
  * Player class handles all the actions and details related to the user playing the game
  * @author Fatima Bala
  * @version 1.0
  * 
  */
-public abstract class Player {
+public class Player {
     /** The type of the player 
      * Allows us to to differentiate between parent and child player for granted access
      */

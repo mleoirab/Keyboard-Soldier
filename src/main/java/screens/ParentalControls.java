@@ -1,4 +1,4 @@
-package main.java.screens;
+package screens;
 
 import javax.swing.JLabel;
 import javax.swing.JPanel;
@@ -8,7 +8,9 @@ import javax.swing.JButton;
 import java.awt.Button;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import main.java.controller.ScreenManager;
+import controller.ScreenManager;
+import models.Player;
+import models.PlayerDatabase;
 
 public class ParentalControls extends JPanel implements ActionListener {
     private ScreenManager app;
@@ -24,6 +26,11 @@ public class ParentalControls extends JPanel implements ActionListener {
     private JLabel studentUserLabel;
     private JTextField studentUserText;
     private JButton acceptChange;
+
+    private String username;
+    private Player player;
+    private String newPassword;
+
     //0, nothing has happened, 1, in reset password, 2 in reset statistics
      private int flag;
 
@@ -102,6 +109,9 @@ public class ParentalControls extends JPanel implements ActionListener {
         acceptChange.addActionListener(e -> {
             if(flag == 1){
                 //reset student's password
+                player = PlayerDatabase.findPlayer(username);
+                newPassword = studentUserText.getText();
+                player.changePassword(newPassword);
             }
             else if(flag == 2){
                 //reset student's statistics
