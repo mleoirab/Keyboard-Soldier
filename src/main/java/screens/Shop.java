@@ -42,7 +42,7 @@ public class Shop extends JPanel implements ActionListener {
         }
         if(e.getSource()==exit){
             //goes back to gameplay/game over screen, will be implemented when it gets adde
-            //app.showScreen(ScreenManager.MENU);
+            app.showScreen(ScreenManager.MENU);
         }
     }
     

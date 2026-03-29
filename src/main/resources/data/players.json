@@ -1,13 +1,13 @@
 [
   {
     "username": "john_doe",
-    "password": "password123",
+    "password": "1234",
     "parentalID": "123456789",
     "role": "PARENT"
   },
   {
     "username": "michael_smith",
-    "password": "anotherpassword",
+    "password": "newpwd",
     "parentalID": "123456789",
     "role": "CHILD"
   },
