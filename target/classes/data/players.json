@@ -1,0 +1,26 @@
+[
+  {
+    "username": "john_doe",
+    "password": "1234",
+    "parentalID": "123456789",
+    "role": "PARENT"
+  },
+  {
+    "username": "michael_smith",
+    "password": "newpwd",
+    "parentalID": "123456789",
+    "role": "CHILD"
+  },
+  {
+    "username": "fatimabala",
+    "password": "password123",
+    "parentalID": "123456789",
+    "role": "PARENT"
+  },
+  {
+    "username": "mhorack",
+    "password": "1234",
+    "parentalID": "Z72P",
+    "role": "PARENT"
+  }
+]

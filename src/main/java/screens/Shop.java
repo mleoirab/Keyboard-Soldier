@@ -1,4 +1,4 @@
-package main.java.screens;
+package screens;
 
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
@@ -6,7 +6,7 @@ import java.awt.event.ActionListener;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JButton;
-import main.java.controller.ScreenManager;
+import controller.ScreenManager;
 
 public class Shop extends JPanel implements ActionListener {
     private ScreenManager app;
@@ -42,7 +42,7 @@ public class Shop extends JPanel implements ActionListener {
         }
         if(e.getSource()==exit){
             //goes back to gameplay/game over screen, will be implemented when it gets adde
-            //app.showScreen(ScreenManager.MENU);
+            app.showScreen(ScreenManager.MENU);
         }
     }
     

@@ -1,4 +1,4 @@
-package main.java.screens;
+package screens;
 
 import javax.swing.JLabel;
 import javax.swing.JPanel;
@@ -7,7 +7,7 @@ import javax.swing.JTextField;
 import javax.swing.JButton;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import main.java.controller.ScreenManager;
+import controller.ScreenManager;
 
 
 public class Menu extends JPanel implements ActionListener{

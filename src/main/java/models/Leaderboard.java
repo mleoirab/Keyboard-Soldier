@@ -1,8 +1,8 @@
-package main.java.models;
+package models;
 
 import java.util.ArrayList;
 import java.util.List;
-import main.java.controller.GameEngine;
+import controller.GameEngine;
 
 public class Leaderboard {
     private List<ScoreObj> highScores;

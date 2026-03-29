@@ -1,4 +1,4 @@
-package main.java.screens;
+package screens;
 
 import javax.swing.JLabel;
 import javax.swing.JPanel;
@@ -7,7 +7,9 @@ import javax.swing.JTextField;
 import javax.swing.JButton;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import main.java.controller.ScreenManager;
+import controller.ScreenManager;
+import models.PlayerDatabase;
+import models.Player;
 
 
 public class Login extends JPanel implements ActionListener{
@@ -60,18 +62,25 @@ public class Login extends JPanel implements ActionListener{
     }
 
     public void actionPerformed(ActionEvent e){
+        String username;
+        String password;
+        Player player;
         if(e.getSource() == loginButton){
-            String user = userText.getText();
-            String password = passwordText.getText();
-            System.out.println(user + password);
+            username = userText.getText();
+            password = passwordText.getText();
+
+            player = PlayerDatabase.findPlayer(username);
+
+            if(player.login(username, password)){
+                System.out.println("player exists");
+                //takes you to the player screen (the menu one)
+                //app.showScreen(PLAYER);
+            }
         }
         else if(e.getSource() == createAccountButton){
             app.showScreen(ScreenManager.CREATE_ACCOUNT);
         }
         
-
-        //In here search the array for a username and password and see if they are both correct and if they are call the GUI for the main menu scree
-        //if user and password don't match then display message saying user and password don't match with the next box already there and the user can change what they typed in
         
     }
 }
