@@ -86,4 +86,11 @@
     },
     "coins": 4,
     "parentalID": "123456789"
-}]
+},
+{
+    "username": "mhorack",
+    "password": "1234",
+    "parentalID": "Z72P",
+    "role": "PARENT"
+  }
+]

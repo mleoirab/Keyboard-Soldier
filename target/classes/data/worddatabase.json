@@ -1,0 +1,22 @@
+[
+    {
+        "level": 1,
+        "words": ["hello", "world", "java", "typing", "game", "keyboard", "soldier", "fun", "challenge", "practice"]
+    },
+    {
+        "level": 2,
+        "words": ["programming", "development", "application", "interface", "performance", "optimization", "algorithm", "data", "structure", "object"]
+    },
+    {
+        "level": 3,
+        "words": ["inheritance", "polymorphism", "encapsulation", "abstraction", "constructor", "method", "variable", "exception", "thread", "synchronization"]
+    },
+    {
+        "level": 4,
+        "words": ["recursion", "iteration", "lambda", "stream", "collection", "framework", "generic", "annotation", "reflection", "serialization"]
+    },
+    {
+        "level": 5,
+        "words": ["multithreading", "concurrency", "parallelism", "deadlock", "livelock", "starvation", "synchronizer", "executor", "future", "callable"]
+    }
+]
