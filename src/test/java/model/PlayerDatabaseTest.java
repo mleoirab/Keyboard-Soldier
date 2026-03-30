@@ -1,3 +1,13 @@
+package model;
+
+import org.junit.jupiter.api.Test;
+import models.Player;
+import models.PlayerDatabase;
+import static org.junit.jupiter.api.Assertions.*;
+
+import org.junit.jupiter.api.BeforeEach;
+
+
 public class PlayerDatabaseTest {
 
     private PlayerDatabase playerDatabase;

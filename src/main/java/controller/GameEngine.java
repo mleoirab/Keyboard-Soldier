@@ -18,7 +18,18 @@ public class GameEngine {
     private int errorCount;
     private static Statistics statistics;
     
-    public GameEngine(){}
+    public GameEngine(){
+        activePlayer = null;
+        currentLevel = 0;
+        timeRemaining = 0;
+        activeZombies = new Zombie[0];
+        levelStartTime = 0;
+        isGameOver = false;
+        levelList = new Level[0];
+        remainingHP = 0;
+        errorCount = 0;
+        statistics = new Statistics(this);
+    }
     
     public static void startGame(Timer timer){
         timer.start();
@@ -82,5 +93,10 @@ public class GameEngine {
 
     public int getLevelStartTime(){
         return levelStartTime;
+    }
+
+    public void setLevelStartTime(int newStartTime){
+        levelStartTime = newStartTime;
+        timeRemaining = newStartTime;
     }
 }

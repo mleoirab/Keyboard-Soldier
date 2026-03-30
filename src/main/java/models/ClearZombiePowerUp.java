@@ -16,10 +16,12 @@ public class ClearZombiePowerUp implements PowerUp{
     /** Initializes a new ClearZombiePowerUp instance
      * @param name The name given to the powerup
      * @param cost The cost of the powerup in the store
+     * @param gameEngine The engine responsible for controlling the game.
      */
-    public ClearZombiePowerUp(String name, int cost){
+    public ClearZombiePowerUp(String name, int cost, GameEngine gameEngine){
         this.name = name;
         this.pointsCost = cost;
+        this.gameEngine = gameEngine;
     }
 
     /** Activates the effect of the powerup
