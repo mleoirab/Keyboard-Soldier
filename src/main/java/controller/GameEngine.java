@@ -1,5 +1,6 @@
 package controller;
 
+import interfaces.PowerUp;
 import models.*;
 import javax.swing.*;
 import java.awt.*;
@@ -15,6 +16,7 @@ public class GameEngine {
     private Level[] levelList;
     private int remainingHP;
     private int errorCount;
+    private static Statistics statistics;
     
     public GameEngine(){}
     
@@ -47,28 +49,26 @@ public class GameEngine {
     }
 
     public void applyPowerUp(PowerUp powerup){
-        //todo: Activate powerup
+        powerup.activate();
     }
 
     public void gameOver(){
         //todo: gameOver
     }
 
-    public void changeHP(int health){
+    public void setHp(int health){
         remainingHP = health;
+    }
+
+    public int getHp(){
+        return remainingHP;
     }
     
     public static int calculateCurrentWPM(int timerValue, String text){
-        return text.length()*12/timerValue;
+        return statistics.calculateCurrentWPM(timerValue, text);
     }
 
     public float calcualteAccuracy(char[] correct, char[] input){
-        errorCount = 0;
-        for (int i = 0; i < input.length; i++) {
-            if (input[i] != correct[i]){
-                errorCount += 1;
-            }
-        }
-        return (((float)input.length - (float)errorCount) / (float)input.length) * 100;
+        return statistics.calcualteAccuracy(correct, input);
     }
 }
