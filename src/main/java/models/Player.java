@@ -1,13 +1,6 @@
 package models;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.io.BufferedReader;
-import java.io.IOException;
-import java.nio.file.Files;
-import java.nio.file.Paths;
-import com.google.gson.Gson;
-import com.google.gson.*;
+
 /**
  * Player class handles all the actions and details related to the user playing the game
  * @author Fatima Bala
@@ -36,49 +29,112 @@ public class Player {
     private Progress progress;
     /** The player's statistics */
     private Statistics statistics;
+    /** Recovery question for parental control recovery */
+    private String recoveryQuestion;
+    /** Recovery answer for parental control recovery */
+    private String recoveryAnswer;
 
-    /** Initializes a new player with the given username and password
+    /** Initializes a new child player
      * @param username The player's username
      * @param password The player's password
-     * @param parentalID The parental ID if the player is a parent
-     * @param role indicates whether child or parent player
+     * @param parentalID The parental ID linking them to a parent
      */
-    public Player(String username, String password, String parentalID, Role role) {
-        this.username = username;
-        this.password = password;
+    public Player(String username, String password, String parentalID) {
+        this.username   = username;
+        this.password   = password;
         this.parentalID = parentalID;
-        this.role = role;
+        this.role       = Role.CHILD;
+        this.settings   = new Settings();
+        this.progress   = new Progress();
+        this.statistics = new Statistics();
     }
+
+    /** Initializes a new parent player
+     * @param username The player's username
+     * @param password The player's password
+     * @param parentalID The parental ID for their family group
+     * @param recoveryQuestion The security question for parental control recovery
+     * @param recoveryAnswer The answer to the security question
+     */
+    public Player(String username, String password, String parentalID, String recoveryQuestion, String recoveryAnswer) {
+    this.username         = username;
+    this.password         = password;
+    this.parentalID       = parentalID;
+    this.role             = Role.PARENT;
+    this.recoveryQuestion = recoveryQuestion;
+    this.recoveryAnswer   = recoveryAnswer;
+    this.settings         = new Settings();
+    this.progress         = new Progress();
+    this.statistics       = new Statistics();
+    }
+
     /** Helper function to help map settings in database */
     public static class Settings {
+        /** Indicates if the player has dark mode enabled */
         boolean isDarkMode;
+        /** Indicates if the player has sound enabled */
         boolean isOnSoundMode;
 
+        /** Getter method that indicated whether dark mode is enabled 
+         * @return true if dark mode is enabled, false otherwise
+         */
+        public boolean isDarkMode() {
+            return isDarkMode;
+        }
+
+        /** Getter method that indicated whether sound is enabled 
+         * @return true if sound is enabled, false otherwise
+         */
+        public boolean isOnSoundMode() {
+            return isOnSoundMode;
+        }
+
+        /** Setter method to set dark mode 
+         * @param isDarkMode true to enable dark mode, false to disable
+         */        
+        public void setDarkMode(boolean isDarkMode) {
+            this.isDarkMode = isDarkMode;
+        }   
+
+        /** Setter method to set sound mode 
+         * @param isOnSoundMode true to enable sound, false to disable
+         */        
+        public void setOnSoundMode(boolean isOnSoundMode) {
+            this.isOnSoundMode = isOnSoundMode;
+        }
     }
-    /* */
+
+    /** Represents the player's progress in the game */
     public static class Progress{
         int currentLevel;
         int maxLevelUnlocked;
-    }
-    /** Helper function to help map statistics in database */
-    public static class Statistics {
-        double averageWPM;
-        double peakWPM;
-        double accuracy;
-        int totalErrorCount;
-        int maxHighScore;
-        long totalGameplayTime;
-        int totalWordsTypedCorrectly;
-    }
 
+        /** Getter method for the player's current level
+         * @return The player's current level
+         */        
+        public int getCurrentLevel() {
+            return currentLevel;
+        }
 
-    /** Attempts to log in the player with the given username and password
-     * @param username The player's username
-     * @param password The player's password
-     * @return true if the login is successful, false otherwise
-     */
-    public boolean login(String username, String password) {
-        return this.username.equals(username) && this.password.equals(password);
+        /** Getter method for the player's maximum level unlocked
+         * @return The player's maximum level unlocked
+         */
+        public int getMaxLevelUnlocked() {
+            return maxLevelUnlocked;
+        }
+        /** Setter method to set the player's current level
+         * @param currentLevel The new current level to set
+         */        
+        public void setCurrentLevel(int currentLevel) {
+            this.currentLevel = currentLevel;
+        }
+
+        /** Setter method to set the player's maximum level unlocked
+         * @param maxLevelUnlocked The new maximum level unlocked to set
+         */        
+        public void setMaxLevelUnlocked(int maxLevelUnlocked) {
+            this.maxLevelUnlocked = maxLevelUnlocked;
+        }
     }
 
     /** Returns the player's username
@@ -105,11 +161,53 @@ public class Player {
     public Role getRole() {
         return role;
     }
+    /** Returns the player's settings
+     * @return The player's settings
+     */    public Settings getSettings() {
+        return settings;
+    }
+    /** Returns the player's progress
+     * @return The player's progress
+     */    public Progress getProgress() {
+        return progress;
+    }
+    /** Returns the player's statistics
+     * @return The player's statistics
+     */    
+    public Statistics getStatistics() {
+        return statistics;
+    }
+    /** Returns the player's recovery question
+     * @return The player's recovery question
+     */    
+    public String getRecoveryQuestion() {
+        return recoveryQuestion;
+    }
+    /** Returns the player's recovery answer
+     * @return The player's recovery answer
+     */    
+    public String getRecoveryAnswer() {
+        return recoveryAnswer;
+    }
 
+    /** Attempts to log in the player with the given username and password
+     * @param username The player's username
+     * @param password The player's password
+     * @return true if the login is successful, false otherwise
+     */
+    public boolean login(String username, String password) {
+        if (username == null || password == null) {
+            return false; // Invalid input
+        }
+        return this.username.equals(username) && this.password.equals(password);
+    }
     /** Changes the player's password if the parent player is authenticated and has access to parental controls
      * @param newPassword The new password
      */
     public void changePassword(Player parent, Player selectedPlayer, String newPassword) {
+        if (newPassword == null) {
+            return; // Invalid input
+        }
         if(parent.canAccessParentalControls(parent, selectedPlayer)) {
             selectedPlayer.password = newPassword;   
         }
@@ -119,6 +217,7 @@ public class Player {
      * @return true if player can access parental controls, false otherwise
      */
     public boolean canAccessParentalControls(Player parent, Player child) {
-        return parent.getRole() == Player.Role.PARENT && parent.getParentalID().equals(child.getParentalID());
+        return parent.role == Role.PARENT
+            && parent.parentalID.equals(child.parentalID);
     }
 }
