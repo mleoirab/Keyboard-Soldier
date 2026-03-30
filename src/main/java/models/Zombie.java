@@ -1,6 +1,6 @@
-package main.java.models;
+package models;
 
-import main.java.controller.GameEngine;
+import controller.GameEngine;
 
 public class Zombie {
     private String currentWord;
