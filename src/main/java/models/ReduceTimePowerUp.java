@@ -45,4 +45,11 @@ public class ReduceTimePowerUp implements PowerUp{
     public int getCost(){
         return pointsCost;
     }
+
+    /** Gets the amount of time the powerup removes
+     * @return The amount of time the powerup removes
+     */
+    public int getReplenishAmount(){
+        return timeReduceSecs;
+    }
 }

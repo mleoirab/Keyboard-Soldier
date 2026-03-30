@@ -11,7 +11,7 @@ public class GameEngine {
     private int currentLevel;
     private int timeRemaining;
     private Zombie[] activeZombies;
-    private long levelStartTime;
+    private int levelStartTime;
     private boolean isGameOver;
     private Level[] levelList;
     private int remainingHP;
@@ -70,5 +70,17 @@ public class GameEngine {
 
     public float calcualteAccuracy(char[] correct, char[] input){
         return statistics.calcualteAccuracy(correct, input);
+    }
+
+    public int getTimeRemaining() {
+        return timeRemaining;
+    }
+
+    public Zombie[] getActiveZombies(){
+        return activeZombies;
+    }
+
+    public int getLevelStartTime(){
+        return levelStartTime;
     }
 }

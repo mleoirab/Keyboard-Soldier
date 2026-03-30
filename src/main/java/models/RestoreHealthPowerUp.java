@@ -44,4 +44,11 @@ public class RestoreHealthPowerUp implements PowerUp{
     public int getCost(){
         return pointsCost;
     }
+
+    /** Gets the health restored of the powerup
+     * @return The health restored of the powerup
+     */
+    public int getReplenishAmount(){
+        return replenishAmount;
+    }
 }
