@@ -41,9 +41,7 @@ public class WordDatabase {
         this.random = new Random();
         this.filePath = filePath;
     }
-    /** Helper class to help Gson deserialize the JSON data automatically
-     * <p> Gotten from https://stackoverflow.com/questions/5557591/google-gson-deserialize-json-to-a-map </p>
-     */
+    /** Helper class to help Gson deserialize the JSON data automatically*/
     private static class LevelWord {
         int level;
         List<String> words;
@@ -120,6 +118,7 @@ public class WordDatabase {
                return filteredByLength.get(random.nextInt(filteredByLength.size())); // Return a random word from the filtered list
                 }
             }
+            return null; // No words found for the specified level
         } catch (IOException e) {
             System.err.println("Error retrieving random word: " + e.getMessage());
             return null; // Failed to retrieve a random word due to an IO error
