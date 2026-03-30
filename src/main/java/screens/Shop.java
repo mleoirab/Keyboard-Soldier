@@ -7,42 +7,154 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JButton;
 import controller.ScreenManager;
+import models.Player;
+import models.ScreenPlayerDatabase;
 
 public class Shop extends JPanel implements ActionListener {
     private ScreenManager app;
-    private JLabel powerupName;
+    private JLabel label;
+    private JLabel coinsLabel;
+    private int numCoins;
+    private JLabel powerup1;
+    private JLabel powerup2;
+    private JLabel powerup3;
     private JLabel purchace;
-    private JButton buy;
+    private JButton buy1;
+    private JButton buy2;
+    private JButton buy3;
     private JButton exit;
+    private Player activePlayer;
+    private int price1;
+    private int price2;
+    private int price3;
+    private JLabel confirmed;
+    private JLabel notEnoughCoins;
+    private JLabel numPowerups1;
+    private JLabel numPowerups2;
+    private JLabel numPowerups3;
 
     public Shop(ScreenManager app){
         this.app = app;
         setLayout(null);
 
-        powerupName = new JLabel("Extra life");
-        powerupName.setBounds(10,20,100,25);
-        add(powerupName);
+        price1 = 10;
+        price2 = 20;
+        price3 = 30;
 
-        purchace = new JLabel("Purchace for 10 coins?");
-        purchace.setBounds(10,40,100,25);
+        //remove, login will set active player
+        Player burnerPlayer = ScreenPlayerDatabase.findPlayer("child");
+        app.setActivePlayer(burnerPlayer);
+        burnerPlayer.getProgress().setCoins(100);
+        ScreenPlayerDatabase.updatePlayer(burnerPlayer);
+
+        activePlayer = app.getActivePlayer();
+
+        label = new JLabel("Purchace Powerups to Get Through The Next Level!");
+        label.setBounds(10,10,500,25);
+        add(label);
+
+        numCoins = activePlayer.getProgress().getCoins();
+        
+        System.out.println(numCoins);
+        coinsLabel = new JLabel("Coins: "+ numCoins);
+        coinsLabel.setBounds(600,10,100,25);
+        add(coinsLabel);
+
+        confirmed = new JLabel("");
+        confirmed.setBounds(10,400,500,25);
+        add(confirmed);
+        confirmed.setVisible(false);
+
+        notEnoughCoins = new JLabel("Not enough coins to buy powerup!");
+        notEnoughCoins.setBounds(10,400,500,25);
+        add(notEnoughCoins);
+        notEnoughCoins.setVisible(false);
+
+        
+
+        //extra life powerup
+        powerup1 = new JLabel("Extra life");
+        powerup1.setBounds(10,40,100,25);
+        add(powerup1);
+
+        purchace = new JLabel("Purchace for " + price1 + " coins?");
+        purchace.setBounds(10,70,300,25);
         add(purchace);
 
-        buy = new JButton("Buy?");
-        buy.setBounds(10,60,100,25);
-        add(buy);
+        buy1 = new JButton("Buy");
+        buy1.setBounds(10,100,100,25);
+        add(buy1);
+
+        buy1.addActionListener(e -> {
+            confirmPurchace("Extra Life", price1);
+        });
+
+        //Reduce time powerup
+        powerup2 = new JLabel("Reduce Time");
+        powerup2.setBounds(200,40,100,25);
+        add(powerup2);
+
+        purchace = new JLabel("Purchace for " + price2 + " coins?");
+        purchace.setBounds(200,70,300,25);
+        add(purchace);
+
+        buy2 = new JButton("Buy");
+        buy2.setBounds(200,100,100,25);
+        add(buy2);
+
+        buy2.addActionListener(e -> {
+            confirmPurchace("Reduce Time", price2);
+        });
+
+        //killZombie power up
+        powerup3 = new JLabel("Kill Zombie");
+        powerup3.setBounds(400,40,100,25);
+        add(powerup3);
+
+        purchace = new JLabel("Purchace for " + price3 + " coins?");
+        purchace.setBounds(400,70,300,25);
+        add(purchace);
+
+        buy3 = new JButton("Buy");
+        buy3.setBounds(400,100,100,25);
+        add(buy3);
+
+        buy3.addActionListener(e -> {
+            confirmPurchace("Kill Zombie", price3);
+        });
 
         exit = new JButton("return to game");
-        exit.setBounds(10,80,100,25);
+        exit.setBounds(10,200,200,25);
         add(exit);
     }
     
     public void actionPerformed(ActionEvent e) {
-        if(e.getSource()==buy){
-            //remove the coins from the account and add the powerup to their account
-        }
         if(e.getSource()==exit){
             //goes back to gameplay/game over screen, will be implemented when it gets adde
             app.showScreen(ScreenManager.MENU);
+        }   
+    }
+
+    public void confirmPurchace(String powerup, int coinsSpent){
+        confirmed.setVisible(false);
+        notEnoughCoins.setVisible(false);
+        revalidate();
+        repaint();
+        
+        int currentCoins = activePlayer.getProgress().getCoins();
+        if(currentCoins-coinsSpent < 0){
+            notEnoughCoins.setVisible(true);
+            revalidate();
+            repaint();
+        }
+        else{
+            activePlayer.getProgress().setCoins(currentCoins-coinsSpent);
+            ScreenPlayerDatabase.updatePlayer(activePlayer);
+            confirmed.setText("Bought "+ powerup + "powerup for " + coinsSpent + " coins");
+            confirmed.setVisible(true);
+            coinsLabel.setText("Coins: " + activePlayer.getProgress().getCoins());
+            revalidate();
+            repaint();
         }
     }
     

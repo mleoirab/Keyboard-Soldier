@@ -1,0 +1,65 @@
+package models;
+
+import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
+import com.google.gson.reflect.TypeToken;
+import java.io.*;
+import java.lang.reflect.Type;
+import java.util.ArrayList;
+import java.util.List;
+
+public class ScreenPlayerDatabase {
+    private static final String FILE_PATH = "src/main/resources/data/players.json";
+    private static Gson gson = new GsonBuilder().setPrettyPrinting().create();
+
+    public static List<Player> loadPlayers() {
+        try (Reader reader = new FileReader(FILE_PATH)) {
+            Type listType = new TypeToken<List<Player>>(){}.getType();
+            return gson.fromJson(reader, listType);
+        } catch (IOException e) {
+            e.printStackTrace();
+            return new ArrayList<>();
+        }
+    }
+
+    public static void savePlayers(List<Player> players) {
+        try (Writer writer = new FileWriter(FILE_PATH)) {
+            gson.toJson(players, writer);
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
+    public static Player findPlayer(String username) {
+        for (Player p : loadPlayers()) {
+            if (p.getUsername().equals(username)) return p;
+        }
+        return null;
+    }
+
+    public static void addPlayer(Player newPlayer) {
+        List<Player> players = loadPlayers();
+        players.add(newPlayer);
+        savePlayers(players);
+    }
+
+    public static void updatePlayer(Player updated) {
+        List<Player> players = loadPlayers();
+        for (int i = 0; i < players.size(); i++) {
+            if (players.get(i).getUsername().equals(updated.getUsername())) {
+                players.set(i, updated);
+                break;
+            }
+        }
+        savePlayers(players);
+    }
+
+    public static String getUsernameByCode(String code) {
+        for (Player p : loadPlayers()) {
+            if (p.getParentalID().equals(code)) {
+                return p.getUsername();
+            }
+        }
+        return null; // no player found with that code
+    }
+}

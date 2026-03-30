@@ -1,89 +1,172 @@
-[{
+[
+  {
     "username": "john_doe",
     "password": "password123",
+    "parentalID": "123456789",
     "role": "PARENT",
     "settings": {
-        "isDarkMode": true,
-        "isOnSoundMode": false
+      "isDarkMode": true,
+      "isOnSoundMode": false
     },
-    "progress":{
-        "currentLevel": 1,
-        "maxLevelUnlocked": 1
+    "progress": {
+      "currentLevel": 1,
+      "maxLevelUnlocked": 1,
+      "coins": 0
     },
     "statistics": {
-        "averageWPM": 0.0,
-        "peakWPM": 0.0,
-        "accuracy": 0.0,
-        "totalErrorCount": 0,
-        "maxHighScore": 0,
-        "totalGameplayTime": 0,
-        "totalWordsTypedCorrectly": 0
-    },
-    "powerUpInventory": {
-        "clearZombiePowerUp": 2,
-        "restoreHealthPowerUp": 1,
-        "reduceTimePowerUp": 0
-    },
-    "coins": 0,
-    "parentalID": "123456789"
-},
-
-{
+      "averageWpm": 0.0,
+      "peakWpm": 0.0,
+      "accuracy": 0.0,
+      "totalErrorCount": 0,
+      "maxHighScore": 0,
+      "totalGameplayTime": 0.0,
+      "totalWordsTypedCorrectly": 0
+    }
+  },
+  {
     "username": "michael_smith",
     "password": "anotherpassword",
+    "parentalID": "123456789",
     "role": "CHILD",
     "settings": {
-        "isDarkMode": false,
-        "isOnSoundMode": false
+      "isDarkMode": false,
+      "isOnSoundMode": false
     },
-    "progress":{
-        "currentLevel": 5,
-        "maxLevelUnlocked": 5
+    "progress": {
+      "currentLevel": 5,
+      "maxLevelUnlocked": 5,
+      "coins": 0
     },
     "statistics": {
-        "averageWPM": 0.0,
-        "peakWPM": 0.0,
-        "accuracy": 0.0,
-        "totalErrorCount": 0,
-        "maxHighScore": 0,
-        "totalGameplayTime": 0,
-        "totalWordsTypedCorrectly": 0
-    },
-    "powerUpInventory": {
-        "clearZombiePowerUp": 3,
-        "restoreHealthPowerUp": 0,
-        "reduceTimePowerUp": 0
-    },
-    "coins": 0,
-    "parentalID": "123456789"
-},
-
-{
+      "averageWpm": 0.0,
+      "peakWpm": 0.0,
+      "accuracy": 0.0,
+      "totalErrorCount": 0,
+      "maxHighScore": 0,
+      "totalGameplayTime": 0.0,
+      "totalWordsTypedCorrectly": 0
+    }
+  },
+  {
     "username": "fatimabala",
     "password": "password123",
+    "parentalID": "123456789",
     "role": "PARENT",
     "settings": {
-        "isDarkMode": true,
-        "isOnSoundMode": false
+      "isDarkMode": true,
+      "isOnSoundMode": false
     },
-    "progress":{
-        "currentLevel": 1,
-        "maxLevelUnlocked": 1
+    "progress": {
+      "currentLevel": 1,
+      "maxLevelUnlocked": 1,
+      "coins": 0
     },
     "statistics": {
-        "averageWPM": 0.0,
-        "peakWPM": 0.0,
-        "accuracy": 0.0,
-        "totalErrorCount": 0,
-        "maxHighScore": 0,
-        "totalGameplayTime": 0,
-        "totalWordsTypedCorrectly": 0
+      "averageWpm": 0.0,
+      "peakWpm": 0.0,
+      "accuracy": 0.0,
+      "totalErrorCount": 0,
+      "maxHighScore": 0,
+      "totalGameplayTime": 0.0,
+      "totalWordsTypedCorrectly": 0
+    }
+  },
+  {
+    "username": "child",
+    "password": "1234",
+    "parentalID": "LRUW",
+    "role": "CHILD",
+    "settings": {
+      "isDarkMode": false,
+      "isOnSoundMode": false
     },
-    "powerUpInventory": {
-        "clearZombiePowerUp": 0,
-        "restoreHealthPowerUp": 0,
-        "reduceTimePowerUp": 0
+    "progress": {
+      "currentLevel": 0,
+      "maxLevelUnlocked": 0,
+      "coins": 100
     },
-    "coins": 4,
-    "parentalID": "123456789"
-}]
+    "statistics": {
+      "averageWpm": 0.0,
+      "peakWpm": 0.0,
+      "accuracy": 0.0,
+      "totalErrorCount": 0,
+      "maxHighScore": 0,
+      "totalGameplayTime": 0.0,
+      "totalWordsTypedCorrectly": 0
+    }
+  },
+  {
+    "username": "MH",
+    "password": "5678",
+    "parentalID": "O08J",
+    "role": "PARENT",
+    "settings": {
+      "isDarkMode": false,
+      "isOnSoundMode": false
+    },
+    "progress": {
+      "currentLevel": 0,
+      "maxLevelUnlocked": 0,
+      "coins": 0
+    },
+    "statistics": {
+      "averageWpm": 0.0,
+      "peakWpm": 0.0,
+      "accuracy": 0.0,
+      "totalErrorCount": 0,
+      "maxHighScore": 0,
+      "totalGameplayTime": 0.0,
+      "totalWordsTypedCorrectly": 0
+    },
+    "recoveryQuestion": "What\u0027s your mother\u0027s maden name?",
+    "recoveryAnswer": "smith"
+  },
+  {
+    "username": "user",
+    "password": "newpwd",
+    "parentalID": "O08J",
+    "role": "CHILD",
+    "settings": {
+      "isDarkMode": false,
+      "isOnSoundMode": false
+    },
+    "progress": {
+      "currentLevel": 0,
+      "maxLevelUnlocked": 0,
+      "coins": 0
+    },
+    "statistics": {
+      "averageWpm": 0.0,
+      "peakWpm": 0.0,
+      "accuracy": 0.0,
+      "totalErrorCount": 0,
+      "maxHighScore": 0,
+      "totalGameplayTime": 0.0,
+      "totalWordsTypedCorrectly": 0
+    }
+  },
+  {
+    "username": "mhorack",
+    "password": "1234",
+    "parentalID": "O08J",
+    "role": "CHILD",
+    "settings": {
+      "isDarkMode": false,
+      "isOnSoundMode": false
+    },
+    "progress": {
+      "currentLevel": 0,
+      "maxLevelUnlocked": 0,
+      "coins": 100
+    },
+    "statistics": {
+      "averageWpm": 0.0,
+      "peakWpm": 0.0,
+      "accuracy": 0.0,
+      "totalErrorCount": 0,
+      "maxHighScore": 0,
+      "totalGameplayTime": 0.0,
+      "totalWordsTypedCorrectly": 0
+    }
+  }
+]
