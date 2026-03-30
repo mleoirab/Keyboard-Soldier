@@ -1,0 +1,14 @@
+[
+    {
+        "username": "john_doe",
+        "highestScore": 2000
+    },
+    {
+        "username": "michael_smith",
+        "highestScore": 1500
+    },
+    {
+        "username": "fatimabala",
+        "highestScore": 1800
+    }
+]
