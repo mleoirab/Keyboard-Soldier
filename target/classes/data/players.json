@@ -1,0 +1,89 @@
+[{
+    "username": "john_doe",
+    "password": "password123",
+    "role": "PARENT",
+    "settings": {
+        "isDarkMode": true,
+        "isOnSoundMode": false
+    },
+    "progress":{
+        "currentLevel": 1,
+        "maxLevelUnlocked": 1
+    },
+    "statistics": {
+        "averageWPM": 0.0,
+        "peakWPM": 0.0,
+        "accuracy": 0.0,
+        "totalErrorCount": 0,
+        "maxHighScore": 0,
+        "totalGameplayTime": 0,
+        "totalWordsTypedCorrectly": 0
+    },
+    "powerUpInventory": {
+        "clearZombiePowerUp": 2,
+        "restoreHealthPowerUp": 1,
+        "reduceTimePowerUp": 0
+    },
+    "coins": 0,
+    "parentalID": "123456789"
+},
+
+{
+    "username": "michael_smith",
+    "password": "anotherpassword",
+    "role": "CHILD",
+    "settings": {
+        "isDarkMode": false,
+        "isOnSoundMode": false
+    },
+    "progress":{
+        "currentLevel": 5,
+        "maxLevelUnlocked": 5
+    },
+    "statistics": {
+        "averageWPM": 0.0,
+        "peakWPM": 0.0,
+        "accuracy": 0.0,
+        "totalErrorCount": 0,
+        "maxHighScore": 0,
+        "totalGameplayTime": 0,
+        "totalWordsTypedCorrectly": 0
+    },
+    "powerUpInventory": {
+        "clearZombiePowerUp": 3,
+        "restoreHealthPowerUp": 0,
+        "reduceTimePowerUp": 0
+    },
+    "coins": 0,
+    "parentalID": "123456789"
+},
+
+{
+    "username": "fatimabala",
+    "password": "password123",
+    "role": "PARENT",
+    "settings": {
+        "isDarkMode": true,
+        "isOnSoundMode": false
+    },
+    "progress":{
+        "currentLevel": 1,
+        "maxLevelUnlocked": 1
+    },
+    "statistics": {
+        "averageWPM": 0.0,
+        "peakWPM": 0.0,
+        "accuracy": 0.0,
+        "totalErrorCount": 0,
+        "maxHighScore": 0,
+        "totalGameplayTime": 0,
+        "totalWordsTypedCorrectly": 0
+    },
+    "powerUpInventory": {
+        "clearZombiePowerUp": 0,
+        "restoreHealthPowerUp": 0,
+        "reduceTimePowerUp": 0
+    },
+    "coins": 4,
+    "parentalID": "123456789"
+}]

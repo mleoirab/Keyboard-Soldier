@@ -1,0 +1,16 @@
+[
+    {
+        "username": "john_doe",
+        "parentalControlPassword": "IamTheBest",
+        "parentalID": "123456789",
+        "recoveryQuestion": "What is your favorite color?",
+        "recoveryAnswer": "Blue"
+    },
+    {
+        "username": "michael_smith",
+        "parentalControlPassword": "IamNotTheBest",
+        "parentalID": "123456789",
+        "recoveryQuestion": "What is your pet's name?",
+        "recoveryAnswer": "Fluffy"
+    }
+]
