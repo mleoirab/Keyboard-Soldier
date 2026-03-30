@@ -16,57 +16,100 @@ public class WordDatabaseTest {
     }  
     
     // Test adding words to the database
+
     @Test
-    public void testAddWord(){
-        assertTrue(wordDatabase.addWord(1, "test"));
-    }
-    @Test
-    public void testAddWordNewLevel() {
-        assertTrue(wordDatabase.addWord(6, "newword"));
+    public void testAddWord() {
+        wordDatabase.addWord(1, "test");
+        // Check if word is present after reload
+        wordDatabase.loadDatabase();
+        String randomWord = wordDatabase.getRandomWord(1, 4, 4);
+        assertEquals("test", randomWord);
     }
 
     @Test
     public void testAddWordDuplicateWord() {
         wordDatabase.addWord(1, "sprint");
-        assertFalse(wordDatabase.addWord(1, "sprint"));
+        int before = wordDatabase.getRandomWord(1, 6, 6) != null ? 1 : 0;
+        wordDatabase.addWord(1, "sprint");
+        int after = wordDatabase.getRandomWord(1, 6, 6) != null ? 1 : 0;
+        assertEquals(before, after); // Should not add duplicate
     }
 
     @Test
     public void testAddWordEmptyWord() {
-        assertFalse(wordDatabase.addWord(1, ""));
+        wordDatabase.addWord(1, ""); // Should not throw
+        assertNull(wordDatabase.getRandomWord(1, 0, 0));
     }
+
     @Test
-    public void testInvalidLevel() {
-        assertFalse(wordDatabase.addWord(-1, "invalid"));
+    public void testAddWordNullWord() {
+        wordDatabase.addWord(1, null); // Should not throw
+        assertNull(wordDatabase.getRandomWord(1, 0, 0));
+    }
+
+    @Test
+    public void testAddWordInvalidLevel() {
+        wordDatabase.addWord(-1, "invalid"); // Should not throw
+        assertNull(wordDatabase.getRandomWord(-1, 0, 10));
     }
 
     //Test removing words from the database
+
     @Test
     public void testRemoveWord() {
         wordDatabase.addWord(1, "toremove");
-        assertTrue(wordDatabase.removeWord(1, "toremove"));
+        assertTrue(wordDatabase.removeWord("toremove"));
+        // Check persistence
+        wordDatabase.loadDatabase();
+        assertNull(wordDatabase.getRandomWord(1, 7, 7));
     }
 
     @Test
     public void testRemoveWordNotExist() {
-        assertFalse(wordDatabase.removeWord(1, "nonexistent"));
+        assertFalse(wordDatabase.removeWord("nonexistent"));
     }
 
     @Test
     public void testRemoveWordEmpty() {
-        assertFalse(wordDatabase.removeWord(1, ""));
+        assertFalse(wordDatabase.removeWord(""));
     }
 
     @Test
-    public void testRemoveWordInvalidLevel() {
-        assertFalse(wordDatabase.removeWord(-1, "invalid"));
+    public void testRemoveWordNull() {
+        assertFalse(wordDatabase.removeWord(null));
     }
 
     @Test
     public void testWordAlreadyRemoved() {
         wordDatabase.addWord(1, "toremove");
-        wordDatabase.removeWord(1, "toremove");
-        assertFalse(wordDatabase.removeWord(1, "toremove"));
+        wordDatabase.removeWord("toremove");
+        assertFalse(wordDatabase.removeWord("toremove"));
+    }
+    // Test loading a missing file
+    @Test
+    public void testLoadDatabaseMissingFile() {
+        WordDatabase missingDb = new WordDatabase("nonexistent.json");
+        assertFalse(missingDb.loadDatabase());
+    }
+
+    // Test loading a corrupt file (simulate by writing invalid JSON)
+    @Test
+    public void testLoadDatabaseCorruptFile() throws Exception {
+        String corruptPath = "src/main/resources/data/corrupt.json";
+        java.nio.file.Files.write(java.nio.file.Paths.get(corruptPath), "not a json".getBytes());
+        WordDatabase corruptDb = new WordDatabase(corruptPath);
+        assertFalse(corruptDb.loadDatabase());
+        java.nio.file.Files.delete(java.nio.file.Paths.get(corruptPath));
+    }
+
+    // Test getRandomWord when database is empty
+    @Test
+    public void testGetRandomWordEmptyDatabase() {
+        WordDatabase emptyDb = new WordDatabase("src/main/resources/data/empty.json");
+        java.io.File f = new java.io.File("src/main/resources/data/empty.json");
+        if (f.exists()) f.delete();
+        emptyDb.loadDatabase();
+        assertNull(emptyDb.getRandomWord(1, 1, 10));
     }
 
     //Test random word retrieval

@@ -25,6 +25,10 @@ public class PlayerTest {
             assert parentPlayer.getPassword().equals("password123") : "Password getter failed";
         }
         @Test
+        public void testGetParentalControlPassword() {
+            assert parentPlayer.getParentalControlPassword().equals("password123") : "Parental control password getter failed";
+        }
+        @Test
         public void testGetParentalID() {
             assert parentPlayer.getParentalID() == 123456789 : "Parental ID getter failed";
         }
