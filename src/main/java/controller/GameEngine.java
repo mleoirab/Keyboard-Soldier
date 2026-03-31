@@ -46,10 +46,6 @@ public class GameEngine {
         }
     }
 
-    public void addLives(int lives){
-        remainingHP += lives;
-    }
-
     public void spawnZombie(){
         Zombie newZombie = new Zombie();
         Zombie[] tmpArray = new Zombie[activeZombies.length + 1];
@@ -64,15 +60,7 @@ public class GameEngine {
     }
 
     public void gameOver(){
-        //todo: gameOver
-    }
-
-    public void setHp(int health){
-        remainingHP = health;
-    }
-
-    public int getHp(){
-        return remainingHP;
+        //todo: Ping SceneManager to go to a GameOver scene
     }
     
     public static int calculateCurrentWPM(int timerValue, String text){
@@ -81,6 +69,30 @@ public class GameEngine {
 
     public float calcualteAccuracy(char[] correct, char[] input){
         return statistics.calcualteAccuracy(correct, input);
+    }
+
+    public Player getActivePlayer() {
+        return activePlayer;
+    }
+
+    public int getCurrentLevel() {
+        return currentLevel;
+    }
+
+    public int getErrorCount() {
+        return errorCount;
+    }
+
+    public Level[] getLevelList() {
+        return levelList;
+    }
+
+    public static Statistics getStatistics() {
+        return statistics;
+    }
+
+    public int getHp(){
+        return remainingHP;
     }
 
     public int getTimeRemaining() {
@@ -93,6 +105,26 @@ public class GameEngine {
 
     public int getLevelStartTime(){
         return levelStartTime;
+    }
+
+    public void setActivePlayer(Player activePlayer) {
+        this.activePlayer = activePlayer;
+    }
+
+    public void setHp(int health){
+        remainingHP = health;
+    }
+
+    public void setCurrentLevel(int currentLevel) {
+        this.currentLevel = currentLevel;
+    }
+
+    public void setErrorCount(int errorCount) {
+        this.errorCount = errorCount;
+    }
+
+    public void setLevelList(Level[] levelList) {
+        this.levelList = levelList;
     }
 
     public void setLevelStartTime(int newStartTime){
