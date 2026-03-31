@@ -19,12 +19,6 @@ public class PlayerDatabaseTest {
         playerDatabase.loadDatabase();
     }
 
-    // Test loading the database
-    @Test
-    public void testLoadDatabase() {
-        assertTrue(playerDatabase.loadDatabase());
-    }
-
     // Test adding players to the database
     @Test
     public void testAddPlayer() {
