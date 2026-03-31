@@ -73,9 +73,9 @@ public class GameEngine {
         Zombie newZombie = new Zombie();
         Zombie[] tmpArray = new Zombie[activeZombies.length + 1];
         for (int i = 0; i < activeZombies.length; i++) {
-            activeZombies[i] = tmpArray[i];
+            tmpArray[i] = activeZombies[i];
         }
-        tmpArray = activeZombies;
+        activeZombies = tmpArray;
     }
 
     /** Activates the provided powerup to have its relevent effects
