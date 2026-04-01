@@ -161,7 +161,7 @@ public class WordDatabase {
         }
         try(BufferedWriter writer = Files.newBufferedWriter(Paths.get(this.filePath))) {
             gson.toJson(levelWordsList, writer);
-            writer.flush();
+            writer.flush(); // Clear the buffer and write the data to the file
             writer.close();
         } catch (IOException e) {
             System.err.println("Error adding word to database: " + e.getMessage());
@@ -198,7 +198,7 @@ public class WordDatabase {
 
         try(BufferedWriter writer = Files.newBufferedWriter(Paths.get(this.filePath))) {
             gson.toJson(levelWordsList, writer);
-            writer.flush();
+            writer.flush(); //clear the buffer and write the data to the file
             writer.close();
             return wordFoundAndRemoved; // Return true if the word was found and removed, false otherwise
         } catch (IOException e) {
