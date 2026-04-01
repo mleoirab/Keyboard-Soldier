@@ -18,11 +18,13 @@ public class ReduceTimePowerUp implements PowerUp{
      * @param name The name given to the powerup
      * @param cost The cost of the powerup in the store
      * @param reduction The amount of time in seconds to reduce the timer by
+     * @param gameEngine The engine responsible for controlling the game.
      */
-    public ReduceTimePowerUp(String name, int cost, int reduction){
+    public ReduceTimePowerUp(String name, int cost, int reduction, GameEngine gameEngine){
         this.name = name;
         this.pointsCost = cost;
         this.timeReduceSecs = reduction;
+        this.gameEngine = gameEngine;
     }
 
     /** Activates the effect of the powerup
@@ -44,5 +46,12 @@ public class ReduceTimePowerUp implements PowerUp{
      */
     public int getCost(){
         return pointsCost;
+    }
+
+    /** Gets the amount of time the powerup removes
+     * @return The amount of time the powerup removes
+     */
+    public int getReductionAmount(){
+        return timeReduceSecs;
     }
 }

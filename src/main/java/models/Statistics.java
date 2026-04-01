@@ -1,6 +1,4 @@
-package models;
-
-import controller.GameEngine;
+package main.java.models;
 
 public class Statistics {
     private float currentWPM;
@@ -9,7 +7,6 @@ public class Statistics {
     private float peakWPM;
     private int score;
     private GameEngine gameEngine;
-    
 
     public Statistics(GameEngine gameEngine) {
         this.gameEngine = gameEngine;
@@ -20,29 +17,60 @@ public class Statistics {
         this.score = 0;
     }
 
-    public static int calculateCurrentWPM(int timerValue, String text){
-    return text.length()*12/timerValue;
-    }
-
-    public float calcualteAccuracy(char[] correct, char[] input){
-        errorCount = 0;
-        for (int i = 0; i < input.length; i++) {
-            if (input[i] != correct[i]){
-            errorCount += 1;
+    
+    public void calculateCurrentWPM(int timerValue, String text) {
+        if (timerValue > 0) {
+            
+            this.currentWPM = ((float) text.length() / 5) / ((float) timerValue / 60);
+            
+            // Track peak WPM
+            if (this.currentWPM > this.peakWPM) {
+                this.peakWPM = this.currentWPM;
             }
         }
-        return (((float)input.length - (float)errorCount) / (float)input.length) * 100;
     }
 
-    public int calculateScore() {
-        // I forget what logic do we want about the score, will finish after next meeting
-        return score;
-    }
-
-    public void addScore(int score) {
-        this.score += score;
-        if (currentWPM > peakWPM) {
-            peakWPM = currentWPM;
+    
+    public float calculateAccuracy(char[] correct, char[] input) {
+        this.errorCount = 0;
+        for (int i = 0; i < input.length; i++) {
+            if (input[i] != correct[i]) {
+                this.errorCount += 1;
+            }
         }
+        
+        if (input.length == 0) return 0; 
+        
+        this.currentAccuracy = (((float) input.length - (float) this.errorCount) / (float) input.length) * 100;
+        return this.currentAccuracy;
+    }
+
+    /**
+     * Calculates the score based on speed, accuracy, time, and difficulty.
+     * @param difficultyMultiplier (e.g., Easy = 1.0f, Medium = 1.5f, Hard = 2.0f)
+     * @param timerValue The time taken by the player in seconds
+     * @return The calculated score for this round
+     */
+    public int calculateScore(float difficultyMultiplier, int timerValue) {
+        
+        float accuracyFactor = this.currentAccuracy / 100.0f;
+        
+        
+        float calculatedScore = (this.currentWPM * accuracyFactor) * timerValue * difficultyMultiplier;
+        
+        
+        int roundScore = Math.round(calculatedScore);
+        
+        addScore(roundScore);
+        return roundScore;
+    }
+
+    public void addScore(int newPoints) {
+        this.score += newPoints;
+    }
+    
+    // Getters for UI display
+    public int getScore() {
+        return this.score;
     }
 }

@@ -1,4 +1,4 @@
-package tests.java.model;
+package model;
 
 import main.java.models.Player;
 
