@@ -2,7 +2,7 @@ package models;
 
 import controller.GameEngine;
 
-public class Statistics {
+public class GameStatisticsCalculator {
     private float currentWPM;
     private float currentAccuracy;
     private int errorCount;
@@ -10,7 +10,7 @@ public class Statistics {
     private int score;
     private GameEngine gameEngine;
 
-    public Statistics(GameEngine gameEngine) {
+    public GameStatisticsCalculator(GameEngine gameEngine) {
         this.gameEngine = gameEngine;
         this.currentWPM = 0;
         this.currentAccuracy = 0;
