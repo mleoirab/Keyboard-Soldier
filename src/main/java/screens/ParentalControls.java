@@ -12,8 +12,8 @@ import java.util.List;
 
 import controller.ScreenManager;
 import models.Player;
-import models.PlayerDatabase;
 import models.HighScoreDatabase;
+import models.ScreenPlayerDatabase;
 
 public class ParentalControls extends JPanel implements ActionListener {
     private ScreenManager app;
@@ -98,7 +98,7 @@ public class ParentalControls extends JPanel implements ActionListener {
         studentUserText.setVisible(false);
 
         acceptChange = new JButton("Confirm?");
-        acceptChange.setBounds(10,500,100,25);
+        acceptChange.setBounds(10,480,100,25);
         add(acceptChange);
         acceptChange.setVisible(false);
 
@@ -123,7 +123,7 @@ public class ParentalControls extends JPanel implements ActionListener {
         actionFailure.setVisible(false);
 
         exit = new JButton("Exit");
-        exit.setBounds(10,500,100,25);
+        exit.setBounds(10,520,100,25);
         add(exit);
 
         exit.addActionListener(e -> {
@@ -171,11 +171,15 @@ public class ParentalControls extends JPanel implements ActionListener {
 
             if(flag == 1){
                 //reset student's password
-                if(PlayerDatabase.findPlayer(username)!=null){
-                    player = PlayerDatabase.findPlayer(username);
+                if(ScreenPlayerDatabase.findPlayer(username)!=null){
+                    player = ScreenPlayerDatabase.findPlayer(username);
+                    String user = ScreenPlayerDatabase.getUsernameByCode(passwordText.getText());
                     newPassword = newPasswordText.getText();
-                    player.changePassword(newPassword);
-                    PlayerDatabase.updatePlayer(player);
+                    Player parent = ScreenPlayerDatabase.findPlayer(user);
+                    
+                    
+                    player.changePassword(parent, player, newPassword);
+                    ScreenPlayerDatabase.updatePlayer(player);
                     actionSucsess.setVisible(true);
                 }
                 else{
@@ -189,7 +193,7 @@ public class ParentalControls extends JPanel implements ActionListener {
                 revalidate();
                 repaint();
 
-                if(PlayerDatabase.findPlayer(username)!=null){
+                if(ScreenPlayerDatabase.findPlayer(username)!=null){
                     HighScoreDatabase.resetScore(username);
                     actionSucsess.setVisible(true);
                 }
@@ -205,7 +209,7 @@ public class ParentalControls extends JPanel implements ActionListener {
         if(e.getSource() == confirm){
             String code = passwordText.getText();
 
-            List<Player> players = PlayerDatabase.loadPlayers();
+            List<Player> players = ScreenPlayerDatabase.loadPlayers();
             boolean foundCode = false;
             for(Player i:players){
                 if(i.getParentalID().equals(code)&& i.getRole() == Player.Role.PARENT){

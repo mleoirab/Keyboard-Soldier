@@ -10,8 +10,8 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import javax.swing.JRadioButton;
 import controller.ScreenManager;
-import models.PlayerDatabase;
 import models.Player;
+import models.ScreenPlayerDatabase;
 
 import java.util.Random;
 
@@ -21,8 +21,6 @@ public class CreateAccount extends JPanel implements ActionListener{
     private JLabel passwordLabel;
     private JTextField userText;
     private JTextField passwordText;
-    private JButton loginButton;
-    private JButton createAccountButton;
     private JLabel enterInfo;
     private JRadioButton studentBtn;
     private JRadioButton parentBtn;
@@ -38,6 +36,9 @@ public class CreateAccount extends JPanel implements ActionListener{
     private JLabel accountExistsText;
     private String username;
     private String password;
+    private String recoveryQ;
+    private String recoveryA;
+    private JButton exit;
    
     
     public CreateAccount(ScreenManager app){
@@ -84,7 +85,7 @@ public class CreateAccount extends JPanel implements ActionListener{
 
         //set visible in the if statement
         enterCodeLabel = new JLabel("Enter your parent's account code to link the accounts");
-        enterCodeLabel.setBounds(10,140,300,25);
+        enterCodeLabel.setBounds(10,140,350,25);
         enterCodeLabel.setVisible(false);
         add(enterCodeLabel);
 
@@ -120,6 +121,14 @@ public class CreateAccount extends JPanel implements ActionListener{
         createAccount.setBounds(10, 300,200,25);
         add(createAccount);
 
+        exit = new JButton("Exit");
+        exit.setBounds(10,350,100,25);
+        add(exit);
+
+        exit.addActionListener(e ->{
+            app.showScreen(ScreenManager.MENU);
+        });
+
         studentBtn.addActionListener(e -> {
             enterCodeLabel.setVisible(true);
             enterCodeText.setVisible(true);
@@ -150,7 +159,7 @@ public class CreateAccount extends JPanel implements ActionListener{
             password = passwordText.getText();
 
             //check if player username exists
-            if(PlayerDatabase.findPlayer(username) !=null){
+            if(ScreenPlayerDatabase.findPlayer(username) !=null){
                 accountExistsText.setVisible(true);
                 revalidate();
                 repaint();
@@ -163,15 +172,17 @@ public class CreateAccount extends JPanel implements ActionListener{
 
             if(studentBtn.isSelected()){
                 //add a student to the database with those paramaters
-                ID = codeText.getText();
-                player = new Player(username,password,ID,Player.Role.CHILD);
+                ID = enterCodeText.getText();
+                player = new Player(username,password,ID);
             }
             else{
-                //add a student to the database with those paramaters
+                //add a parent to the database with those paramaters
                 ID = code;
-                player = new Player(username,password,ID,Player.Role.PARENT);
+                recoveryQ = "What's your mother's maden name?";
+                recoveryA = enterValidationText.getText();
+                player = new Player(username,password,ID, recoveryQ, recoveryA);
             }
-            PlayerDatabase.addPlayer(player);
+            ScreenPlayerDatabase.addPlayer(player);
             app.showScreen(ScreenManager.LOGIN);
         });
 

@@ -8,8 +8,8 @@ import javax.swing.JButton;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import controller.ScreenManager;
-import models.PlayerDatabase;
 import models.Player;
+import models.ScreenPlayerDatabase;
 
 
 public class Login extends JPanel implements ActionListener{
@@ -21,6 +21,7 @@ public class Login extends JPanel implements ActionListener{
     private static JButton loginButton;
     private static JButton createAccountButton;
     private static JLabel sucsessful;
+    private static JButton exit;
 
     public Login(ScreenManager app) { 
         this.app=app;
@@ -58,7 +59,13 @@ public class Login extends JPanel implements ActionListener{
         sucsessful.setBounds(10,110,300,25);
         add(sucsessful);
 
-        setVisible(true);
+        exit = new JButton("Exit");
+        exit.setBounds(10,200,100,25);
+        add(exit);
+
+        exit.addActionListener(e ->{
+            app.showScreen(ScreenManager.MENU);
+        });
     }
 
     public void actionPerformed(ActionEvent e){
@@ -69,10 +76,10 @@ public class Login extends JPanel implements ActionListener{
             username = userText.getText();
             password = passwordText.getText();
 
-            player = PlayerDatabase.findPlayer(username);
+            player = ScreenPlayerDatabase.findPlayer(username);
 
             if(player.login(username, password)){
-                System.out.println("player exists");
+                app.setActivePlayer(player);
                 //takes you to the player screen (the menu one)
                 //app.showScreen(PLAYER);
             }

@@ -109,6 +109,20 @@ public class Player {
     public static class Progress{
         int currentLevel;
         int maxLevelUnlocked;
+        int coins;
+
+        /** Getter method for the player's current number of coins
+         * @return The player's current number of coins
+         */ 
+        public int getCoins(){
+            return coins;
+        }
+        /** Setter method to set the player's current coins
+         * @param coins The new number of coins to set
+         */ 
+        public void setCoins(int coins){
+            this.coins = coins;
+        }
 
         /** Getter method for the player's current level
          * @return The player's current level
@@ -136,6 +150,16 @@ public class Player {
         public void setMaxLevelUnlocked(int maxLevelUnlocked) {
             this.maxLevelUnlocked = maxLevelUnlocked;
         }
+    }
+
+    public static class Statistics {
+        float averageWpm;
+        float peakWpm;
+        float accuracy;
+        int totalErrorCount;
+        int maxHighScore;
+        float totalGameplayTime;
+        int totalWordsTypedCorrectly;
     }
 
     /** Returns the player's username

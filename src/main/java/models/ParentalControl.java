@@ -105,8 +105,8 @@ public class ParentalControl {
         if (!isAuthenticated || selectedPlayer == null) {
             return false;
         }
-        Statistics reset = new Statistics();
-        selectedPlayer.setStatistics(reset);
+        //Statistics reset = new Statistics();
+        //selectedPlayer.setStatistics(reset);
         return playerDatabase.updatePlayer(selectedPlayer);
     }
 
@@ -120,7 +120,7 @@ public class ParentalControl {
         }
         List<Player> childPlayers = playerDatabase.getAllChildPlayers();
         for (Player child : childPlayers) {
-            child.getStatistics().setMaxHighScore(0);
+            //child.getStatistics().setMaxHighScore(0);
             playerDatabase.updatePlayer(child);
         }
 
