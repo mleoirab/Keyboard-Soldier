@@ -1,17 +1,7 @@
 package models;
 
-
-import com.google.gson.Gson;
-import com.google.gson.GsonBuilder;
-
-
 import models.Player;
-import models.PlayerDatabase;
-import java.io.BufferedReader;
-import java.io.BufferedWriter;
-import java.io.IOException;
-import java.nio.file.Files;
-import java.nio.file.Paths;
+import models.ScreenPlayerDatabase;
 import java.util.List;
 
 /**
@@ -22,12 +12,13 @@ import java.util.List;
 public class ParentalControl {
     /** The parent player */
     private Player parent;
-    /** The players database manager */
-    private PlayerDatabase playerDatabase;
+
     /** Parental control database manager */
     private ParentalControlDatabase parentalControlDatabase;
+
     /** The currently selected child player */
     private Player selectedPlayer;
+
     /** Indicates if the parent has been authenticated */
     private boolean isAuthenticated;
 
@@ -47,7 +38,6 @@ public class ParentalControl {
     public ParentalControl(Player parent, Player selectedPlayer, PlayerDatabase playerDatabase,String filename) {
         this.parent = parent;
         this.selectedPlayer  = selectedPlayer;
-        this.playerDatabase  = playerDatabase;
         this.parentalControlDatabase = new ParentalControlDatabase(filename);
         this.isAuthenticated = false;
     }
@@ -95,7 +85,8 @@ public class ParentalControl {
         }
 
         selectedPlayer.changePassword(selectedPlayer, selectedPlayer, newPassword);
-        return playerDatabase.updatePlayer(selectedPlayer);
+        ScreenPlayerDatabase.updatePlayer(selectedPlayer);
+        return true;
     }
 
     /** Resets the statistics for the selected player if the parent is authenticated
@@ -105,9 +96,9 @@ public class ParentalControl {
         if (!isAuthenticated || selectedPlayer == null) {
             return false;
         }
-        //Statistics reset = new Statistics();
-        //selectedPlayer.setStatistics(reset);
-        return playerDatabase.updatePlayer(selectedPlayer);
+        selectedPlayer.getStatistics().reset();
+        ScreenPlayerDatabase.updatePlayer(selectedPlayer);
+        return true;
     }
 
 
@@ -118,12 +109,11 @@ public class ParentalControl {
         if (!isAuthenticated) {
             return false;
         }
-        List<Player> childPlayers = playerDatabase.getAllChildPlayers();
-        for (Player child : childPlayers) {
-            //child.getStatistics().setMaxHighScore(0);
-            playerDatabase.updatePlayer(child);
+        List<Player> allPlayers = ScreenPlayerDatabase.loadPlayers();
+        for (Player player : allPlayers) {
+                player.getStatistics().setMaxHighScore(0);
         }
-
+        ScreenPlayerDatabase.savePlayers(allPlayers);
         return true;
     }
 
@@ -135,14 +125,13 @@ public class ParentalControl {
             return false;
         }
 
-        boolean removed = playerDatabase.removePlayer(selectedPlayer.getUsername());
+        List<Player> allPlayers = ScreenPlayerDatabase.loadPlayers();
+        allPlayers.removeIf(player -> player.getUsername().equals(selectedPlayer.getUsername()));
+        ScreenPlayerDatabase.savePlayers(allPlayers);
 
-        if (removed) {
-            selectedPlayer  = null;
-            isAuthenticated = false;
-        }
-
-        return removed;
+        selectedPlayer = null; // Clear the selected player after deletion
+        isAuthenticated = false; // Log out the parent after account deletion
+        return true;
     }
 
     /** Returns whether the parent is currently authenticated
@@ -158,4 +147,20 @@ public class ParentalControl {
     public Player getSelectedPlayer() {
         return selectedPlayer;
     }
+
+    /** Sets the selected player — resets authentication when switching children
+     * @param selectedPlayer The new selected player
+     */
+    public void setSelectedPlayer(Player selectedPlayer) {
+        this.selectedPlayer = selectedPlayer;
+        this.isAuthenticated = false;
+    }
+
+    /** Returns the parent player
+     * @return The parent player
+     */
+    public Player getParent() {
+        return parent;
+    }
+}
 }

@@ -1,6 +1,5 @@
 package models;
 
-import controller.GameEngine;
 
 /**
  * Player class handles all the actions and details related to the user playing the game
@@ -22,14 +21,14 @@ public class Player {
     protected String password;
     /** Parental ID if parent player */
     private String parentalID;
-    /** The type of the player */
-    private Role role;
+    /** The type of the player. Defaults to CHILD */
+    private Role role = Role.CHILD;
     /** The player's settings */
     private Settings settings;
     /** The player's progress */
     private Progress progress;
     /** The player's statistics */
-    private GameEngine gameEngine;
+    private Statistics statistics;
     /** Recovery question for parental control recovery */
     private String recoveryQuestion;
     /** Recovery answer for parental control recovery */
@@ -47,7 +46,7 @@ public class Player {
         this.role       = Role.CHILD;
         this.settings   = new Settings();
         this.progress   = new Progress();
-        this.gameEngine = new GameEngine();
+        this.statistics = new Statistics();
     }
 
     /** Initializes a new parent player
@@ -66,7 +65,7 @@ public class Player {
         this.recoveryAnswer   = recoveryAnswer;
         this.settings         = new Settings();
         this.progress         = new Progress();
-        this.gameEngine       = new GameEngine();
+        this.statistics       = new Statistics();
     }
 
     /** Helper function to help map settings in database */
@@ -107,8 +106,11 @@ public class Player {
 
     /** Represents the player's progress in the game */
     public static class Progress{
+        /** The player's current level */
         int currentLevel;
+        /** The player's maximum level unlocked */
         int maxLevelUnlocked;
+        /** The player's current number of coins */
         int coins;
 
         /** Getter method for the player's current number of coins
@@ -153,13 +155,130 @@ public class Player {
     }
 
     public static class Statistics {
-        float averageWpm;
-        float peakWpm;
-        float accuracy;
-        int totalErrorCount;
-        int maxHighScore;
-        float totalGameplayTime;
-        int totalWordsTypedCorrectly;
+        /** Player's average words per minute */
+        float playerAverageWpm = 0.0f;
+
+        /** Player's peak words per minute */
+        float playerPeakWpm = 0.0f;
+
+        /** Player's accuracy percentage */
+        float playerAccuracy = 0.0f;
+
+        /** Player's total error count */
+        int playerTotalErrorCount = 0;
+
+        /** Player's max high score */
+        int playerMaxHighScore = 0;
+
+        /** Player's total gameplay time in seconds */
+        float playerTotalGameplayTime = 0.0f;
+
+        /** Player's total words typed correctly */
+        int playerTotalWordsTypedCorrectly = 0;
+
+        /** Getter method for the player's average WPM
+         * @return The player's average WPM
+         */
+        public float getPlayerAverageWpm() {
+            return playerAverageWpm;
+        }
+
+        /** Getter method for the player's peak WPM
+         * @return The player's peak WPM
+         */ 
+        public float getPlayerPeakWpm() {
+            return playerPeakWpm;
+        }
+
+        /** Getter method for the player's accuracy
+         * @return The player's accuracy
+         */        
+        public float getPlayerAccuracy() {
+            return playerAccuracy;
+        }
+
+        /** Getter method for the player's total error count
+         * @return The player's total error count
+         */        
+        public int getPlayerTotalErrorCount() {
+            return playerTotalErrorCount;
+        }
+
+        /** Getter method for the player's max high score
+         * @return The player's max high score
+         */        
+        public int getPlayerMaxHighScore() {
+            return playerMaxHighScore;
+        }
+
+        /** Getter method for the player's total gameplay time
+         * @return The player's total gameplay time
+         */
+        public float getPlayerTotalGameplayTime() {
+            return playerTotalGameplayTime;
+        }
+        /** Getter method for the player's total words typed correctly
+         * @return The player's total words typed correctly
+         */        
+        public int getPlayerTotalWordsTypedCorrectly() {
+            return playerTotalWordsTypedCorrectly;
+        }
+
+        /** Setter method to set the player's average WPM
+         * @param averageWpm The new average WPM to set
+         */        
+        public void setPlayerAverageWpm(float averageWpm) {
+            this.playerAverageWpm = averageWpm;
+        }
+        /** Setter method to set the player's peak WPM
+         * @param peakWpm The new peak WPM to set
+         */        
+        public void setPlayerPeakWpm(float peakWpm) {
+            this.playerPeakWpm = peakWpm;
+        }
+        /** Setter method to set the player's accuracy
+         * @param accuracy The new accuracy to set
+         */        
+        public void setPlayerAccuracy(float accuracy) {
+            this.playerAccuracy = accuracy;
+        }
+        /** Setter method to set the player's total error count
+         * @param totalErrorCount The new total error count to set
+         */        
+        public void setPlayerTotalErrorCount(int totalErrorCount) {
+            this.playerTotalErrorCount = totalErrorCount;
+        }  
+        /** Setter method to set the player's max high score
+         * @param maxHighScore The new max high score to set
+         */        
+        public void setPlayerMaxHighScore(int maxHighScore) {
+            this.playerMaxHighScore = maxHighScore;
+        }
+        /** Setter method to set the player's total gameplay time
+         * @param totalGameplayTime The new total gameplay time to set
+         */        
+        public void setPlayerTotalGameplayTime(float totalGameplayTime) {
+            this.playerTotalGameplayTime = totalGameplayTime;
+        }
+        /** Setter method to set the player's total words typed correctly
+         * @param totalWordsTypedCorrectly The new total words typed correctly to set
+         */        
+        public void setPlayerTotalWordsTypedCorrectly(int totalWordsTypedCorrectly) {
+            this.playerTotalWordsTypedCorrectly = totalWordsTypedCorrectly;
+        }
+
+        /**Helper method to reset player statistics 
+         * @param player The player whose statistics are being reset
+         */
+        public void reset() {
+            setPlayerAverageWpm(0.0f);
+            setPlayerPeakWpm(0.0f);
+            setPlayerAccuracy(0.0f);
+            setPlayerTotalErrorCount(0);
+            setPlayerMaxHighScore(0);
+            setPlayerTotalGameplayTime(0.0f);
+            setPlayerTotalWordsTypedCorrectly(0);
+        }
     }
 
     /** Returns the player's username
@@ -200,7 +319,7 @@ public class Player {
      * @return The player's statistics
      */    
     public Statistics getStatistics() {
-        return gameEngine.getStatistics();
+        return statistics;
     }
     /** Returns the player's recovery question
      * @return The player's recovery question
@@ -213,6 +332,13 @@ public class Player {
      */    
     public String getRecoveryAnswer() {
         return recoveryAnswer;
+    }
+
+    /**Sets the player' statistics
+     * @param statistics The new statistics to set for the player
+     */
+    public void setStatistics(Statistics statistics) {
+        this.statistics = statistics;
     }
 
     /** Attempts to log in the player with the given username and password
@@ -230,9 +356,9 @@ public class Player {
      * @param newPassword The new password
      */
     public void changePassword(Player parent, Player selectedPlayer, String newPassword) {
-        if (newPassword == null) {
-            return; // Invalid input
-        }
+        if (newPassword == null || newPassword.isEmpty()) {
+        return; //Invalid input
+    }
         if(parent.canAccessParentalControls(parent, selectedPlayer)) {
             selectedPlayer.password = newPassword;   
         }
