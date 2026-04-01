@@ -12,6 +12,10 @@ public class ScreenPlayerDatabase {
     private static final String FILE_PATH = "src/main/resources/data/players.json";
     private static Gson gson = new GsonBuilder().setPrettyPrinting().create();
 
+    public ScreenPlayerDatabase(String filePath){
+
+    }
+    
     public static List<Player> loadPlayers() {
         try (Reader reader = new FileReader(FILE_PATH)) {
             Type listType = new TypeToken<List<Player>>(){}.getType();

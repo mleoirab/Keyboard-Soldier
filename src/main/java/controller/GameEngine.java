@@ -22,7 +22,7 @@ public class GameEngine {
     private Level[] levelList;
     private int remainingHP;
     private int errorCount;
-    private static Statistics statistics;
+    private static GameStatisticsCalculator statistics;
 
     /** Initializes a new GameEngine
      */
@@ -36,7 +36,7 @@ public class GameEngine {
         levelList = new Level[0];
         remainingHP = 0;
         errorCount = 0;
-        statistics = new Statistics(this);
+        statistics = new GameStatisticsCalculator(this);
     }
     
     /** Starts the gameplay segment, which includes tracking WPM, acuracy,
@@ -108,8 +108,8 @@ public class GameEngine {
      * @return the current accuracy
      * @see calculateCurrentWPM
      */
-    public float calcualteAccuracy(char[] correct, char[] input){
-        return statistics.calcualteAccuracy(correct, input);
+    public float calculateAccuracy(char[] correct, char[] input){
+        return statistics.calculateAccuracy(correct, input);
     }
 
     /** Gets the active player
@@ -143,7 +143,7 @@ public class GameEngine {
     /** Gets the statistics subclass
      * @return the statistics subclass
      */
-    public static Statistics getStatistics() {
+    public static GameStatisticsCalculator getStatistics() {
         return statistics;
     }
 

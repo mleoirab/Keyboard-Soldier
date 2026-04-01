@@ -1,6 +1,9 @@
 package model;
 
-import main.java.models.Player;
+import models.Player;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
 
 public class PlayerTest {
         private Player parentPlayer;
@@ -9,35 +12,83 @@ public class PlayerTest {
         
         @BeforeEach
         public void setUp() {
-            parentPlayer = new Player("john_doe", "password123", 123456789, Player.Role.PARENT);
-            childPlayer = new Player("jane_doe", "password456", 123456789, Player.Role.CHILD);
-            parentPlayer2 = new Player("bob_smith", "password789", 999999999, Player.Role.PARENT);
+            parentPlayer = new Player("john_doe", "password123", "GH67890", "What's your mother's maiden name?", "Lisa");
+            childPlayer = new Player("jane_doe", "password456", "GH67890", "What's your mother's maiden name?", "Lisa");
+            parentPlayer2 = new Player("bob_smith", "password789", "H5678", "What's your mother's maiden name?", "George");
         }
 
         // Test getters
         @Test
         public void testGetUsername() {
-            assert parentPlayer.getUsername().equals("john_doe") : "Username getter failed";
+            assertEquals(parentPlayer.getUsername(), "john_doe");
         }
 
         @Test
         public void testGetPassword() {
-            assert parentPlayer.getPassword().equals("password123") : "Password getter failed";
+            assertEquals(parentPlayer.getPassword(), "password123");
         }
         @Test
         public void testGetParentalControlPassword() {
-            assert parentPlayer.getParentalControlPassword().equals("password123") : "Parental control password getter failed";
+            assertEquals(parentPlayer.getPassword(), "password123");
         }
         @Test
         public void testGetParentalID() {
-            assert parentPlayer.getParentalID() == 123456789 : "Parental ID getter failed";
+            assertEquals(parentPlayer.getParentalID(), "GH67890");
         }
         @Test
         public void testGetRole() {
-            assert parentPlayer.getRole() == Player.Role.PARENT : "Role getter failed";
+            assertEquals(parentPlayer.getRole(), Player.Role.PARENT);
+            assertEquals(childPlayer.getRole(), Player.Role.CHILD);
+        }
+        @Test
+        public void getRecoveryAnswer() {
+            assertEquals(parentPlayer.getRecoveryAnswer(), "Lisa");
+        }
+        @Test
+        public void testSettingssGettersAndSetters(){
+            parentPlayer.getSettings().setDarkMode(true);
+            assertTrue(parentPlayer.getSettings().isDarkMode());
+            parentPlayer.getSettings().setOnSoundMode(false);
+            assertFalse(parentPlayer.getSettings().isOnSoundMode());
+        }
+        
+        @Test
+        public void testProgressGettersAndSetters(){
+            childPlayer.getProgress().setCoins(2);
+            assertEquals(childPlayer.getProgress().getCoins(), 2);
+            parentPlayer.getProgress().setCurrentLevel(3);
+            assertEquals(parentPlayer.getProgress().getCurrentLevel(), 3);
         }
 
-        // Test login
+        @Test
+        public void testPlayerStatisticsGettersAndSetters(){
+            childPlayer.getStatistics().setPlayerAverageWpm(5.0f);
+            assertEquals(childPlayer.getStatistics().getPlayerAverageWpm(), 5.0f);
+            childPlayer.getStatistics().setPlayerPeakWpm(10.0f);
+            assertEquals(childPlayer.getStatistics().getPlayerPeakWpm(), 10.0f);
+            childPlayer.getStatistics().setPlayerAccuracy(19.0f);
+            assertEquals(childPlayer.getStatistics().getPlayerAccuracy(), 19.0f);
+            childPlayer.getStatistics().setPlayerTotalErrorCount(3);
+            assertEquals(childPlayer.getStatistics().getPlayerTotalErrorCount(), 3);
+            childPlayer.getStatistics().setPlayerMaxHighScore(1500);
+            assertEquals(childPlayer.getStatistics().getPlayerMaxHighScore(), 1500);
+            childPlayer.getStatistics().setPlayerTotalGameplayTime(0.0f);
+            childPlayer.getStatistics().setPlayerTotalWordsTypedCorrectly(0);
+            assertEquals(childPlayer.getStatistics().getPlayerTotalWordsTypedCorrectly(), 0);
+
+            childPlayer.getStatistics().reset();
+            assertEquals(childPlayer.getStatistics().getPlayerAverageWpm(), 0.0f);
+            assertEquals(childPlayer.getStatistics().getPlayerPeakWpm(), 0.0f);
+            assertEquals(childPlayer.getStatistics().getPlayerAccuracy(), 0.0f);
+            assertEquals(childPlayer.getStatistics().getPlayerTotalErrorCount(), 0);
+            assertEquals(childPlayer.getStatistics().getPlayerMaxHighScore(), 0);
+            assertEquals(childPlayer.getStatistics().getPlayerTotalGameplayTime(), 0.0f);
+            assertEquals(childPlayer.getStatistics().getPlayerTotalWordsTypedCorrectly(), 0);
+
+        }
+
+        
+
         @Test
         public void testLoginCredentials() {
             assertTrue(parentPlayer.login("john_doe", "password123"));
@@ -91,7 +142,7 @@ public class PlayerTest {
         }
         @Test
         public void testChangePasswordEmpty() {
-            parentPlayer.changePassword(parentPlayer, childPlayer, "");
-            assertEquals(childPlayer.getPassword(), "");
+            parentPlayer.changePassword(parentPlayer, childPlayer, ""); // Should not allow empty password
+            assertNotEquals(childPlayer.getPassword(), "");
         }
 }

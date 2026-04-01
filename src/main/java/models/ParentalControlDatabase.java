@@ -28,6 +28,7 @@ public class ParentalControlDatabase {
     public ParentalControlDatabase(String filePath) {
         this.filePath = filePath;
         this.entries  = new ArrayList<>();
+        loadDatabase();
     }
 
     /** Loads all parental control entries from the database into memory

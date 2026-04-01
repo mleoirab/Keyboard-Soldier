@@ -1,3 +1,5 @@
+package model;
+
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
@@ -23,7 +25,9 @@ public class WordDatabaseTest {
     @Test
     public void testLoadDatabase() {
         assertTrue(wordDatabase.loadDatabase(), "Failed to load the word database");
-        assertTrue(wordDatabase.getTotalWordsLoaded() > 0, "No words were loaded from the database");
+        // Verify that we can retrieve a word from the database after loading
+        String word = wordDatabase.getRandomWord(1, 3, 6);
+        assertNotNull(word, "Should be able to retrieve a word after loading database");
     }  
     
     // Test adding words to the database

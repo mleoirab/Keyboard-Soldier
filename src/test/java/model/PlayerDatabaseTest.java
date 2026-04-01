@@ -1,6 +1,6 @@
 package model;
 
-import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.*;
 import models.Player;
 import models.PlayerDatabase;
 import static org.junit.jupiter.api.Assertions.*;
@@ -10,20 +10,21 @@ import org.junit.jupiter.api.BeforeEach;
 
 public class PlayerDatabaseTest {
 
-    private PlayerDatabase playerDatabase;
+    private ScreenPlayerDatabase playerDatabase;
     
 
     @BeforeEach
     public void setUp() {
-        playerDatabase = new PlayerDatabase("src/main/resources/data/playerdatabase.json");
+        playerDatabase = new ScreenPlayerDatabase();
         playerDatabase.loadDatabase();
     }
 
     // Test adding players to the database
     @Test
     public void testAddPlayer() {
-        Player newPlayer = new Player("new_user", "new_password", "new_parental_control_password", "123456789", Player.Role.CHILD);
-        assertTrue(playerDatabase.addPlayer(newPlayer));
+
+        Player childPlayer = new Player("newUser", "newPassword",);
+        assertTrue(playerDatabase.addPlayer(childPlayer));
     }
 
     //Test adding a player with an existing username
@@ -36,7 +37,7 @@ public class PlayerDatabaseTest {
     //Test removing players from the database
     @Test
     public void testRemovePlayer() {
-        Player existingPlayer = playerDatabase.getPlayerByUsername("john_doe");
+        Player existingPlayer = playerDatabase.findPlayer("john_doe");
         assertNotNull(existingPlayer, "Player to remove should exist in the database");
         assertTrue(playerDatabase.removePlayer(existingPlayer));
     }
