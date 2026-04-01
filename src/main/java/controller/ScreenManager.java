@@ -40,7 +40,7 @@ public class ScreenManager extends JFrame{
         setVisible(true);
 
         //screen that opens when you boot up the game
-        showScreen(SHOP);
+        showScreen(MENU);
     }
 
     public void showScreen(String screenName){

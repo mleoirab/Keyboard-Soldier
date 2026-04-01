@@ -1,7 +1,8 @@
-package models;
+package model;
  
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import models.Leaderboard;
  
 import java.util.List;
  
