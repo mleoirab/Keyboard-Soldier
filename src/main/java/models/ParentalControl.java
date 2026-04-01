@@ -1,7 +1,6 @@
 package models;
 
-import models.Player;
-import models.ScreenPlayerDatabase;
+
 import java.util.List;
 
 /**
@@ -111,7 +110,7 @@ public class ParentalControl {
         }
         List<Player> allPlayers = ScreenPlayerDatabase.loadPlayers();
         for (Player player : allPlayers) {
-                player.getStatistics().setMaxHighScore(0);
+                player.getStatistics().setPlayerMaxHighScore(0);
         }
         ScreenPlayerDatabase.savePlayers(allPlayers);
         return true;
@@ -162,5 +161,4 @@ public class ParentalControl {
     public Player getParent() {
         return parent;
     }
-}
 }
