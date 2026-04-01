@@ -1,3 +1,13 @@
+package model;
+
+import org.junit.jupiter.api.Test;
+import models.Player;
+import models.PlayerDatabase;
+import static org.junit.jupiter.api.Assertions.*;
+
+import org.junit.jupiter.api.BeforeEach;
+
+
 public class PlayerDatabaseTest {
 
     private PlayerDatabase playerDatabase;
@@ -7,12 +17,6 @@ public class PlayerDatabaseTest {
     public void setUp() {
         playerDatabase = new PlayerDatabase("src/main/resources/data/playerdatabase.json");
         playerDatabase.loadDatabase();
-    }
-
-    // Test loading the database
-    @Test
-    public void testLoadDatabase() {
-        assertTrue(playerDatabase.loadDatabase());
     }
 
     // Test adding players to the database

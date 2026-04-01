@@ -1,5 +1,6 @@
 package models;
 
+import controller.GameEngine;
 
 /**
  * Player class handles all the actions and details related to the user playing the game
@@ -28,7 +29,7 @@ public class Player {
     /** The player's progress */
     private Progress progress;
     /** The player's statistics */
-    private Statistics statistics;
+    private GameEngine gameEngine;
     /** Recovery question for parental control recovery */
     private String recoveryQuestion;
     /** Recovery answer for parental control recovery */
@@ -46,7 +47,7 @@ public class Player {
         this.role       = Role.CHILD;
         this.settings   = new Settings();
         this.progress   = new Progress();
-        this.statistics = new Statistics();
+        this.gameEngine = new GameEngine();
     }
 
     /** Initializes a new parent player
@@ -57,15 +58,15 @@ public class Player {
      * @param recoveryAnswer The answer to the security question
      */
     public Player(String username, String password, String parentalID, String recoveryQuestion, String recoveryAnswer) {
-    this.username         = username;
-    this.password         = password;
-    this.parentalID       = parentalID;
-    this.role             = Role.PARENT;
-    this.recoveryQuestion = recoveryQuestion;
-    this.recoveryAnswer   = recoveryAnswer;
-    this.settings         = new Settings();
-    this.progress         = new Progress();
-    this.statistics       = new Statistics();
+        this.username         = username;
+        this.password         = password;
+        this.parentalID       = parentalID;
+        this.role             = Role.PARENT;
+        this.recoveryQuestion = recoveryQuestion;
+        this.recoveryAnswer   = recoveryAnswer;
+        this.settings         = new Settings();
+        this.progress         = new Progress();
+        this.gameEngine       = new GameEngine();
     }
 
     /** Helper function to help map settings in database */
@@ -199,7 +200,7 @@ public class Player {
      * @return The player's statistics
      */    
     public Statistics getStatistics() {
-        return statistics;
+        return gameEngine.getStatistics();
     }
     /** Returns the player's recovery question
      * @return The player's recovery question
