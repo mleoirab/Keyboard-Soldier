@@ -108,8 +108,8 @@ public class GameEngine {
      * @return the current accuracy
      * @see calculateCurrentWPM
      */
-    public float calcualteAccuracy(char[] correct, char[] input){
-        return statistics.calcualteAccuracy(correct, input);
+    public float calculateAccuracy(char[] correct, char[] input){
+        return statistics.calculateAccuracy(correct, input);
     }
 
     /** Gets the active player

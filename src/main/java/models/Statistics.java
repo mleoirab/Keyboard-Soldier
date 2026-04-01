@@ -1,4 +1,6 @@
-package main.java.models;
+package models;
+
+import controller.GameEngine;
 
 public class Statistics {
     private float currentWPM;
