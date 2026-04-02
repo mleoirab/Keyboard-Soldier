@@ -5,6 +5,7 @@ import models.*;
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.*;
+import java.nio.channels.WritePendingException;
 /**
  * The Game Engine is a class that controlles all elements of the gameplay sections of this project
  * It's subclass is {@Link Statistics}, which controlls the players statistics over the course of 
@@ -26,6 +27,7 @@ public class GameEngine {
     private static GameStatisticsCalculator statistics;
     private static Timer countdownTimer;
     private static Timer WPMAccuracyTimer;
+    private static float totalTimeTyping;
 
     /** Initializes a new GameEngine
      */
@@ -50,6 +52,9 @@ public class GameEngine {
                 isGameOver = true;
             }
         });
+        WPMAccuracyTimer = new Timer(10, e -> {
+            totalTimeTyping += 0.01;
+        });
     }
     
     /** Starts the gameplay segment, which includes tracking WPM, acuracy,
@@ -66,6 +71,14 @@ public class GameEngine {
         countdownTimer.stop();
     }
 
+    public static void startTyping(){
+        WPMAccuracyTimer.start();
+    }
+
+    public static void stopTyping(){
+        WPMAccuracyTimer.stop();
+    }
+
     /** Reduces the time remaining by the given amount in seconds
      * @param seconds reduces the remaining time by x in seconds
      */
@@ -80,6 +93,7 @@ public class GameEngine {
         for (int i = 0; i < activeZombies.length; i++) {
             activeZombies[i] = null;
         }
+        activeZombies = new Zombie[0];
     }
 
     public void removeZombie(Zombie zombie){
@@ -142,8 +156,15 @@ public class GameEngine {
      * @return the current WPM
      * @see calculateAccuracy
      */
-    public static int calculateCurrentWPM(){
-        return (int)statistics.getCurrentWPM();
+
+    public static float calculateCurrentWPM(){
+        statistics.calculateCurrentWPM(totalTimeTyping, totalTyped);
+        return statistics.getCurrentWPM();
+    }
+
+    public static float calculateCurrentWPM(int seconds, String characters){
+        statistics.calculateCurrentWPM(seconds, characters);
+        return statistics.getCurrentWPM();
     }
 
     /** Calls the statistics subclass to calculate the current accuracy
@@ -156,10 +177,10 @@ public class GameEngine {
         return statistics.calculateAccuracy(correct, input);
     }
 
-    public int calculateScore(){
-        return statistics.calculateCurrentScore(levelList[currentLevel].getDifficultyMultiplier());
+    public void addScore(int addScore){
+        statistics.addScore(addScore);
     }
-
+    
     public int calculateFinalScore(){
         return statistics.calculateScore(levelList[currentLevel].getDifficultyMultiplier(),timeRemaining);
     }
@@ -232,6 +253,10 @@ public class GameEngine {
      */
     public int getTotalTyped(){
         return totalTyped;
+    }
+
+    public int getScore(){
+        return statistics.getScore();
     }
 
     /** Sets the active player

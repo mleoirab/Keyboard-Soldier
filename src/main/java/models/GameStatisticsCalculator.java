@@ -19,10 +19,24 @@ public class GameStatisticsCalculator {
     }
 
     
-    public void calculateCurrentWPM(int timerValue, String text) {
+    public void calculateCurrentWPM(float timerValue, String text) {
         if (timerValue > 0) {
             
             this.currentWPM = ((float) text.length() / 5) / ((float) timerValue / 60);
+            
+            System.out.println(currentWPM);
+
+            // Track peak WPM
+            if (this.currentWPM > this.peakWPM) {
+                this.peakWPM = this.currentWPM;
+            }
+        }
+    }
+
+    public void calculateCurrentWPM(float timerValue, int amount) {
+        if (timerValue > 0) {
+            
+            this.currentWPM = ((float) amount / 5) / ((float) timerValue / 60);
             
             // Track peak WPM
             if (this.currentWPM > this.peakWPM) {
@@ -56,27 +70,13 @@ public class GameStatisticsCalculator {
         float accuracyFactor = this.currentAccuracy / 100.0f;
         
         
-        float calculatedScore = (this.currentWPM * accuracyFactor) * timerValue * difficultyMultiplier;
+        float calculatedScore = ((this.currentWPM / 40) * accuracyFactor) * timerValue * difficultyMultiplier;
         
         
         int roundScore = Math.round(calculatedScore);
         
         addScore(roundScore);
-        return roundScore;
-    }
-
-    public int calculateCurrentScore(float difficultyMultiplier) {
-        
-        float accuracyFactor = this.currentAccuracy / 100.0f;
-        
-        
-        float calculatedScore = (this.currentWPM * accuracyFactor) * difficultyMultiplier;
-        
-        
-        int roundScore = Math.round(calculatedScore);
-        
-        addScore(roundScore);
-        return roundScore;
+        return score;
     }
 
     public void addScore(int newPoints) {

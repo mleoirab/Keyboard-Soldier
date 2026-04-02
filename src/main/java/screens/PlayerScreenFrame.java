@@ -145,24 +145,29 @@ public class PlayerScreenFrame extends JFrame {
             Zombie selectedZombie;
             int currentLetterPosition = 0;
             public void keyReleased(KeyEvent e) {
-                gameEngine.setTotalTyped(gameEngine.getTotalTyped() + 1);
                 String text = inputField.getText();
                 if (e.getKeyCode() == KeyEvent.VK_BACK_SPACE) {
                     // Do nothing
                 } else if(zombieSelected == true){
                     if(text.toCharArray()[currentLetterPosition] != selectedZombie.getWord().toCharArray()[currentLetterPosition]){
                         gameEngine.setErrorCount(gameEngine.getErrorCount() + 1);
+                        gameEngine.setTotalTyped(gameEngine.getTotalTyped() + 1);
                     } else {
+                        gameEngine.addScore(25);
+                        gameEngine.setTotalTyped(gameEngine.getTotalTyped() + 1);
                         if(text.length() == selectedZombie.getWord().length()){
                             gameEngine.removeZombie(selectedZombie);
                             selectedZombie = null;
                             zombieSelected = false;
                             currentLetterPosition = 0;
                             text = "";
+                            gameEngine.addScore(25);
                             inputField.setText("");
                             typedText.setText("");
+                            gameEngine.stopTyping();
                         }
                     }
+                    currentLetterPosition += 1;
                 } else {
                     boolean foundWord = false;
                     String targetText = "";
@@ -175,11 +180,13 @@ public class PlayerScreenFrame extends JFrame {
                             foundWord = true;
                             currentLetterPosition = 1;
                             selectedZombie = zombie;
+                            gameEngine.setTotalTyped(gameEngine.getTotalTyped() + 1);
+                            gameEngine.startTyping();
+                            gameEngine.addScore(25);
                             break;
                         }
                     }
                     if (foundWord == false) {
-                        System.out.println(inputField.getText());
                         gameEngine.setErrorCount(gameEngine.getErrorCount() + 1);
                         inputField.setText("");
                         typedText.setText("");

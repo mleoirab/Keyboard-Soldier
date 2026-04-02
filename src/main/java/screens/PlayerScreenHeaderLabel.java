@@ -10,7 +10,7 @@ public class PlayerScreenHeaderLabel extends JPanel {
     private int score = 0;
     private GameEngine gameEngine = new GameEngine();
     private int timeRemaining = gameEngine.getTimeRemaining();
-    private int wpm = 0;
+    private float wpm = 0;
     private JPanel livesCell;
     private int livesLeft = 5;
     private JPanel powerUpsCell;
@@ -21,7 +21,7 @@ public class PlayerScreenHeaderLabel extends JPanel {
     private final Font STATS_FONT = new Font("Courier New", Font.BOLD, 20);
     Timer timer = new Timer(1000, e -> {
         timeRemaining = gameEngine.getTimeRemaining();
-        score = gameEngine.calculateScore();
+        score = gameEngine.getScore();
         wpm = gameEngine.calculateCurrentWPM();
         scoreLabel.setText(String.valueOf(score));
         timeRemainingLabel.setText(String.valueOf(timeRemaining));
