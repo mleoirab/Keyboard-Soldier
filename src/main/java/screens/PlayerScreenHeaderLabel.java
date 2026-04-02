@@ -10,7 +10,7 @@ public class PlayerScreenHeaderLabel extends JPanel {
     private int score = 0;
     private GameEngine gameEngine = new GameEngine();
     private int timeRemaining = gameEngine.getTimeRemaining();
-    private int wpm = 0;
+    private float wpm = 0;
     private JPanel livesCell;
     private int livesLeft = 5;
     private JPanel powerUpsCell;
