@@ -21,7 +21,7 @@ public class PlayerScreenHeaderLabel extends JPanel {
     private final Font STATS_FONT = new Font("Courier New", Font.BOLD, 20);
     Timer timer = new Timer(1000, e -> {
         timeRemaining = gameEngine.getTimeRemaining();
-        score = gameEngine.calculateScore();
+        score = gameEngine.getScore();
         wpm = gameEngine.calculateCurrentWPM();
         scoreLabel.setText(String.valueOf(score));
         timeRemainingLabel.setText(String.valueOf(timeRemaining));

@@ -176,10 +176,10 @@ public class GameEngine {
         return statistics.calculateAccuracy(correct, input);
     }
 
-    public int calculateScore(){
-        return statistics.calculateCurrentScore(levelList[currentLevel].getDifficultyMultiplier());
+    public void addScore(int addScore){
+        statistics.addScore(addScore);
     }
-
+    
     public int calculateFinalScore(){
         return statistics.calculateScore(levelList[currentLevel].getDifficultyMultiplier(),timeRemaining);
     }
@@ -252,6 +252,10 @@ public class GameEngine {
      */
     public int getTotalTyped(){
         return totalTyped;
+    }
+
+    public int getScore(){
+        return statistics.getScore();
     }
 
     /** Sets the active player

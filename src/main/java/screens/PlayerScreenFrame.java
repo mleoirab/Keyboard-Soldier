@@ -153,18 +153,21 @@ public class PlayerScreenFrame extends JFrame {
                         gameEngine.setErrorCount(gameEngine.getErrorCount() + 1);
                         gameEngine.setTotalTyped(gameEngine.getTotalTyped() + 1);
                     } else {
+                        gameEngine.addScore(25);
+                        gameEngine.setTotalTyped(gameEngine.getTotalTyped() + 1);
                         if(text.length() == selectedZombie.getWord().length()){
                             gameEngine.removeZombie(selectedZombie);
                             selectedZombie = null;
                             zombieSelected = false;
                             currentLetterPosition = 0;
                             text = "";
+                            gameEngine.addScore(25);
                             inputField.setText("");
                             typedText.setText("");
-                            gameEngine.setTotalTyped(gameEngine.getTotalTyped() + 1);
                             gameEngine.stopTyping();
                         }
                     }
+                    currentLetterPosition += 1;
                 } else {
                     boolean foundWord = false;
                     String targetText = "";
@@ -179,6 +182,7 @@ public class PlayerScreenFrame extends JFrame {
                             selectedZombie = zombie;
                             gameEngine.setTotalTyped(gameEngine.getTotalTyped() + 1);
                             gameEngine.startTyping();
+                            gameEngine.addScore(25);
                             break;
                         }
                     }

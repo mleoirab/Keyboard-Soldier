@@ -70,27 +70,13 @@ public class GameStatisticsCalculator {
         float accuracyFactor = this.currentAccuracy / 100.0f;
         
         
-        float calculatedScore = (this.currentWPM * accuracyFactor) * timerValue * difficultyMultiplier;
+        float calculatedScore = ((this.currentWPM / 40) * accuracyFactor) * timerValue * difficultyMultiplier;
         
         
         int roundScore = Math.round(calculatedScore);
         
         addScore(roundScore);
-        return roundScore;
-    }
-
-    public int calculateCurrentScore(float difficultyMultiplier) {
-        
-        float accuracyFactor = this.currentAccuracy / 100.0f;
-        
-        
-        float calculatedScore = (this.currentWPM * accuracyFactor) * difficultyMultiplier;
-        
-        
-        int roundScore = Math.round(calculatedScore);
-        
-        addScore(roundScore);
-        return roundScore;
+        return score;
     }
 
     public void addScore(int newPoints) {
