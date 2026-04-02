@@ -93,6 +93,7 @@ public class GameEngine {
         for (int i = 0; i < activeZombies.length; i++) {
             activeZombies[i] = null;
         }
+        activeZombies = new Zombie[0];
     }
 
     public void removeZombie(Zombie zombie){
