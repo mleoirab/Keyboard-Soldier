@@ -2,7 +2,7 @@
   {
     "username": "john_doe",
     "password": "password123",
-    "parentalID": "123456789",
+    "parentalID": "LHUI",
     "role": "PARENT",
     "settings": {
       "isDarkMode": true,
@@ -26,7 +26,7 @@
   {
     "username": "michael_smith",
     "password": "anotherpassword",
-    "parentalID": "123456789",
+    "parentalID": "LHUI",
     "role": "CHILD",
     "settings": {
       "isDarkMode": false,
@@ -48,9 +48,9 @@
     }
   },
   {
-    "username": "fatimabala",
+    "username": "fatima_bala",
     "password": "password123",
-    "parentalID": "123456789",
+    "parentalID": "LRUW",
     "role": "PARENT",
     "settings": {
       "isDarkMode": true,

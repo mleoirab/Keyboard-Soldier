@@ -4,17 +4,32 @@ import javax.swing.*;
 import javax.swing.border.EmptyBorder;
 import java.awt.*;
 
+import controller.GameEngine;
+
 public class PlayerScreenHeaderLabel extends JPanel {
     private int score = 0;
-    private int timeRemaining = 300;
+    private GameEngine gameEngine = new GameEngine();
+    private int timeRemaining = gameEngine.getTimeRemaining();
     private int wpm = 0;
     private JPanel livesCell;
     private int livesLeft = 5;
     private JPanel powerUpsCell;
     private int[] powerUpsLeft = {1,1,1,1,1};
+    private JLabel scoreLabel;
+    private JLabel timeRemainingLabel;
+    private JLabel wpmLabel;
     private final Font STATS_FONT = new Font("Courier New", Font.BOLD, 20);
+    Timer timer = new Timer(1000, e -> {
+        timeRemaining = gameEngine.getTimeRemaining();
+        score = gameEngine.calculateScore();
+        wpm = gameEngine.calculateCurrentWPM();
+        scoreLabel.setText(String.valueOf(score));
+        timeRemainingLabel.setText(String.valueOf(timeRemaining));
+        wpmLabel.setText(String.valueOf(wpm));
+    });
 
     public PlayerScreenHeaderLabel(JLabel title) {
+        timer.start();
         this.setBackground(Color.BLUE);
         this.setLayout(new BorderLayout());
 
@@ -37,9 +52,9 @@ public class PlayerScreenHeaderLabel extends JPanel {
 
         // Row 3 (dashes)
         //Get the labels that will be displayed and add them
-        JLabel scoreLabel = getScore();
-        JLabel timeRemainingLabel = getTimeRemaining();
-        JLabel wpmLabel = getWPM();
+        scoreLabel = getScore();
+        timeRemainingLabel = getTimeRemaining();
+        wpmLabel = getWPM();
         this.livesCell = getLivesLeft();
         this.powerUpsCell = getPowerUps();
 
@@ -133,11 +148,7 @@ public class PlayerScreenHeaderLabel extends JPanel {
         return sum;
     }
 
-
-
-
-
-
+    
 }
 
 

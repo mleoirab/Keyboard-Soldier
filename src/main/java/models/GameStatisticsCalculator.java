@@ -8,10 +8,9 @@ public class GameStatisticsCalculator {
     private int errorCount;
     private float peakWPM;
     private int score;
-    private GameEngine gameEngine;
+    private GameEngine gameEngine = new GameEngine();
 
-    public GameStatisticsCalculator(GameEngine gameEngine) {
-        this.gameEngine = gameEngine;
+    public GameStatisticsCalculator() {
         this.currentWPM = 0;
         this.currentAccuracy = 0;
         this.errorCount = 0;
@@ -58,6 +57,20 @@ public class GameStatisticsCalculator {
         
         
         float calculatedScore = (this.currentWPM * accuracyFactor) * timerValue * difficultyMultiplier;
+        
+        
+        int roundScore = Math.round(calculatedScore);
+        
+        addScore(roundScore);
+        return roundScore;
+    }
+
+    public int calculateCurrentScore(float difficultyMultiplier) {
+        
+        float accuracyFactor = this.currentAccuracy / 100.0f;
+        
+        
+        float calculatedScore = (this.currentWPM * accuracyFactor) * difficultyMultiplier;
         
         
         int roundScore = Math.round(calculatedScore);

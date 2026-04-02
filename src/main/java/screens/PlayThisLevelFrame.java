@@ -4,11 +4,13 @@ import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import controller.GameEngine;
 
 public class PlayThisLevelFrame extends JFrame {
     private JPanel topPanel; //For game title
     private JPanel middlePanel; //It holds the buttons
     private int playThisLevel;
+    private GameEngine gameEngine = new GameEngine();
 
     public PlayThisLevelFrame(int level) {
         //Frame defaults
@@ -96,7 +98,12 @@ public class PlayThisLevelFrame extends JFrame {
             @Override
             public void actionPerformed(ActionEvent e) {
                 switch (playThisLevel) {
-                    case 1: PlayerScreenLevel1Frame playerScreenLevel1Frame = new PlayerScreenLevel1Frame();
+                    case 1: gameEngine.setCurrentLevel(1);
+
+                            gameEngine.startGame();
+                    
+                    
+                            PlayerScreenLevel1Frame playerScreenLevel1Frame = new PlayerScreenLevel1Frame();
                             PlayThisLevelFrame.this.dispose();
                             break;
                     case 2: PlayerScreenLevel2Frame playerScreenLevel2Frame = new PlayerScreenLevel2Frame();

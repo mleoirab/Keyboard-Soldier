@@ -11,6 +11,7 @@ public class Level {
     private int targetScore;
     private float spawnRate;
     private int[] wordLengthRange;
+    private int levelTime;
 
     
     /** Initializes a new Level
@@ -19,13 +20,15 @@ public class Level {
      * @param target the target score that must be reached by the end of the level
      * @param rate the speed at which enemies are spawned
      * @param wordLengthRange array of length two. First element is the lower bound, second element is the higher one.
+     * @param levelTime Length of the level in seconds
      */
-    public Level(int levelNum, float difficulty, int target, int rate, int[] wordLengthRange){
+    public Level(int levelNum, float difficulty, int target, int rate, int[] wordLengthRange, int levelTime){
         this.levelNumber = levelNum;
         this.difficultyMultiplier = difficulty;
         this.targetScore = target;
         this.spawnRate = rate;
         this.wordLengthRange = wordLengthRange;
+        this.levelTime = levelTime;
     }
 
     /** Gets the spawn rate
@@ -54,5 +57,9 @@ public class Level {
      */
     public int getTargetScore() {
         return targetScore;
+    }
+
+    public int getLevelTime(){
+        return levelTime;
     }
 }
