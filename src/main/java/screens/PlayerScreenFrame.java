@@ -47,9 +47,7 @@ public class PlayerScreenFrame extends JFrame {
         this.setVisible(true);
 
         JPanel textPanel = new JPanel(new FlowLayout());
-        JTextField inputField = new JTextField(20);
         JLabel typedText = new JLabel("");
-        textPanel.add(inputField);
         textPanel.add(typedText);
 
         typingBoxPanel.add(textPanel, BorderLayout.SOUTH);
@@ -166,8 +164,8 @@ public class PlayerScreenFrame extends JFrame {
                             typedText.setText("");
                             gameEngine.stopTyping();
                         }
+                        currentLetterPosition += 1;
                     }
-                    currentLetterPosition += 1;
                 } else {
                     boolean foundWord = false;
                     String targetText = "";

@@ -172,9 +172,9 @@
   },
   {
     "username": "newUser",
-    "password": "newPassword",
-    "parentalID": "PH12",
-    "role": "CHILD",
+    "password": "updatedPassword",
+    "parentalID": "LHUI",
+    "role": "PARENT",
     "settings": {
       "isDarkMode": false,
       "isOnSoundMode": false
@@ -192,7 +192,8 @@
       "playerMaxHighScore": 0,
       "playerTotalGameplayTime": 0.0,
       "playerTotalWordsTypedCorrectly": 0
-    }
+    },
+    "recoveryAnswer": "Lisa"
   },
   {
     "username": "newParent",
