@@ -128,6 +128,13 @@ public class ChoseLevelFrame1 extends JFrame {
         button3.setPreferredSize(new Dimension(250, 50));
         button3.setText("MAIN MENU");
         button3.setFont(new Font("Courier New", Font.BOLD, 20));
+        button3.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                new Menu();
+                ChoseLevelFrame1.this.dispose();
+            }
+        });
         centrePanel.add(button3);
 
 

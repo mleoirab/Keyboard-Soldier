@@ -85,4 +85,48 @@ public class Menu extends JPanel implements ActionListener{
         }
         
     }
+
+    //Constructor that will be used in Miracle's Screens
+    public Menu() {
+        setLayout(null);
+
+        title = new JLabel("Keyboard Soldier");
+        title.setBounds(10,20,300,25);
+        add(title);
+
+        creditspt1 = new JLabel("Created in 2026 winter semester for CS 2212");
+        creditspt1.setBounds(10,40,300,25);
+        add(creditspt1);
+
+        creditspt2 = new JLabel("Created by : names");
+        creditspt2.setBounds(10,60,300,25);
+        add(creditspt2);
+
+        login = new JButton("Login");
+        login.setBounds(10,100,200,25);
+        login.addActionListener(this);
+        add(login);
+
+        highScores = new JButton("View High Scores");
+        highScores.setBounds(10,130,200,25);
+        highScores.addActionListener(this);
+        add(highScores);
+
+        tutorial = new JButton("Tutorial");
+        tutorial.setBounds(10,160,200,25);
+        tutorial.addActionListener(this);
+        add(tutorial);
+
+        controls = new JButton("Parental/Teacher Controls");
+        controls.setBounds(10,190,200,25);
+        controls.addActionListener(this);
+        add(controls);
+
+        exit = new JButton("Exit");
+        exit.setBounds(10,220,200,25);
+        exit.addActionListener(this);
+        add(exit);
+
+        setVisible(true);
+    }
 }
