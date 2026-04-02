@@ -12,6 +12,7 @@ import java.util.List;
 
 import controller.ScreenManager;
 import models.Player;
+import models.ParentalControl;
 import models.HighScoreDatabase;
 import models.ScreenPlayerDatabase;
 
@@ -39,6 +40,19 @@ public class ParentalControls extends JPanel implements ActionListener {
     private String username;
     private Player player;
     private String newPassword;
+    private String userPassword;
+
+    private JLabel promptSecurityLabel;
+    private JLabel promptSecurityQLabel;
+    private JTextField promptSecurityQText;
+    private JButton regainPasswordButton;
+    private JLabel usersPasswordLabel;
+    private JLabel userUsernameLabel;
+    private JTextField userUsernameText;
+    private JLabel usersPasswordIncorrectLabel;
+
+    //keeps track of the number of incorrect passwords the user has entered
+    private int failureCount;
 
     //0, nothing has happened, 1, in reset password, 2 in reset statistics
     private int flag;
@@ -62,10 +76,68 @@ public class ParentalControls extends JPanel implements ActionListener {
         confirm.addActionListener(this);
         add(confirm);
 
-        unsucsessful = new JLabel("Code Incorrect, try again");
-        unsucsessful.setBounds(10,140,100,25);
+        unsucsessful = new JLabel("Password Incorrect, try again");
+        unsucsessful.setBounds(10,140,300,25);
         add(unsucsessful);
         unsucsessful.setVisible(false);
+
+        promptSecurityLabel = new JLabel("Failed login more than 4 times, answer the following security question and input your username:");
+        promptSecurityLabel.setBounds(10,170,300,25);
+        add(promptSecurityLabel);
+        promptSecurityLabel.setVisible(false);
+
+        promptSecurityQLabel = new JLabel("What's your mother's maden name?");
+        promptSecurityQLabel.setBounds(10,200,300,25);
+        add(promptSecurityQLabel);
+        promptSecurityQLabel.setVisible(false);
+
+        promptSecurityQText = new JTextField();
+        promptSecurityQText.setBounds(10,230,200,25);
+        add(promptSecurityQText);
+        promptSecurityQText.setVisible(false);
+
+        userUsernameLabel = new JLabel("Enter your username:");
+        userUsernameLabel.setBounds(10,260,300,25);
+        add(userUsernameLabel);
+        userUsernameLabel.setVisible(false);
+
+        userUsernameText = new JTextField();
+        userUsernameText.setBounds(10,290,200,25);
+        add(userUsernameText);
+        userUsernameText.setVisible(false);
+
+        regainPasswordButton = new JButton("Reclaim Password");
+        regainPasswordButton.setBounds(10,400,200,25);
+        add(regainPasswordButton);
+        regainPasswordButton.setVisible(false);
+
+        usersPasswordLabel = new JLabel();
+        usersPasswordLabel.setBounds(10,320,300,25);
+        add(usersPasswordLabel);
+        usersPasswordLabel.setVisible(false);
+
+        usersPasswordIncorrectLabel = new JLabel("Username and Security question do not match, try again or exit");
+        usersPasswordIncorrectLabel.setBounds(10,320,300,25);
+        add(usersPasswordIncorrectLabel);
+        usersPasswordIncorrectLabel.setVisible(false);
+
+        regainPasswordButton.addActionListener((e ->{
+            if(ScreenPlayerDatabase.recoverPassword(userUsernameText.getText(), promptSecurityQText.getText())!=null){
+                //correctly answered security question for that account:
+                userPassword = ScreenPlayerDatabase.recoverPassword(userUsernameText.getText(), promptSecurityQText.getText());
+                usersPasswordLabel.setText("Your password is "+ userPassword);
+                usersPasswordLabel.setVisible(true);
+                revalidate();
+                repaint();
+            }
+            else{
+                usersPasswordIncorrectLabel.setVisible(true);
+                revalidate();
+                repaint();
+            }
+
+
+        }));
 
         resetGlobalButton = new JButton("Reset High Score Table?");
         resetGlobalButton.setBounds(10,180,300,25);
@@ -207,12 +279,23 @@ public class ParentalControls extends JPanel implements ActionListener {
     public void actionPerformed(ActionEvent e) {
         //this is to sign in
         if(e.getSource() == confirm){
+            promptSecurityLabel.setVisible(false);
+            promptSecurityQLabel.setVisible(false);
+            promptSecurityQText.setVisible(false);
+            regainPasswordButton.setVisible(false);
+            usersPasswordLabel.setVisible(false);
+            userUsernameLabel.setVisible(false);
+            userUsernameText.setVisible(false);
+            usersPasswordIncorrectLabel.setVisible(false);
+            revalidate();
+            repaint();
+
             String code = passwordText.getText();
 
             List<Player> players = ScreenPlayerDatabase.loadPlayers();
             boolean foundCode = false;
             for(Player i:players){
-                if(i.getParentalID().equals(code)&& i.getRole() == Player.Role.PARENT){
+                if(i.getPassword().equals(code)&& i.getRole() == Player.Role.PARENT){
                    foundCode = true;
                    break; 
                 }
@@ -227,6 +310,16 @@ public class ParentalControls extends JPanel implements ActionListener {
 
             }
             else{
+                if(failureCount >=5){
+                    promptSecurityLabel.setVisible(true);
+                    promptSecurityQLabel.setVisible(true);
+                    promptSecurityQText.setVisible(true);
+                    regainPasswordButton.setVisible(true);
+                    usersPasswordLabel.setVisible(true);
+                    userUsernameLabel.setVisible(true);
+                    userUsernameText.setVisible(true);
+                }
+                failureCount++;
                 unsucsessful.setVisible(true);
                 revalidate();
                 repaint();

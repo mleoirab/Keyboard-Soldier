@@ -1,3 +1,5 @@
+package screens;
+
 import javax.swing.*;
 import java.awt.*;
 
@@ -7,14 +9,14 @@ public class PlayerScreenFrame extends JFrame {
     private JPanel warZone;
 
 
-    PlayerScreenFrame(JLabel titleLabel) {
+    public PlayerScreenFrame(JLabel titleLabel) {
         //Some default layouts of the player screens
         this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         this.setResizable(true);
         this.setSize(1000, 800);
 
         //Logo of the window
-        ImageIcon logo = new ImageIcon("/Images/zombie1.png");
+        ImageIcon logo = new ImageIcon("Images/zombie1.png");
         this.setIconImage(logo.getImage());
 
         this.getContentPane().setBackground(Color.BLUE); //window colour

@@ -66,4 +66,17 @@ public class ScreenPlayerDatabase {
         }
         return null; // no player found with that code
     }
+
+    public static String recoverPassword(String username, String recoveryAnswer) {
+    Player p = findPlayer(username);
+    if (p == null) return null; // username not found
+
+    String storedAnswer = p.getRecoveryAnswer();
+    if (storedAnswer == null) return null; // player has no recovery answer set
+
+    if (storedAnswer.equalsIgnoreCase(recoveryAnswer.trim())) {
+        return p.getPassword();
+    }
+    return null; // wrong answer
+}
 }

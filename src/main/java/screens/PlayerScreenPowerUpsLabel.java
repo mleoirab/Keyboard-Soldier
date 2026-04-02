@@ -1,3 +1,5 @@
+package screens;
+
 import javax.swing.*;
 import java.awt.*;
 
@@ -11,27 +13,27 @@ public class PlayerScreenPowerUpsLabel {
 
     PlayerScreenPowerUpsLabel() {
         //Resize the powerUps image
-        ImageIcon powerUp1 = new ImageIcon(PlayerScreenZombie1Label.class.getResource("/Images/orangeFlame.png"));
+        ImageIcon powerUp1 = new ImageIcon(PlayerScreenZombie1Label.class.getResource("Images/orangeFlame.png"));
         Image powerUp1Image = powerUp1.getImage();
         Image resizedPowerUp1Image = powerUp1Image.getScaledInstance(30, 30, Image.SCALE_SMOOTH);
         powerUp1Icon = new ImageIcon(resizedPowerUp1Image);
 
-        ImageIcon powerUp2 = new ImageIcon(PlayerScreenZombie1Label.class.getResource("/Images/blueFlame.png"));
+        ImageIcon powerUp2 = new ImageIcon(PlayerScreenZombie1Label.class.getResource("Images/blueFlame.png"));
         Image powerUp2Image = powerUp2.getImage();
         Image resizedPowerUp2Image = powerUp2Image.getScaledInstance(30, 30, Image.SCALE_SMOOTH);
         powerUp2Icon = new ImageIcon(resizedPowerUp2Image);
 
-        ImageIcon powerUp3 = new ImageIcon(PlayerScreenZombie1Label.class.getResource("/Images/pinkFlame.png"));
+        ImageIcon powerUp3 = new ImageIcon(PlayerScreenZombie1Label.class.getResource("Images/pinkFlame.png"));
         Image powerUp3Image = powerUp3.getImage();
         Image resizedPowerUp3Image = powerUp3Image.getScaledInstance(30, 30, Image.SCALE_SMOOTH);
         powerUp3Icon = new ImageIcon(resizedPowerUp3Image);
 
-        ImageIcon powerUp4 = new ImageIcon(PlayerScreenZombie1Label.class.getResource("/Images/greenFlame.png"));
+        ImageIcon powerUp4 = new ImageIcon(PlayerScreenZombie1Label.class.getResource("Images/greenFlame.png"));
         Image powerUp4Image = powerUp4.getImage();
         Image resizedPowerUp4Image = powerUp4Image.getScaledInstance(30, 30, Image.SCALE_SMOOTH);
         powerUp4Icon = new ImageIcon(resizedPowerUp4Image);
 
-        ImageIcon powerUp5 = new ImageIcon(PlayerScreenZombie1Label.class.getResource("/Images/purpleFlame.png"));
+        ImageIcon powerUp5 = new ImageIcon(PlayerScreenZombie1Label.class.getResource("Images/purpleFlame.png"));
         Image powerUp5Image = powerUp5.getImage();
         Image resizedPowerUp5Image = powerUp5Image.getScaledInstance(30, 30, Image.SCALE_SMOOTH);
         powerUp5Icon = new ImageIcon(resizedPowerUp5Image);

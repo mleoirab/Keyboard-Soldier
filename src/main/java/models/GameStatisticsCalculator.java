@@ -31,7 +31,6 @@ public class GameStatisticsCalculator {
             }
         }
     }
-
     
     public float calculateAccuracy(char[] correct, char[] input) {
         this.errorCount = 0;
@@ -74,5 +73,9 @@ public class GameStatisticsCalculator {
     // Getters for UI display
     public int getScore() {
         return this.score;
+    }
+
+    public float getCurrentWPM(){
+        return currentWPM;
     }
 }

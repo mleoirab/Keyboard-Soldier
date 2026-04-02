@@ -14,13 +14,13 @@
       "coins": 0
     },
     "statistics": {
-      "averageWpm": 0.0,
-      "peakWpm": 0.0,
-      "accuracy": 0.0,
-      "totalErrorCount": 0,
-      "maxHighScore": 0,
-      "totalGameplayTime": 0.0,
-      "totalWordsTypedCorrectly": 0
+      "playerAverageWpm": 0.0,
+      "playerPeakWpm": 0.0,
+      "playerAccuracy": 0.0,
+      "playerTotalErrorCount": 0,
+      "playerMaxHighScore": 100,
+      "playerTotalGameplayTime": 0.0,
+      "playerTotalWordsTypedCorrectly": 0
     }
   },
   {
@@ -38,13 +38,13 @@
       "coins": 0
     },
     "statistics": {
-      "averageWpm": 0.0,
-      "peakWpm": 0.0,
-      "accuracy": 0.0,
-      "totalErrorCount": 0,
-      "maxHighScore": 0,
-      "totalGameplayTime": 0.0,
-      "totalWordsTypedCorrectly": 0
+      "playerAverageWpm": 0.0,
+      "playerPeakWpm": 0.0,
+      "playerAccuracy": 0.0,
+      "playerTotalErrorCount": 0,
+      "playerMaxHighScore": 200,
+      "playerTotalGameplayTime": 0.0,
+      "playerTotalWordsTypedCorrectly": 0
     }
   },
   {
@@ -62,13 +62,13 @@
       "coins": 0
     },
     "statistics": {
-      "averageWpm": 0.0,
-      "peakWpm": 0.0,
-      "accuracy": 0.0,
-      "totalErrorCount": 0,
-      "maxHighScore": 0,
-      "totalGameplayTime": 0.0,
-      "totalWordsTypedCorrectly": 0
+      "playerAverageWpm": 0.0,
+      "playerPeakWpm": 0.0,
+      "playerAccuracy": 0.0,
+      "playerTotalErrorCount": 0,
+      "playerMaxHighScore": 700,
+      "playerTotalGameplayTime": 0.0,
+      "playerTotalWordsTypedCorrectly": 0
     }
   },
   {
@@ -86,13 +86,13 @@
       "coins": 100
     },
     "statistics": {
-      "averageWpm": 0.0,
-      "peakWpm": 0.0,
-      "accuracy": 0.0,
-      "totalErrorCount": 0,
-      "maxHighScore": 0,
-      "totalGameplayTime": 0.0,
-      "totalWordsTypedCorrectly": 0
+      "playerAverageWpm": 0.0,
+      "playerPeakWpm": 0.0,
+      "playerAccuracy": 0.0,
+      "playerTotalErrorCount": 0,
+      "playerMaxHighScore": 5,
+      "playerTotalGameplayTime": 0.0,
+      "playerTotalWordsTypedCorrectly": 0
     }
   },
   {
@@ -110,14 +110,16 @@
       "coins": 0
     },
     "statistics": {
-      "averageWpm": 0.0,
-      "peakWpm": 0.0,
-      "accuracy": 0.0,
-      "totalErrorCount": 0,
-      "maxHighScore": 0,
-      "totalGameplayTime": 0.0,
-      "totalWordsTypedCorrectly": 0
-    }
+      "playerAverageWpm": 0.0,
+      "playerPeakWpm": 0.0,
+      "playerAccuracy": 0.0,
+      "playerTotalErrorCount": 0,
+      "playerMaxHighScore": 0,
+      "playerTotalGameplayTime": 0.0,
+      "playerTotalWordsTypedCorrectly": 0
+    },
+    "recoveryQuestion": "What\u0027s your mother\u0027s maden name?",
+    "recoveryAnswer": "smith"
   },
   {
     "username": "user",
@@ -134,13 +136,13 @@
       "coins": 0
     },
     "statistics": {
-      "averageWpm": 0.0,
-      "peakWpm": 0.0,
-      "accuracy": 0.0,
-      "totalErrorCount": 0,
-      "maxHighScore": 0,
-      "totalGameplayTime": 0.0,
-      "totalWordsTypedCorrectly": 0
+      "playerAverageWpm": 0.0,
+      "playerPeakWpm": 0.0,
+      "playerAccuracy": 0.0,
+      "playerTotalErrorCount": 0,
+      "playerMaxHighScore": 0,
+      "playerTotalGameplayTime": 0.0,
+      "playerTotalWordsTypedCorrectly": 0
     }
   },
   {
@@ -158,13 +160,13 @@
       "coins": 100
     },
     "statistics": {
-      "averageWpm": 0.0,
-      "peakWpm": 0.0,
-      "accuracy": 0.0,
-      "totalErrorCount": 0,
-      "maxHighScore": 0,
-      "totalGameplayTime": 0.0,
-      "totalWordsTypedCorrectly": 0
+      "playerAverageWpm": 0.0,
+      "playerPeakWpm": 0.0,
+      "playerAccuracy": 0.0,
+      "playerTotalErrorCount": 0,
+      "playerMaxHighScore": 0,
+      "playerTotalGameplayTime": 0.0,
+      "playerTotalWordsTypedCorrectly": 0
     }
   }
 ]
