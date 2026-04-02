@@ -2,19 +2,16 @@
     {
         "username": "john_doe",
         "parentalControlPassword": "IamTheBest",
-        "parentalID": "LHUI",
-        "recoveryAnswer": "Leon"
+        "parentalID": "LHUI"
     },
     {
         "username": "fatima_bala",
         "parentalControlPassword": "IamNotTheBest",
-        "parentalID": "LRUW",
-        "recoveryAnswer": "Angela"
+        "parentalID": "LRUW"
     },
     {
         "username": "MH",
         "parentalControlPassword": "IamTheWorst",
-        "parentalID": "O08J",
-        "recoveryAnswer": "Smith"
+        "parentalID": "O08J"
     }
 ]

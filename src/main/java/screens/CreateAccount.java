@@ -180,10 +180,18 @@ public class CreateAccount extends JPanel implements ActionListener{
                 ID = code;
                 recoveryQ = "What's your mother's maden name?";
                 recoveryA = enterValidationText.getText();
-                player = new Player(username,password,ID, recoveryQ);
+                player = new Player(username,password,ID,recoveryA);
             }
-            ScreenPlayerDatabase.addPlayer(player);
-            app.showScreen(ScreenManager.LOGIN);
+            if (ScreenPlayerDatabase.addPlayer(player)) {
+                app.showScreen(ScreenManager.LOGIN);
+            }
+            //***Note:Fatima added**** if the account was not created successfully for other reasons, show an error message
+            else {
+                accountExistsText.setText("Error creating account. Please try again.");
+                accountExistsText.setVisible(true); 
+                revalidate();
+                repaint();
+            }
         });
 
 

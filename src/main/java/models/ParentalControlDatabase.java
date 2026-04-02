@@ -96,35 +96,51 @@ public class ParentalControlDatabase {
         }
         return false;
     }
-    /**Recovers a parental control password for a given parental ID
-     * @param parentalID The parental ID to recover
-     * @param recoveryAnswer The recovery answer to verify
-     * @return true if the recovery answer matches, false otherwise
-     */
-    public boolean recoverPassword(String parentalID, String recoveryAnswer) {
-        for (ParentalControl.ParentalControlData entry : entries) {
-            if (entry.parentalID.equals(parentalID) &&
-                entry.recoveryAnswer.equals(recoveryAnswer)) {
-                return true;
-            }
-        }
-        return false;
-    }
 
-    /** Updates the parental control password for a given parental ID
-     * @param parentalID The parental ID to update
-     * @param newPassword The new password to set
-     * @return true if the password was updated successfully, false if parental ID not found
+    /** Adds a new parental control entry for a parent player
+     * @param username The parent's username
+     * @param parentalID The parent's parental ID
+     * @param parentalControlPassword The parent's parental control password
+     * @return true if the entry was added successfully, false otherwise
      */
-    public boolean updatePassword(String parentalID, String newPassword) {
+    public boolean addParentalControlEntry(String username, String parentalID, String parentalControlPassword) {
+        if (username == null || parentalID == null || parentalControlPassword == null) {
+            System.err.println("Invalid parental control data: username, parentalID, and password cannot be null");
+            return false;
+        }
+
+        // Check if entry already exists for this parental ID
         for (ParentalControl.ParentalControlData entry : entries) {
             if (entry.parentalID.equals(parentalID)) {
-                entry.parentalControlPassword = newPassword;
-                return saveDatabase();
+                System.err.println("Parental control entry already exists for parental ID: " + parentalID);
+                return false;
             }
         }
 
-        System.err.println("Parental ID not found: " + parentalID);
-        return false;
+        // Create new entry
+        ParentalControl.ParentalControlData newEntry = new ParentalControl.ParentalControlData();
+        newEntry.username = username;
+        newEntry.parentalID = parentalID;
+        newEntry.parentalControlPassword = parentalControlPassword;
+
+        entries.add(newEntry);
+        return saveDatabase();
     }
+
+    // /** Updates the parental control password for a given parental ID
+    //  * @param parentalID The parental ID to update
+    //  * @param newPassword The new password to set
+    //  * @return true if the password was updated successfully, false if parental ID not found
+    //  */
+    // public boolean updatePassword(String parentalID, String newPassword) {
+    //     for (ParentalControl.ParentalControlData entry : entries) {
+    //         if (entry.parentalID.equals(parentalID)) {
+    //             entry.parentalControlPassword = newPassword;
+    //             return saveDatabase();
+    //         }
+    //     }
+
+    //     System.err.println("Parental ID not found: " + parentalID);
+    //     return false;
+    // }
 }
