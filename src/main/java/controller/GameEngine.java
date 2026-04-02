@@ -22,6 +22,7 @@ public class GameEngine {
     private static Level[] levelList;
     private static int remainingHP;
     private static int errorCount;
+    private static int totalTyped;
     private static GameStatisticsCalculator statistics;
     private static Timer countdownTimer;
     private static Timer WPMAccuracyTimer;
@@ -81,8 +82,24 @@ public class GameEngine {
         }
     }
 
+    public void removeZombie(Zombie zombie){
+        for (int i = 0; i < activeZombies.length; i++) {
+            if(activeZombies[i].equals(zombie)){
+                Zombie[] tmpArray = new Zombie[activeZombies.length - 1];
+                for (int j = 0; j < i; j++) {
+                    tmpArray[j] = activeZombies[j];
+                }
+                for (int j = i; j < activeZombies.length - 1; j++) {
+                    tmpArray[j] = activeZombies[j + 1];
+                }
+                activeZombies = tmpArray;
+            }
+        }
+    }
+
     /** Spawns a new zombie onto the screen, and adds it to the list
      * of active zombies.
+     * @param word The word the zombie will spawn with (optional)
      * @see clearZombies
      */
     public void spawnZombie(){
@@ -91,6 +108,17 @@ public class GameEngine {
         for (int i = 0; i < activeZombies.length; i++) {
             tmpArray[i] = activeZombies[i];
         }
+        tmpArray[tmpArray.length - 1] = newZombie;
+        activeZombies = tmpArray;
+    }
+
+    public void spawnZombie(String word){
+        Zombie newZombie = new Zombie(word);
+        Zombie[] tmpArray = new Zombie[activeZombies.length + 1];
+        for (int i = 0; i < activeZombies.length; i++) {
+            tmpArray[i] = activeZombies[i];
+        }
+        tmpArray[tmpArray.length - 1] = newZombie;
         activeZombies = tmpArray;
     }
 
@@ -192,11 +220,18 @@ public class GameEngine {
         return activeZombies;
     }
 
-    /** Gets the 
-     * @return the active player
+    /** Gets the level start time
+     * @return the level start time
      */
     public int getLevelStartTime(){
         return levelStartTime;
+    }
+
+    /** Gets the total words typed
+     * @return the total words typed
+     */
+    public int getTotalTyped(){
+        return totalTyped;
     }
 
     /** Sets the active player
@@ -232,6 +267,13 @@ public class GameEngine {
      */
     public void setLevelList(Level[] levelList) {
         this.levelList = levelList;
+    }
+
+    /** Sets the level list
+     * @param levelList sets the new total typed
+     */
+    public void setTotalTyped(int newTotalTyped){
+        this.totalTyped = newTotalTyped;
     }
 
     /** Sets the level starting time 

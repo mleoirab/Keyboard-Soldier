@@ -2,11 +2,18 @@ package screens;
 
 import javax.swing.*;
 import java.awt.*;
+import java.awt.event.KeyAdapter;
+import java.awt.event.KeyEvent;
+import java.time.chrono.JapaneseChronology;
+
+import controller.GameEngine;
+import models.Zombie;
 
 public class PlayerScreenFrame extends JFrame {
     private JPanel topPanel; //Panel for the header and title
     private JPanel typingBox; //Panel for the typing box
     private JPanel warZone;
+    private GameEngine gameEngine = new GameEngine();
 
 
     public PlayerScreenFrame(JLabel titleLabel) {
@@ -38,6 +45,14 @@ public class PlayerScreenFrame extends JFrame {
         this.add(typingBoxPanel, BorderLayout.SOUTH);
 
         this.setVisible(true);
+
+        JPanel textPanel = new JPanel(new FlowLayout());
+        JTextField inputField = new JTextField(20);
+        JLabel typedText = new JLabel("");
+        textPanel.add(inputField);
+        textPanel.add(typedText);
+
+        typingBoxPanel.add(textPanel, BorderLayout.SOUTH);
     }
 
     //Method to add a panel for level title and header
@@ -105,7 +120,77 @@ public class PlayerScreenFrame extends JFrame {
         RoundedPanel typingBox = new RoundedPanel();
         typingBox.setPreferredSize(new Dimension(250, 150));
         emptyCenterPanel.add(typingBox);
+        
+        //Text that the player is currently typing
+        typingBox.setPreferredSize(new Dimension(250, 150));
+        typingBox.setLayout(new BoxLayout(typingBox, BoxLayout.Y_AXIS));
+        
+        JLabel typedText = new JLabel("");
+        
+        typedText.setAlignmentX(Component.CENTER_ALIGNMENT);
+        typingBox.add(typedText, BorderLayout.NORTH);
+        JTextField inputField = new JTextField(20);
+        inputField.setMaximumSize(inputField.getPreferredSize());
+        inputField.setAlignmentX(Component.CENTER_ALIGNMENT);
+        typingBox.add(inputField, BorderLayout.NORTH);
+        
+        //DEBUG
+
+        gameEngine.spawnZombie("word");
+
+        //DEBUG
+
+        inputField.addKeyListener(new KeyAdapter() {
+            boolean zombieSelected = false;
+            Zombie selectedZombie;
+            int currentLetterPosition = 0;
+            public void keyReleased(KeyEvent e) {
+                gameEngine.setTotalTyped(gameEngine.getTotalTyped() + 1);
+                String text = inputField.getText();
+                if (e.getKeyCode() == KeyEvent.VK_BACK_SPACE) {
+                    // Do nothing
+                } else if(zombieSelected == true){
+                    if(text.toCharArray()[currentLetterPosition] != selectedZombie.getWord().toCharArray()[currentLetterPosition]){
+                        gameEngine.setErrorCount(gameEngine.getErrorCount() + 1);
+                    } else {
+                        if(text.length() == selectedZombie.getWord().length()){
+                            gameEngine.removeZombie(selectedZombie);
+                            selectedZombie = null;
+                            zombieSelected = false;
+                            currentLetterPosition = 0;
+                            text = "";
+                            inputField.setText("");
+                            typedText.setText("");
+                        }
+                    }
+                } else {
+                    boolean foundWord = false;
+                    String targetText = "";
+                    for (Zombie zombie : gameEngine.getActiveZombies()) {
+                        if(text.toCharArray()[0] == zombie.getWord().toCharArray()[0]){
+                            zombie.setIsFocused(true);
+                            targetText = zombie.getWord();
+                            typedText.setText(zombie.getWord());
+                            zombieSelected = true;
+                            foundWord = true;
+                            currentLetterPosition = 1;
+                            selectedZombie = zombie;
+                            break;
+                        }
+                    }
+                    if (foundWord == false) {
+                        System.out.println(inputField.getText());
+                        gameEngine.setErrorCount(gameEngine.getErrorCount() + 1);
+                        inputField.setText("");
+                        typedText.setText("");
+                        text = "";
+                    }
+                }
+            }
+        });
+
         return bottomPanel;
     }
+
 }
 
