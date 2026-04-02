@@ -99,7 +99,7 @@ public class GameEngine {
      * @see calculateAccuracy
      */
     public static int calculateCurrentWPM(int timerValue, String text){
-        return statistics.calculateCurrentWPM(timerValue, text);
+        return (int)statistics.getCurrentWPM();
     }
 
     /** Calls the statistics subclass to calculate the current accuracy
