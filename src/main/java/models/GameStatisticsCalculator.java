@@ -116,8 +116,4 @@ public class GameStatisticsCalculator {
     public int getErrorCount() {
         return this.errorCount;
     }
-
-    public float getPeakWPM(){
-        return peakWPM;
-    }
 }
