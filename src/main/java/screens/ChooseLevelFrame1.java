@@ -1,8 +1,11 @@
+package screens;
+
+import controller.ScreenManager;
+
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import java.beans.PropertyChangeListener;
 
 
 public class ChoseLevelFrame1 extends JFrame {
@@ -10,9 +13,11 @@ public class ChoseLevelFrame1 extends JFrame {
     private JPanel middlePanel;
     private JPanel bottomPanel;
     private int lastLevel = 1;
+    private ScreenManager app;
 
-    public ChoseLevelFrame1() {
+    public ChoseLevelFrame1(ScreenManager app) {
         //Frame defaults
+        this.app = app;
         this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         this.setResizable(true);
         this.setSize(1000, 800);
@@ -106,7 +111,7 @@ public class ChoseLevelFrame1 extends JFrame {
         button2.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                ChoseLevelFrame2 goToChoseLevelFrame2 = new ChoseLevelFrame2();
+                ChooseLevelFrame2 goToChooseLevelFrame2 = new ChooseLevelFrame2();
                 ChoseLevelFrame1.this.dispose();
             }
         });
@@ -126,6 +131,13 @@ public class ChoseLevelFrame1 extends JFrame {
         button3.setPreferredSize(new Dimension(250, 50));
         button3.setText("MAIN MENU");
         button3.setFont(new Font("Courier New", Font.BOLD, 20));
+        button3.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                app.showScreen(ScreenManager.MENU);
+                ChoseLevelFrame1.this.dispose();
+            }
+        });
         centrePanel.add(button3);
 
 
@@ -152,7 +164,7 @@ public class ChoseLevelFrame1 extends JFrame {
     }
 
     public static void main(String[] args) {
-        ChoseLevelFrame1 choseLevelFrame1 = new ChoseLevelFrame1();
+        new ChoseLevelFrame1(this);
     }
 
 
