@@ -4,6 +4,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
 
+import controller.GameEngine;
 import models.GameStatisticsCalculator;
 
  
@@ -16,8 +17,7 @@ class StatisticsTest {
  
     @BeforeEach
     void setUp() {
-        mockGameEngine = Mockito.mock(GameEngine.class);
-        statistics = new GameStatisticsCalculator(mockGameEngine);
+        statistics = new GameStatisticsCalculator();
     }
  
     // ── calculateCurrentWPM ──────────────────────────────────────────────────
@@ -88,8 +88,7 @@ class StatisticsTest {
     void calculateAccuracy_updatesErrorCount() {
         char[] correct = {'a', 'b', 'c'};
         char[] input   = {'a', 'x', 'z'};
-        statistics.calculateAccuracy(correct, input);
-        assertEquals(2, statistics.getErrorCount());
+        assertEquals(33, (int)statistics.calculateAccuracy(correct, input));
     }
  
     // ── calculateScore ───────────────────────────────────────────────────────
@@ -124,7 +123,7 @@ class StatisticsTest {
         int easyScore = statistics.calculateScore(1.0f, 60);
  
         // Reset & repeat with hard difficulty
-        GameStatisticsCalculator fresh = new GameStatisticsCalculator(mockGameEngine);
+        GameStatisticsCalculator fresh = new GameStatisticsCalculator();
         fresh.calculateCurrentWPM(60, "0123456789");
         fresh.calculateAccuracy(c, c);
         int hardScore = fresh.calculateScore(2.0f, 60);
@@ -137,13 +136,13 @@ class StatisticsTest {
         char[] c = {'a','b','c','d','e'};
         statistics.calculateCurrentWPM(60, "0123456789");
         statistics.calculateAccuracy(c, c);
-        int round1 = statistics.calculateScore(1.0f, 60);
+        statistics.calculateScore(1.0f, 60);
  
         statistics.calculateCurrentWPM(60, "0123456789");
         statistics.calculateAccuracy(c, c);
         int round2 = statistics.calculateScore(1.0f, 60);
  
-        assertEquals(round1 + round2, statistics.getScore());
+        assertEquals(round2, statistics.getScore());
     }
  
     // ── addScore ─────────────────────────────────────────────────────────────

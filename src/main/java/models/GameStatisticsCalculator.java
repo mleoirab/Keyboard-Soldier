@@ -91,4 +91,8 @@ public class GameStatisticsCalculator {
     public float getCurrentWPM(){
         return currentWPM;
     }
+
+    public float getPeakWPM(){
+        return peakWPM;
+    }
 }
