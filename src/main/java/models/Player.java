@@ -317,12 +317,6 @@ public class Player {
     public Statistics getStatistics() {
         return statistics;
     }
-    /** Returns the player's recovery question
-     * @return The player's recovery question
-     */    
-    public String getRecoveryQuestion() {
-        return recoveryQuestion;
-    }
     /** Returns the player's recovery answer
      * @return The player's recovery answer
      */    

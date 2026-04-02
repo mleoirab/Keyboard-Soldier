@@ -180,7 +180,7 @@ public class CreateAccount extends JPanel implements ActionListener{
                 ID = code;
                 recoveryQ = "What's your mother's maden name?";
                 recoveryA = enterValidationText.getText();
-                player = new Player(username,password,ID, recoveryQ, recoveryA);
+                player = new Player(username,password,ID, recoveryQ);
             }
             ScreenPlayerDatabase.addPlayer(player);
             app.showScreen(ScreenManager.LOGIN);
