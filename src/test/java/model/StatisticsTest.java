@@ -4,20 +4,20 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
 
-import models.Statistics;
+import models.GameStatisticsCalculator;
 
  
 import static org.junit.jupiter.api.Assertions.*;
  
 class StatisticsTest {
  
-    private Statistics statistics;
+    private GameStatisticsCalculator statistics;
     private GameEngine mockGameEngine;
  
     @BeforeEach
     void setUp() {
         mockGameEngine = Mockito.mock(GameEngine.class);
-        statistics = new Statistics(mockGameEngine);
+        statistics = new GameStatisticsCalculator(mockGameEngine);
     }
  
     // ── calculateCurrentWPM ──────────────────────────────────────────────────
@@ -124,7 +124,7 @@ class StatisticsTest {
         int easyScore = statistics.calculateScore(1.0f, 60);
  
         // Reset & repeat with hard difficulty
-        Statistics fresh = new Statistics(mockGameEngine);
+        GameStatisticsCalculator fresh = new GameStatisticsCalculator(mockGameEngine);
         fresh.calculateCurrentWPM(60, "0123456789");
         fresh.calculateAccuracy(c, c);
         int hardScore = fresh.calculateScore(2.0f, 60);

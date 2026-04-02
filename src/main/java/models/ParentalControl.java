@@ -23,10 +23,9 @@ public class ParentalControl {
 
     /** Helper class to map parental control data from the database */
     public static class ParentalControlData {
+        String username;
         String parentalControlPassword;
         String parentalID;
-        String recoveryQuestion;
-        String recoveryAnswer;
     }
 
     /** Initializes a new ParentalControl instance
@@ -34,7 +33,7 @@ public class ParentalControl {
      * @param playerDatabase The player database to access and modify player data
      * @param parentalControlPath The path to the parental control JSON file
      */
-    public ParentalControl(Player parent, Player selectedPlayer, PlayerDatabase playerDatabase,String filename) {
+    public ParentalControl(Player parent, Player selectedPlayer,String filename) {
         this.parent = parent;
         this.selectedPlayer  = selectedPlayer;
         this.parentalControlDatabase = new ParentalControlDatabase(filename);
@@ -55,24 +54,6 @@ public class ParentalControl {
         return isAuthenticated;
 
     }
-
-    /** Recovers parental control access via the security question
-     * @param answer The answer to the recovery question
-     * @param newPassword The new parental control password to set
-     * @return true if recovery was successful, false otherwise
-     */
-    public boolean recoverAccess(String answer, String newPassword) {
-        if (parent.getRecoveryAnswer() == null) {
-            return false;
-        }
-
-        if (!parent.getRecoveryAnswer().equals(answer)) {
-            return false;
-        }
-
-        isAuthenticated = true;
-        return parentalControlDatabase.updatePassword(parent.getParentalID(), newPassword);
-}
 
     /** Resets the password for the selected player if the parent is authenticated
      * @param newPassword The new password to set
@@ -116,22 +97,22 @@ public class ParentalControl {
         return true;
     }
 
-    /** Deletes the account for the selected player if the parent is authenticated
-     * @return true if the account was deleted successfully, false otherwise
-     */
-    public boolean deletePlayerAccount() {
-        if (!isAuthenticated || selectedPlayer == null) {
-            return false;
-        }
+    // /** Deletes the account for the selected player if the parent is authenticated
+    //  * @return true if the account was deleted successfully, false otherwise
+    //  */
+    // public boolean deletePlayerAccount() {
+    //     if (!isAuthenticated || selectedPlayer == null) {
+    //         return false;
+    //     }
 
-        List<Player> allPlayers = ScreenPlayerDatabase.loadPlayers();
-        allPlayers.removeIf(player -> player.getUsername().equals(selectedPlayer.getUsername()));
-        ScreenPlayerDatabase.savePlayers(allPlayers);
+    //     List<Player> allPlayers = ScreenPlayerDatabase.loadPlayers();
+    //     allPlayers.removeIf(player -> player.getUsername().equals(selectedPlayer.getUsername()));
+    //     ScreenPlayerDatabase.savePlayers(allPlayers);
 
-        selectedPlayer = null; // Clear the selected player after deletion
-        isAuthenticated = false; // Log out the parent after account deletion
-        return true;
-    }
+    //     selectedPlayer = null; // Clear the selected player after deletion
+    //     isAuthenticated = false; // Log out the parent after account deletion
+    //     return true;
+    // }
 
     /** Returns whether the parent is currently authenticated
      * @return true if authenticated, false otherwise

@@ -21,7 +21,8 @@
       "playerMaxHighScore": 100,
       "playerTotalGameplayTime": 0.0,
       "playerTotalWordsTypedCorrectly": 0
-    }
+    },
+    "recoveryAnswer": "Leon"
   },
   {
     "username": "michael_smith",
@@ -69,7 +70,8 @@
       "playerMaxHighScore": 700,
       "playerTotalGameplayTime": 0.0,
       "playerTotalWordsTypedCorrectly": 0
-    }
+    },
+    "recoveryAnswer": "Angela"
   },
   {
     "username": "child",
@@ -118,8 +120,7 @@
       "playerTotalGameplayTime": 0.0,
       "playerTotalWordsTypedCorrectly": 0
     },
-    "recoveryQuestion": "What\u0027s your mother\u0027s maden name?",
-    "recoveryAnswer": "smith"
+    "recoveryAnswer": "Smith"
   },
   {
     "username": "user",

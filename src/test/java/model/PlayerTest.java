@@ -12,9 +12,9 @@ public class PlayerTest {
         
         @BeforeEach
         public void setUp() {
-            parentPlayer = new Player("john_doe", "password123", "GH67890", "What's your mother's maiden name?", "Lisa");
-            childPlayer = new Player("jane_doe", "password456", "GH67890", "What's your mother's maiden name?", "Lisa");
-            parentPlayer2 = new Player("bob_smith", "password789", "H5678", "What's your mother's maiden name?", "George");
+            parentPlayer = new Player("john_doe", "password123", "GH67890", "Lisa");
+            childPlayer = new Player("jane_doe", "password456", "GH67890", "Katherine");
+            parentPlayer2 = new Player("bob_smith", "password789", "H5678", "Mike");
         }
 
         // Test getters
