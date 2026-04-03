@@ -24,6 +24,7 @@ screens\PlayerScreenLevel1Frame.class
 screens\PlayerScreenShooterLabel.class
 screens\ChoseLevelFrame2$3.class
 screens\Leaderboard.class
+screens\Menu$2.class
 screens\Shop.class
 screens\PlayThisLevelForResumeFrame$1.class
 screens\ChoseLevelFrame1$1.class
@@ -31,6 +32,7 @@ screens\PlayerScreenFrame$1.class
 models\Player$Statistics.class
 screens\PlayerScreenLevel2Frame.class
 screens\RoundedButton.class
+screens\Menu$3.class
 screens\ChoseLevelFrame1$2.class
 screens\ChoseLevelFrame1.class
 screens\PlayerScreenHeaderPanel.class
@@ -67,7 +69,9 @@ screens\PlayerTutorialScreen1Frame.class
 models\Player$Settings.class
 models\WordDatabase$LevelWord.class
 screens\PlayThisLevelFrame$1.class
+screens\Menu$1.class
 screens\ChoseLevelFrame2$4.class
 models\ScreenPlayerDatabase.class
 controller\Main.class
 screens\CustomFont.class
+screens\Menu$4.class
