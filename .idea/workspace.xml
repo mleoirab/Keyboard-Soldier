@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="ec1e824d-fb88-47bc-90b0-2db23bb6975a" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/src/main/java/screens/ChoseLevelFrame1.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/screens/ChoseLevelFrame1.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/screens/Menu.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/screens/Menu.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/controller/GameEngine.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/controller/ScreenManager.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/controller/ScreenManager.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/screens/CreateAccount.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/screens/Images/blueFlame.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/screens/Images/editedUFO.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/screens/Images/greenFlame.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/screens/Images/life.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/screens/Images/orangeFlame.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/screens/Images/pinkFlame.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/screens/Images/purpleFlame.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/screens/Images/ufo.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/screens/Images/zombie1.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/screens/Images/zombie2.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/screens/Images/zombie3.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/screens/Login.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/screens/ParentalControls.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/screens/Shop.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/screens/Shop.class" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 1
+}</component>
+  <component name="ProjectId" id="3BjFsYiNcnnY7vEXcob2GV6DuXs" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;Application.ChooseLevelFrame1.executor&quot;: &quot;Run&quot;,
+    &quot;Application.ChoseLevelFrame1.executor&quot;: &quot;Run&quot;,
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
+    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
+    &quot;last_opened_file_path&quot;: &quot;/Users/miracleirabor/Desktop/COMPSCI 2212/2212 Project (The Full Group's Work)/group42&quot;,
+    &quot;project.structure.last.edited&quot;: &quot;Project&quot;,
+    &quot;project.structure.proportion&quot;: &quot;0.0&quot;,
+    &quot;project.structure.side.proportion&quot;: &quot;0.0&quot;
+  }
+}</component>
+  <component name="RunManager" selected="Application.ChoseLevelFrame1">
+    <configuration name="ChooseLevelFrame1" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
+      <option name="MAIN_CLASS_NAME" value="screens.ChooseLevelFrame1" />
+      <module name="keyboard-soldier" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="screens.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="ChoseLevelFrame1" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
+      <option name="MAIN_CLASS_NAME" value="screens.ChoseLevelFrame1" />
+      <module name="keyboard-soldier" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="screens.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration default="true" type="JetRunConfigurationType">
+      <module name="group42" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration default="true" type="KotlinStandaloneScriptRunConfigurationType">
+      <module name="group42" />
+      <option name="filePath" />
+      <method v="2" />
+    </configuration>
+    <recent_temporary>
+      <list>
+        <item itemvalue="Application.ChoseLevelFrame1" />
+        <item itemvalue="Application.ChooseLevelFrame1" />
+      </list>
+    </recent_temporary>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="ec1e824d-fb88-47bc-90b0-2db23bb6975a" name="Changes" comment="" />
+      <created>1774994779573</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1774994779573</updated>
+    </task>
+    <servers />
+  </component>
+</project>

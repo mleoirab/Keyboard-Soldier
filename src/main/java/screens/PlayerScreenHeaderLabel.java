@@ -1,62 +1,57 @@
 package screens;
 
 import javax.swing.*;
-import javax.swing.border.EmptyBorder;
 import java.awt.*;
-
 import controller.GameEngine;
 
 public class PlayerScreenHeaderLabel extends JPanel {
-    private int score = 0;
-    private GameEngine gameEngine = new GameEngine();
-    private int timeRemaining = gameEngine.getTimeRemaining();
-    private float wpm = 0;
-    private JPanel livesCell;
-    private int livesLeft = 5;
-    private JPanel powerUpsCell;
-    private int[] powerUpsLeft = {1,1,1,1,1};
-    private JLabel scoreLabel;
-    private JLabel timeRemainingLabel;
-    private JLabel wpmLabel;
-    private final Font STATS_FONT = new Font("Courier New", Font.BOLD, 20);
-    Timer timer = new Timer(1000, e -> {
-        timeRemaining = gameEngine.getTimeRemaining();
-        score = gameEngine.getScore();
-        wpm = gameEngine.calculateCurrentWPM();
-        scoreLabel.setText(String.valueOf(score));
-        timeRemainingLabel.setText(String.valueOf(timeRemaining));
-        wpmLabel.setText(String.valueOf(wpm));
-    });
 
-    public PlayerScreenHeaderLabel(JLabel title) {
-        timer.start();
+    private final GameEngine gameEngine; // Reference to actual game engine
+    private final JLabel scoreLabel;
+    private final JLabel timeRemainingLabel;
+    private final JLabel wpmLabel;
+    private final JPanel livesCell;
+    private final JPanel powerUpsCell;
+
+    private final Font STATS_FONT = new Font("Courier New", Font.BOLD, 20);
+
+    public PlayerScreenHeaderLabel(JLabel title, GameEngine gameEngine) {
+        this.gameEngine = gameEngine; // use the same instance
+
         this.setBackground(Color.BLUE);
         this.setLayout(new BorderLayout());
 
-
-        //Row 1
+        // Row 1: Title
         title.setHorizontalAlignment(JLabel.CENTER);
         title.setForeground(Color.WHITE);
-        this.add(title,   BorderLayout.NORTH);
+        this.add(title, BorderLayout.NORTH);
 
-        //Grid that will arrange the stats
+        // Stats grid
         JPanel statsPanel = new JPanel(new GridLayout(2, 5));
-        statsPanel.setBackground(Color.blue);
+        statsPanel.setBackground(Color.BLUE);
 
-        // Row 2 (titles)
+        // Row 2: Titles
         statsPanel.add(createLabel("SCORE"));
         statsPanel.add(createLabel("TIME REMAINING"));
         statsPanel.add(createLabel("LIVES"));
         statsPanel.add(createLabel("POWER-UPS"));
         statsPanel.add(createLabel("WPM"));
 
-        // Row 3 (dashes)
-        //Get the labels that will be displayed and add them
-        scoreLabel = getScore();
-        timeRemainingLabel = getTimeRemaining();
-        wpmLabel = getWPM();
-        this.livesCell = getLivesLeft();
-        this.powerUpsCell = getPowerUps();
+        // Row 3: Actual values
+        scoreLabel = new JLabel("0", JLabel.CENTER);
+        scoreLabel.setForeground(Color.WHITE);
+        scoreLabel.setFont(STATS_FONT);
+
+        timeRemainingLabel = new JLabel(String.valueOf(gameEngine.getTimeRemaining()), JLabel.CENTER);
+        timeRemainingLabel.setForeground(Color.WHITE);
+        timeRemainingLabel.setFont(STATS_FONT);
+
+        wpmLabel = new JLabel("0", JLabel.CENTER);
+        wpmLabel.setForeground(Color.WHITE);
+        wpmLabel.setFont(STATS_FONT);
+
+        livesCell = getLivesLeft();
+        powerUpsCell = getPowerUps();
 
         statsPanel.add(scoreLabel);
         statsPanel.add(timeRemainingLabel);
@@ -65,90 +60,52 @@ public class PlayerScreenHeaderLabel extends JPanel {
         statsPanel.add(wpmLabel);
 
         this.add(statsPanel, BorderLayout.CENTER);
+
+        // Timer to update labels every second
+        Timer timer = new Timer(1000, e -> updateStats());
+        timer.start();
     }
 
-    //Method to add the level header label to the panel
-    public JLabel addTitleLabel(JLabel label) {
-        return label;
+    private void updateStats() {
+        scoreLabel.setText(String.valueOf(gameEngine.getScore()));
+        timeRemainingLabel.setText(String.valueOf(gameEngine.getTimeRemaining()));
+        wpmLabel.setText(String.format("%.2f", gameEngine.calculateCurrentWPM()));
+        
+        //DEBUG 
+        int score = gameEngine.getScore();
+        int time = gameEngine.getTimeRemaining();
+        double wpm = gameEngine.calculateCurrentWPM();
+        System.out.println("DEBUG: score=" + score + ", time=" + time + ", wpm=" + wpm);
+    
+        scoreLabel.setText(String.valueOf(score));
+        timeRemainingLabel.setText(String.valueOf(time));
+        wpmLabel.setText(String.format("%.2f", wpm));
     }
 
-    public JLabel createLabel(String text) {
+    private JLabel createLabel(String text) {
         JLabel label = new JLabel(text, JLabel.CENTER);
         label.setForeground(Color.RED);
         label.setFont(STATS_FONT);
         return label;
     }
 
-    //Method that will display the time remaining
-    public  JLabel getTimeRemaining() {
-        JLabel label = new JLabel(String.valueOf(timeRemaining), JLabel.CENTER);
-        label.setForeground(Color.WHITE);
-        label.setFont(STATS_FONT);
-        return label;
-    }
-
-    //Method that will display the score
-    public JLabel getScore() {
-        JLabel label = new JLabel(String.valueOf(score), JLabel.CENTER);
-        label.setForeground(Color.WHITE);
-        label.setFont(STATS_FONT);
-        return label;
-    }
-
-    //Method that will display the wpm
-    public JLabel getWPM()  {
-        JLabel label = new JLabel(String.valueOf(wpm), JLabel.CENTER);
-        label.setForeground(Color.WHITE);
-        label.setFont(STATS_FONT);
-        return label;
-    }
-
-    //Method that will display the lives left
-    public JPanel getLivesLeft() {
-        //Arrange lives left in the header panel
+    private JPanel getLivesLeft() {
         JPanel panel = new JPanel(new FlowLayout(FlowLayout.CENTER, 5, 0));
         panel.setBackground(Color.BLUE);
-
-        for (int i = 0; i < livesLeft; i++) {
-            PlayerScreenLivesLabel playerScreenLivesLabel = new PlayerScreenLivesLabel();
-            JLabel label = new JLabel(playerScreenLivesLabel.getLivesIcon());
-            label.setVerticalAlignment(JLabel.CENTER);
-            label.setHorizontalAlignment(JLabel.CENTER);
-            panel.add(label);
+        for (int i = 0; i < 5; i++) {
+            PlayerScreenLivesLabel livesIcon = new PlayerScreenLivesLabel();
+            panel.add(new JLabel(livesIcon.getLivesIcon()));
         }
         return panel;
     }
 
-
-    //Method that will display the power ups available
-    public  JPanel getPowerUps() {
-        int powerUpsRemaining = powerUpsLeft();
-        JPanel panel = new JPanel(new FlowLayout(FlowLayout.CENTER, powerUpsRemaining, 0));
+    private JPanel getPowerUps() {
+        JPanel panel = new JPanel(new FlowLayout(FlowLayout.CENTER, 5, 0));
         panel.setBackground(Color.BLUE);
-
-        PlayerScreenPowerUpsLabel playerScreenPowerUpsLabel = new PlayerScreenPowerUpsLabel();
+        PlayerScreenPowerUpsLabel powerUpIcon = new PlayerScreenPowerUpsLabel();
         for (int i = 0; i < 5; i++) {
-                if (powerUpsLeft[i] == 1) {
-                    JLabel label = new JLabel(playerScreenPowerUpsLabel.getPowerUpIcon(i + 1));
-                    label.setVerticalAlignment(JLabel.CENTER);
-                    label.setHorizontalAlignment(JLabel.CENTER);
-                    panel.add(label);
-                }
+            panel.add(new JLabel(powerUpIcon.getPowerUpIcon(i + 1)));
         }
-
         return panel;
     }
-
-    //PowerUps left calculator method
-    public int powerUpsLeft() {
-        int sum = 0;
-        for (int i = 0; i < 5; i++) {
-            sum += powerUpsLeft[i];
-        }
-        return sum;
-    }
-
-    
 }
-
-

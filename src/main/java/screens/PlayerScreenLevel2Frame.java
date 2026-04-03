@@ -14,21 +14,9 @@ public class PlayerScreenLevel2Frame {
         levelTitle.setAlignmentX(Component.CENTER_ALIGNMENT);
 
         //Add the player screen style
-        PlayerScreenFrame playerLevel2ScreenFrame = new PlayerScreenFrame(levelTitle);
-
-        //Add zombie label
-        PlayerScreenZombie1Label playerScreenZombie1Label = new PlayerScreenZombie1Label();
-        PlayerScreenZombie2Label playerScreenZombie2Label = new PlayerScreenZombie2Label();
-
-        //Arrange zombies
-        //Arrange zombie 1 in the war zone panel
-        for (int i = 0; i < 5; i++) {
-            JLabel zombie1Label = new JLabel();
-            zombie1Label.setIcon(playerScreenZombie1Label.getZombie1Icon());
-            zombie1Label.setVerticalAlignment(JLabel.CENTER);
-            zombie1Label.setHorizontalAlignment(JLabel.CENTER);
-            playerLevel2ScreenFrame.addToWarZone(zombie1Label);
-        }
+        ZombiePanelLevel2 zombiePanelLevel2 = new ZombiePanelLevel2();
+        PlayerScreenFrame playerLevel2ScreenFrame = new PlayerScreenFrame(levelTitle, zombiePanelLevel2, 2  );
+  
 
         playerLevel2ScreenFrame.setVisible(true);
 
