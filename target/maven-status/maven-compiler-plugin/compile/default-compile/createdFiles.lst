@@ -10,6 +10,7 @@ models\Player$Progress.class
 screens\PlayerScreenZombie2Label.class
 models\Leaderboard.class
 screens\ChoseLevelFrame2$2.class
+screens\Menu$LoginStandalone.class
 screens\PlayerScreenLevel3Frame.class
 screens\PlayThisLevelFrame$2.class
 screens\StatisticsFrame.class
@@ -26,6 +27,7 @@ screens\Leaderboard.class
 screens\Shop.class
 screens\PlayThisLevelForResumeFrame$1.class
 screens\ChoseLevelFrame1$1.class
+screens\PlayerScreenFrame$1.class
 models\Player$Statistics.class
 screens\PlayerScreenLevel2Frame.class
 screens\RoundedButton.class
@@ -61,6 +63,7 @@ models\RestoreHealthPowerUp.class
 controller\SoundManager.class
 models\ParentalControl.class
 screens\RoundedPanel.class
+screens\PlayerTutorialScreen1Frame.class
 models\Player$Settings.class
 models\WordDatabase$LevelWord.class
 screens\PlayThisLevelFrame$1.class

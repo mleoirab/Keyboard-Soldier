@@ -8,7 +8,7 @@ public class PlayerScreenZombie3Label {
 
     PlayerScreenZombie3Label() {
         //Resize the zombie3.png image
-        ImageIcon zombie3 = new ImageIcon(PlayerScreenZombie2Label.class.getResource("/Images/zombie3.png"));
+        ImageIcon zombie3 = new ImageIcon(PlayerScreenZombie2Label.class.getResource("Images/zombie3.png"));
         Image zombie3Image = zombie3.getImage();
         Image resizedZombie3Image = zombie3Image.getScaledInstance(100, 100, Image.SCALE_SMOOTH);
         zombie3ResizedIcon = new ImageIcon(resizedZombie3Image);

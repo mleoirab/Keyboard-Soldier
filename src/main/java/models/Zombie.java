@@ -25,6 +25,14 @@ public class Zombie {
         this.isFocused = false;
     }
 
+    public boolean equals(Zombie other){
+        if(other.isFocused && this.isFocused && other.currentWord.equals(this.currentWord)){
+            return true;
+        } else {
+            return false;
+        }
+    }
+
     public void setWord(String word) {
         this.currentWord = word;
         this.lettersTyped = new char[word.length()];
@@ -46,7 +54,11 @@ public class Zombie {
         this.isFocused = focused;
     }
 
-    public boolean isFocused() {
+    public void setIsFocused(boolean isFocused) {
+        this.isFocused = isFocused;
+    }
+
+    public boolean getIsFocused() {
         return isFocused;
     }
 

@@ -29,8 +29,6 @@ public class Player {
     private Progress progress;
     /** The player's statistics */
     private Statistics statistics;
-    /** Recovery question for parental control recovery */
-    private String recoveryQuestion;
     /** Recovery answer for parental control recovery */
     private String recoveryAnswer;
 
@@ -53,15 +51,13 @@ public class Player {
      * @param username The player's username
      * @param password The player's password
      * @param parentalID The parental ID for their family group
-     * @param recoveryQuestion The security question for parental control recovery
      * @param recoveryAnswer The answer to the security question
      */
-    public Player(String username, String password, String parentalID, String recoveryQuestion, String recoveryAnswer) {
+    public Player(String username, String password, String parentalID, String recoveryAnswer) {
         this.username         = username;
         this.password         = password;
         this.parentalID       = parentalID;
         this.role             = Role.PARENT;
-        this.recoveryQuestion = recoveryQuestion;
         this.recoveryAnswer   = recoveryAnswer;
         this.settings         = new Settings();
         this.progress         = new Progress();
@@ -320,12 +316,6 @@ public class Player {
      */    
     public Statistics getStatistics() {
         return statistics;
-    }
-    /** Returns the player's recovery question
-     * @return The player's recovery question
-     */    
-    public String getRecoveryQuestion() {
-        return recoveryQuestion;
     }
     /** Returns the player's recovery answer
      * @return The player's recovery answer

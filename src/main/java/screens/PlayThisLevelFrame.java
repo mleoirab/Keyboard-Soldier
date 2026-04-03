@@ -4,11 +4,13 @@ import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import controller.GameEngine;
 
 public class PlayThisLevelFrame extends JFrame {
     private JPanel topPanel; //For game title
     private JPanel middlePanel; //It holds the buttons
     private int playThisLevel;
+    private GameEngine gameEngine = new GameEngine();
 
     public PlayThisLevelFrame(int level) {
         //Frame defaults
@@ -96,19 +98,29 @@ public class PlayThisLevelFrame extends JFrame {
             @Override
             public void actionPerformed(ActionEvent e) {
                 switch (playThisLevel) {
-                    case 1: PlayerScreenLevel1Frame playerScreenLevel1Frame = new PlayerScreenLevel1Frame();
+                    case 1: gameEngine.setCurrentLevel(1);
+                            gameEngine.startGame();
+                            PlayerScreenLevel1Frame playerScreenLevel1Frame = new PlayerScreenLevel1Frame();
                             PlayThisLevelFrame.this.dispose();
                             break;
-                    case 2: PlayerScreenLevel2Frame playerScreenLevel2Frame = new PlayerScreenLevel2Frame();
+                    case 2: gameEngine.setCurrentLevel(2);
+                            gameEngine.startGame();
+                            PlayerScreenLevel2Frame playerScreenLevel2Frame = new PlayerScreenLevel2Frame();
                             PlayThisLevelFrame.this.dispose();
                             break;
-                    case 3: PlayerScreenLevel3Frame playerScreenLevel3Frame = new PlayerScreenLevel3Frame();
+                    case 3: gameEngine.setCurrentLevel(3);
+                            gameEngine.startGame();
+                            PlayerScreenLevel3Frame playerScreenLevel3Frame = new PlayerScreenLevel3Frame();
                             PlayThisLevelFrame.this.dispose();
                             break;
-                    case 4: PlayerScreenLevel4Frame playerScreenLevel4Frame = new PlayerScreenLevel4Frame();
+                    case 4: gameEngine.setCurrentLevel(4);
+                            gameEngine.startGame();
+                            PlayerScreenLevel4Frame playerScreenLevel4Frame = new PlayerScreenLevel4Frame();
                             PlayThisLevelFrame.this.dispose();
                             break;
-                    case 5: PlayerScreenLevel5Frame playerScreenLevel5Frame = new PlayerScreenLevel5Frame();
+                    case 5: gameEngine.setCurrentLevel(5);
+                            gameEngine.startGame();
+                            PlayerScreenLevel5Frame playerScreenLevel5Frame = new PlayerScreenLevel5Frame();
                             PlayThisLevelFrame.this.dispose();
                             break;
                 }
