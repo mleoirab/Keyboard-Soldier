@@ -278,18 +278,18 @@
       "isOnSoundMode": false
     },
     "progress": {
-      "currentLevel": 0,
-      "maxLevelUnlocked": 0,
+      "currentLevel": 2,
+      "maxLevelUnlocked": 3,
       "coins": 0
     },
     "statistics": {
-      "playerAverageWpm": 0.0,
-      "playerPeakWpm": 0.0,
-      "playerAccuracy": 0.0,
-      "playerTotalErrorCount": 0,
-      "playerMaxHighScore": 0,
-      "playerTotalGameplayTime": 0.0,
-      "playerTotalWordsTypedCorrectly": 0
+      "playerAverageWpm": 60.7,
+      "playerPeakWpm": 80.0,
+      "playerAccuracy": 70.7,
+      "playerTotalErrorCount": 10,
+      "playerMaxHighScore": 100,
+      "playerTotalGameplayTime": 7.9,
+      "playerTotalWordsTypedCorrectly": 212
     }
   },
   {

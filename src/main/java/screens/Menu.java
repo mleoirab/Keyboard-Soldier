@@ -1,6 +1,8 @@
 package screens;
 
 import javax.swing.*;
+import java.awt.event.*;
+import java.util.List;
 import java.awt.*;
 import controller.ScreenManager;
 import controller.SoundManager;
@@ -109,7 +111,7 @@ public class Menu extends JPanel {
             tutorialButton.setFont(new Font("Courier New", Font.BOLD, 18));
             tutorialButton.addActionListener(e -> {
                 SoundManager.playSound("clickButton.wav");
-                app.showScreen(ScreenManager.TUTORIAL);
+                //app.showScreen(ScreenManager.TUTORIAL);
             });
 
             parentalControlsButton = new RoundedButton(160, 120, 200);
@@ -129,6 +131,44 @@ public class Menu extends JPanel {
                 SoundManager.playSound("clickButton.wav");
                 System.exit(0);
             });
+
+        //this section for keybinds is taken from this ai conversation: https://claude.ai/share/39cecd06-c9f9-4a72-a034-bc2f3a554376
+        // Keybinds
+        InputMap inputMap = getInputMap(JComponent.WHEN_IN_FOCUSED_WINDOW);
+        ActionMap actionMap = getActionMap();
+
+            // Ctrl+L for Login
+            inputMap.put(KeyStroke.getKeyStroke(KeyEvent.VK_L, InputEvent.CTRL_DOWN_MASK), "login");
+                actionMap.put("login", new AbstractAction() {
+                public void actionPerformed(ActionEvent e) {
+                app.showScreen(ScreenManager.LOGIN);
+                }
+            });
+
+            // Ctrl+H for High Scores
+            inputMap.put(KeyStroke.getKeyStroke(KeyEvent.VK_H, InputEvent.CTRL_DOWN_MASK), "highscores");
+                actionMap.put("highscores", new AbstractAction() {
+                public void actionPerformed(ActionEvent e) {
+                app.showScreen(ScreenManager.LEADERBOARD);
+                    }
+            });
+
+            // Ctrl+P for Parental Controls
+            inputMap.put(KeyStroke.getKeyStroke(KeyEvent.VK_P, InputEvent.CTRL_DOWN_MASK), "parental");
+                actionMap.put("parental", new AbstractAction() {
+                public void actionPerformed(ActionEvent e) {
+                app.showScreen(ScreenManager.PARENTAL);
+                }
+            });
+
+            // Ctrl+Q to Exit
+            inputMap.put(KeyStroke.getKeyStroke(KeyEvent.VK_Q, InputEvent.CTRL_DOWN_MASK), "exit");
+                actionMap.put("exit", new AbstractAction() {
+                public void actionPerformed(ActionEvent e) {
+                System.exit(0);
+                }
+            });
+            
 
             buttonContainer.add(loginButton);
             buttonContainer.add(highScoresButton);
