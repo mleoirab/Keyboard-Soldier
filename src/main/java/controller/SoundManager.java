@@ -1,21 +1,41 @@
 //This was created by this ai conversation: https://claude.ai/share/39cecd06-c9f9-4a72-a034-bc2f3a554376
 package controller;
 
-import javax.sound.sampled.*;
-import java.io.*;
+import javax.sound.sampled.AudioInputStream;
+import javax.sound.sampled.AudioSystem;
+import javax.sound.sampled.Clip;
+import java.net.URL;
 
 public class SoundManager {
-    
+
+    private static boolean soundEnabled = true;
+
     public static void playSound(String fileName) {
-        try {
-            AudioInputStream audioStream = AudioSystem.getAudioInputStream(
-                new File("src/main/resources/sounds/" + fileName)
-            );
+        if (!soundEnabled) {
+            return;
+        }
+
+        URL soundUrl = SoundManager.class.getResource("/sounds/" + fileName);
+
+        if (soundUrl == null) {
+            System.err.println("Sound file not found: /sounds/" + fileName);
+            return;
+        }
+
+        try (AudioInputStream audioStream = AudioSystem.getAudioInputStream(soundUrl)) {
             Clip clip = AudioSystem.getClip();
             clip.open(audioStream);
             clip.start();
         } catch (Exception e) {
             e.printStackTrace();
         }
+    }
+
+    public static void setSoundEnabled(boolean enabled) {
+        soundEnabled = enabled;
+    }
+
+    public static boolean isSoundEnabled() {
+        return soundEnabled;
     }
 }

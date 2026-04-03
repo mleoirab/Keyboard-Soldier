@@ -34,6 +34,8 @@ public class CreateAccount extends JPanel implements ActionListener{
     private JLabel codeText;
     private String code;
     private JLabel accountExistsText;
+    private JLabel invalidCodeText;
+    private JLabel emptyPasswordText;
     private String username;
     private String password;
     private String recoveryQ;
@@ -113,9 +115,19 @@ public class CreateAccount extends JPanel implements ActionListener{
         add(codeText);
 
         accountExistsText = new JLabel("Username Already Exists! Choose a new username");
-        accountExistsText.setBounds(10,320,200,25);
+        accountExistsText.setBounds(10,320,300,25);
         accountExistsText.setVisible(false);
         add(accountExistsText);
+
+        invalidCodeText = new JLabel("Invalid parent code. Please enter a valid code.");
+        invalidCodeText.setBounds(10,320,330,25);
+        invalidCodeText.setVisible(false);
+        add(invalidCodeText);
+
+        emptyPasswordText = new JLabel("Password cannot be empty.");
+        emptyPasswordText.setBounds(10,320,300,25);
+        emptyPasswordText.setVisible(false);
+        add(emptyPasswordText);
 
         createAccount = new JButton("Create Account");
         createAccount.setBounds(10, 300,200,25);
@@ -158,21 +170,40 @@ public class CreateAccount extends JPanel implements ActionListener{
             username = userText.getText();
             password = passwordText.getText();
 
-            //check if player username exists
+            //check if player username exists (priority 1)
             if(ScreenPlayerDatabase.findPlayer(username) !=null){
                 accountExistsText.setVisible(true);
+                emptyPasswordText.setVisible(false);
+                invalidCodeText.setVisible(false);
                 revalidate();
                 repaint();
                 return;
             }
+            accountExistsText.setVisible(false);
 
+            if(password.isEmpty()){
+                emptyPasswordText.setVisible(true);
+                invalidCodeText.setVisible(false);
+                revalidate();
+                repaint();
+                return;
+            }
+            emptyPasswordText.setVisible(false);
 
             String ID;
             Player player;
 
             if(studentBtn.isSelected()){
-                //add a student to the database with those paramaters
                 ID = enterCodeText.getText();
+                String codeOwner = ScreenPlayerDatabase.getUsernameByCode(ID);
+                Player codeOwnerPlayer = codeOwner != null ? ScreenPlayerDatabase.findPlayer(codeOwner) : null;
+                if (codeOwnerPlayer == null || codeOwnerPlayer.getRole() != Player.Role.PARENT) {
+                    invalidCodeText.setVisible(true);
+                    revalidate();
+                    repaint();
+                    return;
+                }
+                invalidCodeText.setVisible(false);
                 player = new Player(username,password,ID);
             }
             else{
