@@ -4,6 +4,7 @@ import javax.swing.*;
 import java.awt.event.*;
 import java.util.List;
 import controller.ScreenManager;
+import controller.SoundManager;
 import models.HighScoreDatabase;
 
 public class Menu extends JPanel implements ActionListener {
@@ -77,6 +78,9 @@ public class Menu extends JPanel implements ActionListener {
 
     @Override
     public void actionPerformed(ActionEvent e) {
+        //sound
+        SoundManager.playSound("clickButton.wav");
+
         if (e.getSource() == login) {
             handleNavigation(ScreenManager.LOGIN);
         } else if (e.getSource() == highScores) {

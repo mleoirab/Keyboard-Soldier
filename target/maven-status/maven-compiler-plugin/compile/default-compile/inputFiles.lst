@@ -1,6 +1,7 @@
 C:\Users\Macke\group42\src\main\java\controller\GameEngine.java
 C:\Users\Macke\group42\src\main\java\controller\Main.java
 C:\Users\Macke\group42\src\main\java\controller\ScreenManager.java
+C:\Users\Macke\group42\src\main\java\controller\SoundManager.java
 C:\Users\Macke\group42\src\main\java\interfaces\PowerUp.java
 C:\Users\Macke\group42\src\main\java\models\ClearZombiePowerUp.java
 C:\Users\Macke\group42\src\main\java\models\GameStatisticsCalculator.java
@@ -41,6 +42,7 @@ C:\Users\Macke\group42\src\main\java\screens\PlayerScreenZombie1Label.java
 C:\Users\Macke\group42\src\main\java\screens\PlayerScreenZombie2Label.java
 C:\Users\Macke\group42\src\main\java\screens\PlayerScreenZombie3Label.java
 C:\Users\Macke\group42\src\main\java\screens\PlayerTutorialFrame.java
+C:\Users\Macke\group42\src\main\java\screens\PlayerTutorialScreen1Frame.java
 C:\Users\Macke\group42\src\main\java\screens\PlayThisLevelForResumeFrame.java
 C:\Users\Macke\group42\src\main\java\screens\PlayThisLevelFrame.java
 C:\Users\Macke\group42\src\main\java\screens\RoundedButton.java
