@@ -14,7 +14,7 @@ public class PlayerScreenHeaderLabel extends JPanel {
     private JPanel livesCell;
     private int livesLeft = 5;
     private JPanel powerUpsCell;
-    private int[] powerUpsLeft = {1,1,1,1,1};
+    private int[] powerUpsLeft = {1,1,1};
     private JLabel scoreLabel;
     private JLabel timeRemainingLabel;
     private JLabel wpmLabel;
@@ -129,7 +129,7 @@ public class PlayerScreenHeaderLabel extends JPanel {
         panel.setBackground(Color.BLUE);
 
         PlayerScreenPowerUpsLabel playerScreenPowerUpsLabel = new PlayerScreenPowerUpsLabel();
-        for (int i = 0; i < 5; i++) {
+        for (int i = 0; i < 3; i++) {
                 if (powerUpsLeft[i] == 1) {
                     JLabel label = new JLabel(playerScreenPowerUpsLabel.getPowerUpIcon(i + 1));
                     label.setVerticalAlignment(JLabel.CENTER);
@@ -144,7 +144,7 @@ public class PlayerScreenHeaderLabel extends JPanel {
     //PowerUps left calculator method
     public int powerUpsLeft() {
         int sum = 0;
-        for (int i = 0; i < 5; i++) {
+        for (int i = 0; i < 3; i++) {
             sum += powerUpsLeft[i];
         }
         return sum;
