@@ -74,6 +74,45 @@ public class Menu extends JPanel implements ActionListener {
         exit.setBounds(10, 220, 200, 25);
         exit.addActionListener(this);
         add(exit);
+
+
+        //this section for keybinds is taken from this ai conversation: https://claude.ai/share/39cecd06-c9f9-4a72-a034-bc2f3a554376
+        // Keybinds
+        InputMap inputMap = getInputMap(JComponent.WHEN_IN_FOCUSED_WINDOW);
+        ActionMap actionMap = getActionMap();
+
+        // Ctrl+L for Login
+        inputMap.put(KeyStroke.getKeyStroke(KeyEvent.VK_L, InputEvent.CTRL_DOWN_MASK), "login");
+        actionMap.put("login", new AbstractAction() {
+        public void actionPerformed(ActionEvent e) {
+            handleNavigation(ScreenManager.LOGIN);
+            }
+        });
+
+        // Ctrl+H for High Scores
+        inputMap.put(KeyStroke.getKeyStroke(KeyEvent.VK_H, InputEvent.CTRL_DOWN_MASK), "highscores");
+        actionMap.put("highscores", new AbstractAction() {
+        public void actionPerformed(ActionEvent e) {
+        handleNavigation(ScreenManager.LEADERBOARD);
+            }
+        });
+
+        // Ctrl+P for Parental Controls
+        inputMap.put(KeyStroke.getKeyStroke(KeyEvent.VK_P, InputEvent.CTRL_DOWN_MASK), "parental");
+        actionMap.put("parental", new AbstractAction() {
+        public void actionPerformed(ActionEvent e) {
+            handleNavigation(ScreenManager.PARENTAL);
+        }
+        });
+
+        // Ctrl+Q to Exit
+        inputMap.put(KeyStroke.getKeyStroke(KeyEvent.VK_Q, InputEvent.CTRL_DOWN_MASK), "exit");
+        actionMap.put("exit", new AbstractAction() {
+            public void actionPerformed(ActionEvent e) {
+            System.exit(0);
+        }
+        });
+
     }
 
     @Override
