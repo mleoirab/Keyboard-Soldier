@@ -23,9 +23,11 @@ public class PlayerScreenHeaderLabel extends JPanel {
         timeRemaining = gameEngine.getTimeRemaining();
         score = gameEngine.getScore();
         wpm = gameEngine.calculateCurrentWPM();
+        livesLeft = gameEngine.getHp();
         scoreLabel.setText(String.valueOf(score));
         timeRemainingLabel.setText(String.valueOf(timeRemaining));
         wpmLabel.setText(String.valueOf(wpm));
+        updateLivesPannel();
     });
 
     public PlayerScreenHeaderLabel(JLabel title) {
@@ -148,6 +150,19 @@ public class PlayerScreenHeaderLabel extends JPanel {
         return sum;
     }
 
+    private void updateLivesPannel(){
+        livesCell.removeAll();
+
+        for (int i = 0; i < livesLeft; i++) {
+            PlayerScreenLivesLabel playerScreenLivesLabel = new PlayerScreenLivesLabel();
+            JLabel label = new JLabel(playerScreenLivesLabel.getLivesIcon());
+            label.setVerticalAlignment(JLabel.CENTER);
+            label.setHorizontalAlignment(JLabel.CENTER);    
+            livesCell.add(label);
+        }
+        livesCell.revalidate(); // refresh layout
+        livesCell.repaint(); 
+    }
     
 }
 
