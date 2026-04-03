@@ -14,7 +14,7 @@ public class PlayerScreenHeaderLabel extends JPanel {
     private JPanel livesCell;
     private int livesLeft = 5;
     private JPanel powerUpsCell;
-    private int[] powerUpsLeft = {1,1,1,1,1};
+    private int[] powerUpsLeft = {1,1,1};
     private JLabel scoreLabel;
     private JLabel timeRemainingLabel;
     private JLabel wpmLabel;
@@ -23,9 +23,11 @@ public class PlayerScreenHeaderLabel extends JPanel {
         timeRemaining = gameEngine.getTimeRemaining();
         score = gameEngine.getScore();
         wpm = gameEngine.calculateCurrentWPM();
+        livesLeft = gameEngine.getHp();
         scoreLabel.setText(String.valueOf(score));
         timeRemainingLabel.setText(String.valueOf(timeRemaining));
         wpmLabel.setText(String.valueOf(wpm));
+        updateLivesPannel();
     });
 
     public PlayerScreenHeaderLabel(JLabel title) {
@@ -127,7 +129,7 @@ public class PlayerScreenHeaderLabel extends JPanel {
         panel.setBackground(Color.BLUE);
 
         PlayerScreenPowerUpsLabel playerScreenPowerUpsLabel = new PlayerScreenPowerUpsLabel();
-        for (int i = 0; i < 5; i++) {
+        for (int i = 0; i < 3; i++) {
                 if (powerUpsLeft[i] == 1) {
                     JLabel label = new JLabel(playerScreenPowerUpsLabel.getPowerUpIcon(i + 1));
                     label.setVerticalAlignment(JLabel.CENTER);
@@ -142,12 +144,25 @@ public class PlayerScreenHeaderLabel extends JPanel {
     //PowerUps left calculator method
     public int powerUpsLeft() {
         int sum = 0;
-        for (int i = 0; i < 5; i++) {
+        for (int i = 0; i < 3; i++) {
             sum += powerUpsLeft[i];
         }
         return sum;
     }
 
+    private void updateLivesPannel(){
+        livesCell.removeAll();
+
+        for (int i = 0; i < livesLeft; i++) {
+            PlayerScreenLivesLabel playerScreenLivesLabel = new PlayerScreenLivesLabel();
+            JLabel label = new JLabel(playerScreenLivesLabel.getLivesIcon());
+            label.setVerticalAlignment(JLabel.CENTER);
+            label.setHorizontalAlignment(JLabel.CENTER);    
+            livesCell.add(label);
+        }
+        livesCell.revalidate(); // refresh layout
+        livesCell.repaint(); 
+    }
     
 }
 

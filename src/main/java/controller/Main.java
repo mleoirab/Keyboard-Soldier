@@ -9,8 +9,8 @@ import screens.PlayerScreenFrame;
 public class Main {
     
     public static void main(String[] args) {
-        SwingUtilities.invokeLater(() -> new ScreenManager());
+        //SwingUtilities.invokeLater(() -> new ScreenManager());
         //JLabel label = new JLabel("Keyboard Warrior");
-        //SwingUtilities.invokeLater(() -> new PlayThisLevelFrame(1));
+        SwingUtilities.invokeLater(() -> new PlayThisLevelFrame(1));
     }
 }
