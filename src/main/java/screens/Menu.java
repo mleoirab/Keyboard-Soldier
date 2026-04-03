@@ -48,7 +48,7 @@ public class Menu extends JPanel {
             title.setHorizontalAlignment(JLabel.CENTER);
 
             JLabel credits = new JLabel();
-            credits.setText("<html><center>CS 2212 - Winter 2026 - Group 42 - Created By:<br>Cheung Yu Fan, Declan Hallam, Fatima Bala, Matthew Horack and Miracle LEO-Irabor</center></html>");
+            credits.setText("<html><center>CS 2212 - Winter 2026 - Group 42 - Created By:<br>Cheung Yu Fan, Declan Hallam, Fatima Bala, Matthew Horack and Miracle LEO-Irabor\ncreated as part of CS2212 at Western University</center></html>");
             credits.setFont(new Font("Courier New", Font.BOLD, 16));
             credits.setForeground(Color.WHITE);
             credits.setHorizontalAlignment(JLabel.CENTER);
