@@ -81,7 +81,7 @@ public class Login extends JPanel implements ActionListener{
             if(player.login(username, password)){
                 app.setActivePlayer(player);
                 //takes you to the player screen (the menu one)
-                //app.showScreen(PLAYER);
+                ChoseLevelFrame1 choseLevelFrame1 = new ChoseLevelFrame1();
             }
         }
         else if(e.getSource() == createAccountButton){
