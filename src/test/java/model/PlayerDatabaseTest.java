@@ -30,7 +30,7 @@ public class PlayerDatabaseTest {
     //Test adding a player with an existing username
     @Test
     public void testAddPlayerDuplicateUsername() {
-        Player duplicatePlayer = new Player("john_doe", "another_password", "another_parental_control_password", "123456789", Player.Role.CHILD);
+        Player duplicatePlayer = new Player("john_doe", "another_password", "another_parental_control_password", "123456789");
         assertFalse(playerDatabase.addPlayer(duplicatePlayer));
     }
 

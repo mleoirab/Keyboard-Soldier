@@ -8,6 +8,7 @@ import javax.swing.JButton;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import controller.ScreenManager;
+import controller.SoundManager;
 
 
 public class Menu extends JPanel implements ActionListener{
@@ -67,7 +68,9 @@ public class Menu extends JPanel implements ActionListener{
     }
 
     public void actionPerformed(ActionEvent e){
+        SoundManager.playSound("clickButton.wav");
         //uncomment as screens get added for realzies
+        
         if(e.getSource() == login){
            app.showScreen(ScreenManager.LOGIN);
         }

@@ -98,9 +98,9 @@ public class GameEngine {
      * @return the current WPM
      * @see calculateAccuracy
      */
-    public static int calculateCurrentWPM(int timerValue, String text){
-        return statistics.calculateCurrentWPM(timerValue, text);
-    }
+    //public static int calculateCurrentWPM(int timerValue, String text){
+        //return statistics.calculateCurrentWPM(timerValue, text);
+    //}
 
     /** Calls the statistics subclass to calculate the current accuracy
      * @param correct A character array of the correct sentence, for the input to be compared against
