@@ -153,6 +153,10 @@ public class PlayerScreenFrame extends JFrame {
                     if(text.toCharArray()[currentLetterPosition] != selectedZombie.getWord().toCharArray()[currentLetterPosition]){
                         gameEngine.setErrorCount(gameEngine.getErrorCount() + 1);
                         gameEngine.setTotalTyped(gameEngine.getTotalTyped() + 1);
+                        gameEngine.setHp(gameEngine.getHp() - 1);
+                        if(gameEngine.getHp() <= 0){
+                            gameEngine.gameOver();
+                        }
                     } else {
                         gameEngine.addScore(25);
                         gameEngine.setTotalTyped(gameEngine.getTotalTyped() + 1);
@@ -192,6 +196,10 @@ public class PlayerScreenFrame extends JFrame {
                         inputField.setText("");
                         typedText.setText("");
                         text = "";
+                        gameEngine.setHp(gameEngine.getHp() - 1);
+                        if(gameEngine.getHp() <= 0){
+                            gameEngine.gameOver();
+                        }
                     }
                 }
             }
