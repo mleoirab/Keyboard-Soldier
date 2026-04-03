@@ -2,24 +2,35 @@ package screens;
 
 import javax.swing.*;
 import java.awt.*;
+import models.*;
+import controller.*;
 
 public class StatisticsFrame extends JFrame {
     private JPanel topPanel; //For game title
     private JPanel middlePanel; //For title of the stats panel
     private JPanel statsPanel;//For the stats
-    private int averageWPM = 0;
-    private int accuracy = 0;
-    private int totalTimePlayed = 0;
-    private int peakWPM = 0;
+    private float averageWPM = 0;
+    private float accuracy = 0;
+    private float totalTimePlayed = 0;
+    private float peakWPM = 0;
     private int highScore = 0;
     private int highestLevelReached = 0;
     private int numberOfWordsTyped = 0;
     private int errorCount = 0;
     private int haveGamesBeenPlayed = 0;
+    private GameEngine gameEngine;
     //stats
 
 
     public StatisticsFrame() {
+        //remove, this is just to test: 
+        gameEngine = new GameEngine();
+        Player dummyPlayer = ScreenPlayerDatabase.findPlayer("1234");
+        gameEngine.setActivePlayer(dummyPlayer);
+
+        //initialize statistics
+        initializeStats();
+
         //Frame defaults
         this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         this.setResizable(true);
@@ -159,7 +170,7 @@ public class StatisticsFrame extends JFrame {
         statsPanel.add(Box.createVerticalStrut(20));
         statsPanel.add(label8);
         statsPanel.add(Box.createVerticalStrut(20));
-        if (haveGamesBeenPlayed == 0) {
+        if (totalTimePlayed == 0) {
             statsPanel.add(label9);
         }
         statsPanel.add(Box.createVerticalStrut(250));
@@ -169,7 +180,15 @@ public class StatisticsFrame extends JFrame {
 
     //Initialize the statistics
     public void initializeStats() {
-
+        Player player = gameEngine.getActivePlayer();
+        averageWPM = player.getStatistics().getPlayerAverageWpm();
+        accuracy = player.getStatistics().getPlayerAccuracy();
+        totalTimePlayed = player.getStatistics().getPlayerTotalGameplayTime();
+        peakWPM = player.getStatistics().getPlayerPeakWpm();
+        highScore = player.getStatistics().getPlayerMaxHighScore();
+        highestLevelReached = player.getProgress().getMaxLevelUnlocked();
+        numberOfWordsTyped = player.getStatistics().getPlayerTotalWordsTypedCorrectly();
+        errorCount = player.getStatistics().getPlayerTotalErrorCount();
     }
 
     public static void main(String[] args) {
