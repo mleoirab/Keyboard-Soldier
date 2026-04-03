@@ -8,7 +8,7 @@ import screens.CreateAccount;
 import screens.Leaderboard;
 import screens.Login;
 import screens.Menu;
-import screens.ParentalControlScreen;
+import screens.ParentalControls;
 import screens.PlayerScreenMenu;
 import screens.Shop;
 
@@ -43,10 +43,9 @@ public class ScreenManager extends JFrame {
         screenContainer.add(new Login(this), LOGIN);
         screenContainer.add(new CreateAccount(this), CREATE_ACCOUNT);
         screenContainer.add(new Leaderboard(this), LEADERBOARD);
-        screenContainer.add(new ParentalControlScreen(this), PARENTAL);
+        screenContainer.add(new ParentalControls(this), PARENTAL);
 
-        shop = new Shop(this);
-        screenContainer.add(shop, SHOP);
+        
 
         playerScreenMenu = new PlayerScreenMenu(this, activePlayer);
         screenContainer.add(playerScreenMenu, PLAYER_SCREEN_MENU);
@@ -70,7 +69,8 @@ public class ScreenManager extends JFrame {
         if (player != null) {
             setActivePlayer(player);
             playerScreenMenu.setCurrentPlayer(player);
-            shop.setCurrentPlayer(player);
+            shop = new Shop(this);
+            screenContainer.add(shop, SHOP);
         }
         cardLayout.show(screenContainer, screenName);
     }
@@ -83,7 +83,6 @@ public class ScreenManager extends JFrame {
     public void onLogout() {
         setActivePlayer(null);
         playerScreenMenu.setCurrentPlayer(null);
-        shop.setCurrentPlayer(null);
         SoundManager.setSoundEnabled(true);
         showScreen(MENU);
     }

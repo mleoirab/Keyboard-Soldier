@@ -41,12 +41,6 @@ public class Shop extends JPanel implements ActionListener {
         price2 = 20;
         price3 = 30;
 
-        //remove, login will set active player
-        Player burnerPlayer = ScreenPlayerDatabase.findPlayer("child");
-        app.setActivePlayer(burnerPlayer);
-        burnerPlayer.getProgress().setCoins(100);
-        ScreenPlayerDatabase.updatePlayer(burnerPlayer);
-
         activePlayer = app.getActivePlayer();
 
         label = new JLabel("Purchace Powerups to Get Through The Next Level!");
