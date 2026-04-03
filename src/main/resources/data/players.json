@@ -248,11 +248,6 @@
     "recoveryAnswer": "Katherine"
   },
   {
-<<<<<<< HEAD
-    "username": "miracle",
-    "password": "group42",
-    "parentalID": "GG4Y",
-=======
     "username": "child1",
     "password": "1234",
     "parentalID": "1234",
@@ -391,7 +386,6 @@
     "username": "test",
     "password": "test",
     "parentalID": "A3GP",
->>>>>>> a040c39fca27be16b37884a5c6e32399a4f6e9a5
     "role": "PARENT",
     "settings": {
       "isDarkMode": false,
@@ -400,14 +394,10 @@
     "progress": {
       "currentLevel": 0,
       "maxLevelUnlocked": 0,
-<<<<<<< HEAD
-      "coins": 0
-=======
       "coins": 0,
       "hasHealthPowerUp": true,
       "hasTimePowerUp": true,
       "hasClearPowerUp": true
->>>>>>> a040c39fca27be16b37884a5c6e32399a4f6e9a5
     },
     "statistics": {
       "playerAverageWpm": 0.0,
@@ -418,10 +408,6 @@
       "playerTotalGameplayTime": 0.0,
       "playerTotalWordsTypedCorrectly": 0
     },
-<<<<<<< HEAD
-    "recoveryAnswer": "GG4Y"
-=======
     "recoveryAnswer": "test"
->>>>>>> a040c39fca27be16b37884a5c6e32399a4f6e9a5
   }
 ]
