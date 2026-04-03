@@ -108,6 +108,10 @@ public class Player {
         int maxLevelUnlocked;
         /** The player's current number of coins */
         int coins;
+        /** Check which powerups the player currently has. Defaults to none*/
+        Boolean hasHealthPowerUp = false;
+        Boolean hasTimePowerUp = false;
+        Boolean hasClearPowerUp = false;
 
         /** Getter method for the player's current number of coins
          * @return The player's current number of coins
@@ -147,6 +151,17 @@ public class Player {
          */        
         public void setMaxLevelUnlocked(int maxLevelUnlocked) {
             this.maxLevelUnlocked = maxLevelUnlocked;
+        }
+
+        public Boolean[] getPowerUps(){
+            Boolean[] tmpArray = new Boolean[]{hasHealthPowerUp, hasTimePowerUp, hasClearPowerUp};
+            return tmpArray;
+        }
+
+        public void setPowerUps(Boolean[] powerUps){
+            hasHealthPowerUp = powerUps[0];
+            hasTimePowerUp = powerUps[1];
+            hasClearPowerUp = powerUps[2];
         }
     }
 
