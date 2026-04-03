@@ -125,7 +125,10 @@ public class Login extends JPanel {
         loginButton.setText("LOGIN");
         loginButton.setFont(new Font("Courier New", Font.BOLD, 20));
         loginButton.setAlignmentX(Component.CENTER_ALIGNMENT);
-        loginButton.addActionListener(e -> handleLogin());
+        loginButton.addActionListener(e -> {
+            SoundManager.playSound("clickButton.wav");
+            handleLogin();
+        });
 
         createAccountButton = new RoundedButton(160, 120, 200);
         createAccountButton.setPreferredSize(new Dimension(280, 48));
