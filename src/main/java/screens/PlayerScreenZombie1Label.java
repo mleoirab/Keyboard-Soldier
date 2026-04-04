@@ -2,6 +2,7 @@ package screens;
 
 import javax.swing.*;
 import java.awt.*;
+import java.net.URL;
 
 //Label that holds Zombie 1 image
 public class PlayerScreenZombie1Label {

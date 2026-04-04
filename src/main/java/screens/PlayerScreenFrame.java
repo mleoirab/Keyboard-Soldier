@@ -32,7 +32,7 @@ public class PlayerScreenFrame extends JFrame {
         this.getContentPane().setBackground(Color.BLUE); //window colour
 
         this.setLayout(new BorderLayout()); //Set a layout
-        PlayerScreenHeaderLabel playerScreenHeaderLabel = new PlayerScreenHeaderLabel(titleLabel, gameEngine);
+        PlayerScreenHeaderLabel playerScreenHeaderLabel = new PlayerScreenHeaderLabel(titleLabel);
         playerScreenHeaderLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
         this.addToTopPanel(titleLabel);
 
@@ -66,7 +66,7 @@ public class PlayerScreenFrame extends JFrame {
 
     //Method to add a panel for level title and header
     public void addToTopPanel(JLabel titleLabel){
-        topPanel = new PlayerScreenHeaderLabel(titleLabel, gameEngine);
+        topPanel = new PlayerScreenHeaderLabel(titleLabel);
 
     }
 
@@ -153,26 +153,34 @@ public class PlayerScreenFrame extends JFrame {
                     if(text.toCharArray()[currentLetterPosition] != selectedZombie.getWord().toCharArray()[currentLetterPosition]){
                         gameEngine.setErrorCount(gameEngine.getErrorCount() + 1);
                         gameEngine.setTotalTyped(gameEngine.getTotalTyped() + 1);
-                        gameEngine.setHp(gameEngine.getHp() - 1);
-                        if(gameEngine.getHp() <= 0){
-                            gameEngine.gameOver();
+                    } 
+                    gameEngine.setTotalTyped(gameEngine.getTotalTyped() + 1);
+                    if(text.length() == selectedZombie.getWord().length()){
+                        boolean wasCorrect = true;
+                        for (int i = 0; i < text.length(); i++) {
+                            if(text.toCharArray()[i] != selectedZombie.getWord().toCharArray()[i]){
+                                wasCorrect = false;
+                            }
                         }
-                    } else {
-                        gameEngine.addScore(25);
-                        gameEngine.setTotalTyped(gameEngine.getTotalTyped() + 1);
-                        if(text.length() == selectedZombie.getWord().length()){
+                        if(!wasCorrect){
+                            gameEngine.setErrorCount(gameEngine.getErrorCount() + 1);
+                            gameEngine.setHp(gameEngine.getHp() - 1);
+                            if(gameEngine.getHp() <= 0){
+                                gameEngine.gameOver();
+                            }
+                        } else {
                             gameEngine.removeZombie(selectedZombie);
-                            selectedZombie = null;
-                            zombieSelected = false;
-                            currentLetterPosition = 0;
-                            text = "";
-                            gameEngine.addScore(25);
-                            inputField.setText("");
-                            typedText.setText("");
-                            gameEngine.stopTyping();
+                            gameEngine.addScore(25 * selectedZombie.getWord().length());
                         }
-                        currentLetterPosition += 1;
+                        zombieSelected = false;
+                        selectedZombie = null;
+                        currentLetterPosition = 0;
+                        text = "";
+                        inputField.setText("");
+                        typedText.setText("");
+                        gameEngine.stopTyping();
                     }
+                    currentLetterPosition += 1;
                 } else {
                     boolean foundWord = false;
                     String targetText = "";
@@ -187,7 +195,6 @@ public class PlayerScreenFrame extends JFrame {
                             selectedZombie = zombie;
                             gameEngine.setTotalTyped(gameEngine.getTotalTyped() + 1);
                             gameEngine.startTyping();
-                            gameEngine.addScore(25);
                             break;
                         }
                     }
@@ -196,10 +203,6 @@ public class PlayerScreenFrame extends JFrame {
                         inputField.setText("");
                         typedText.setText("");
                         text = "";
-                        gameEngine.setHp(gameEngine.getHp() - 1);
-                        if(gameEngine.getHp() <= 0){
-                            gameEngine.gameOver();
-                        }
                     }
                 }
             }

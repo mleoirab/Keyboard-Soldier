@@ -40,10 +40,12 @@ public class PlayerScreenHeaderLabel extends JPanel {
         this.setBackground(Color.BLUE);
         this.setLayout(new BorderLayout());
 
+        // DEBUG REMOVE LATER
         PlayerDatabase data = new PlayerDatabase("src/main/resources/data/players.json");
         data.loadPlayerData("src/main/resources/data/players.json");
         Player p1 = data.getPlayerByUsername("test");
         powerUpsLeft = p1.getProgress().getPowerUps();
+        // DEBUG REMOVE LATER
 
         //Row 1
         title.setHorizontalAlignment(JLabel.CENTER);
