@@ -6,6 +6,8 @@ public class GameStatisticsCalculator {
     private int errorCount;
     private float peakWPM;
     private int score;
+    private int lastCharCount = 0;
+    private float lastCharTime = 0f;
 
     public GameStatisticsCalculator() {
         resetStats();
@@ -15,17 +17,32 @@ public class GameStatisticsCalculator {
         calculateCurrentWPM(timerValue, text != null ? text.length() : 0);
     }
 
-    public void calculateCurrentWPM(float timerValue, int amount) {
-        if (timerValue > 0) {
-            this.currentWPM = ((float) amount / 5) / (timerValue / 60);
-            if (this.currentWPM > this.peakWPM) {
-                this.peakWPM = this.currentWPM;
-            }
-        } else {
-            // Reset stale WPM if timer is invalid
-            this.currentWPM = 0;
-        }
+public void calculateCurrentWPM(float timerValue, int amount) {
+    if (timerValue <= 0) {
+        this.currentWPM = 0;
+        return;
     }
+
+    // Track when characters were last typed
+    if (amount != lastCharCount) {
+        lastCharCount = amount;
+        lastCharTime = timerValue;
+    }
+
+    // If player hasn't typed in over 2 seconds, decay WPM toward 0
+    float idleTime = timerValue - lastCharTime;
+    if (idleTime > 2.0f) {
+        this.currentWPM = Math.max(0, this.currentWPM - (this.currentWPM * 0.05f));
+        return;
+    }
+
+    // Normal WPM calculation
+    this.currentWPM = ((float) amount / 5) / (timerValue / 60);
+    if (this.currentWPM > this.peakWPM) {
+        this.peakWPM = this.currentWPM;
+    }
+}
+
 
     public float calculateAccuracy(char[] correct, char[] input) {
         if (input == null || input.length == 0 || correct == null) {
