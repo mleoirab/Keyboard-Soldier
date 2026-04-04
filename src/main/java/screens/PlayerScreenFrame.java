@@ -197,6 +197,7 @@ public class PlayerScreenFrame extends JFrame {
                                 gameEngine.gameOver();
                             }
                         } else {
+                            zombiePanelRef.removeZombieByWord(selectedZombie.getWord());
                             gameEngine.removeZombie(selectedZombie);
                             gameEngine.addScore(25 * selectedZombie.getWord().length());
                             // Remove from zombie panel display

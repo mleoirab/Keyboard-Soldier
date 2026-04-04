@@ -109,10 +109,8 @@ public class ParentalControls extends JPanel {
 
     /** Middle panel */
     public JPanel getMiddlePanel() {
-        JPanel panel = new JPanel();
+        JPanel panel = new JPanel(new BorderLayout());
         panel.setBackground(Color.BLUE);
-        panel.setLayout(new GridBagLayout());
-        
 
         middleCardLayout = new CardLayout();
         middleCardPanel = new JPanel(middleCardLayout);
@@ -121,7 +119,12 @@ public class ParentalControls extends JPanel {
         middleCardPanel.add(getAuthView(), "AUTH");
         middleCardPanel.add(getControlsView(), "CONTROLS");
 
-        panel.add(middleCardPanel);
+        JScrollPane scrollPane = new JScrollPane(middleCardPanel);
+        scrollPane.setBorder(null);
+        scrollPane.setBackground(Color.BLUE);
+        scrollPane.getViewport().setBackground(Color.BLUE);
+
+        panel.add(scrollPane, BorderLayout.CENTER);
         middleCardLayout.show(middleCardPanel, "AUTH");
         return panel;
     }
