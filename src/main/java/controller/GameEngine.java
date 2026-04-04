@@ -52,6 +52,7 @@ public class GameEngine {
         });
         WPMAccuracyTimer = new Timer(10, e -> {
             totalTimeTyping += 0.01;
+            statistics.calculateCurrentWPM(totalTimeTyping, totalTyped);
         });
     }
     
