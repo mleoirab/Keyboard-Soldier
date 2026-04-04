@@ -74,14 +74,14 @@ public class ZombiePanelLevel1 extends JPanel implements ActionListener, TypingA
         repaint();
     }
 
-    public void removeZombieByWord(String word) {
-        for (int i = zombies.size() - 1; i >= 0; i--) {
-            if (zombies.get(i).word.equalsIgnoreCase(word)) {
-                zombies.remove(i);
-                break;
-            }
-        }
-    }
+    //public void removeZombieByWord(String word) {
+        //for (int i = zombies.size() - 1; i >= 0; i--) {
+            //if (zombies.get(i).word.equalsIgnoreCase(word)) {
+                //zombies.remove(i);
+                //break;
+            //}
+        //}
+    //}
 
     @Override
     protected void paintComponent(Graphics g) {

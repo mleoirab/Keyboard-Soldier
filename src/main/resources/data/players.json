@@ -89,7 +89,7 @@
     "role": "CHILD",
     "settings": {
       "isDarkMode": false,
-      "isOnSoundMode": true
+      "isOnSoundMode": false
     },
     "progress": {
       "currentLevel": 0,
