@@ -94,10 +94,10 @@
     "progress": {
       "currentLevel": 0,
       "maxLevelUnlocked": 0,
-      "coins": 0,
-      "hasHealthPowerUp": false,
-      "hasTimePowerUp": false,
-      "hasClearPowerUp": false
+      "coins": 20,
+      "hasHealthPowerUp": true,
+      "hasTimePowerUp": true,
+      "hasClearPowerUp": true
     },
     "statistics": {
       "playerAverageWpm": 0.0,

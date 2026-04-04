@@ -191,7 +191,7 @@ public class ParentalControls extends JPanel {
         passwordRow.setOpaque(false);
         passwordRow.setMaximumSize(new Dimension(450, 40));
 
-        JLabel passwordLabel = new JLabel("PARENTAL PASSWORD:");
+        JLabel passwordLabel = new JLabel("PASSWORD:");
         passwordLabel.setFont(new Font("Courier New", Font.BOLD, 15));
         passwordLabel.setForeground(Color.WHITE);
         passwordLabel.setPreferredSize(new Dimension(170, 35));
@@ -673,9 +673,10 @@ public class ParentalControls extends JPanel {
         }
 
         Player parent = ScreenPlayerDatabase.findPlayer(parentUsername);
-        boolean authenticated = parent != null
+        boolean authenticated = 
+            parent != null
             && parent.getRole() == Player.Role.PARENT
-            && parentalControlDatabase.authenticate(parentUsername, parentPassword);
+            && parent.login(parentUsername, parentPassword);
 
         if (authenticated) {
             authenticatedParent = parent;
