@@ -24,10 +24,14 @@ public class Main {
         GameEngine gameEngine = new GameEngine();
         Player accessPlayer = new Player("TestUser", "TestPassword", "GHNEW");
         ScreenPlayerDatabase.addPlayer(accessPlayer); 
-        //SwingUtilities.invokeLater(() -> new ScreenManager());
+
+        //opens game
+        SwingUtilities.invokeLater(() -> new ScreenManager());
+
+        //test various screens
         //JLabel label = new JLabel("Keyboard Warrior");
         //SwingUtilities.invokeLater(() -> new PlayerScreenLevel2Frame());
-        SwingUtilities.invokeLater(() -> new PlayerScreenLevel1Frame());
+        //SwingUtilities.invokeLater(() -> new PlayerScreenLevel1Frame());
         // SwingUtilities.invokeLater(() -> new PlayerScreenLevel3Frame());
         // SwingUtilities.invokeLater(() -> new PlayerScreenLevel4Frame());
         // SwingUtilities.invokeLater(() -> new PlayerScreenLevel5Frame());

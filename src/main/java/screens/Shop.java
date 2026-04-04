@@ -35,6 +35,7 @@ public class Shop extends JPanel implements ActionListener {
     private JLabel numPowerups3;
 
     public Shop(ScreenManager app){
+
         this.app = app;
         setLayout(null);
 
@@ -43,6 +44,9 @@ public class Shop extends JPanel implements ActionListener {
         price3 = 30;
 
         activePlayer = app.getActivePlayer();
+
+        //FOR TESTING PURPOUSES
+        activePlayer.getProgress().setCoins(100);
 
         label = new JLabel("Purchace Powerups to Get Through The Next Level!");
         label.setBounds(10,10,500,25);
@@ -115,13 +119,35 @@ public class Shop extends JPanel implements ActionListener {
         buy3.setBounds(400,100,100,25);
         add(buy3);
 
+        numPowerups1 = new JLabel("You have a extra life powerup!");
+        numPowerups1.setBounds(10, 300, 400, 25);
+        add(numPowerups1);
+        if(activePlayer.getProgress().getPowerUps()[0] == false){
+            numPowerups1.setVisible(false);
+        }
+
+        numPowerups2 = new JLabel("You have a time powerup!");
+        numPowerups2.setBounds(10, 330, 400, 25);
+        add(numPowerups2);
+        if(activePlayer.getProgress().getPowerUps()[1] == false){
+            numPowerups2.setVisible(false);
+        }
+
+        numPowerups3 = new JLabel("You have a clear zombie powerup!");
+        numPowerups3.setBounds(10, 360, 460, 25);
+        add(numPowerups3);
+        if(activePlayer.getProgress().getPowerUps()[2] == false){
+            numPowerups3.setVisible(false);
+        }
+
+
         buy3.addActionListener(e -> {
             SoundManager.playSound("clickButton.wav");
             confirmPurchace("Kill Zombie", price3);
         });
 
-        exit = new JButton("return to game");
-        exit.setBounds(10,200,200,25);
+        exit = new JButton("exit");
+        exit.setBounds(10,200,100,25);
         add(exit);
 
         exit.addActionListener(e -> {
@@ -149,6 +175,33 @@ public class Shop extends JPanel implements ActionListener {
             confirmed.setText("Bought "+ powerup + "powerup for " + coinsSpent + " coins");
             confirmed.setVisible(true);
             coinsLabel.setText("Coins: " + activePlayer.getProgress().getCoins());
+
+            //add powerups to account
+            if(powerup == "Extra Life"){
+                Boolean[] currentPowerups = activePlayer.getProgress().getPowerUps();
+                currentPowerups[0] = true;
+                numPowerups1.setVisible(true);
+                activePlayer.getProgress().setPowerUps(currentPowerups);
+                revalidate();
+                repaint();
+            }
+            else if(powerup == "Reduce Time"){
+                Boolean[] currentPowerups = activePlayer.getProgress().getPowerUps();
+                currentPowerups[1] = true;
+                numPowerups2.setVisible(true);
+                activePlayer.getProgress().setPowerUps(currentPowerups);
+                revalidate();
+                repaint();
+            }
+            else if(powerup == "Kill Zombie"){
+                Boolean[] currentPowerups = activePlayer.getProgress().getPowerUps();
+                currentPowerups[2] = true;
+                numPowerups3.setVisible(true);
+                activePlayer.getProgress().setPowerUps(currentPowerups);
+                revalidate();
+                repaint();
+            }
+
             revalidate();
             repaint();
         }
