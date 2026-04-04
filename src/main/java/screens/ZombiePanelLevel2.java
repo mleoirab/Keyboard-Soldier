@@ -61,7 +61,7 @@ public class ZombiePanelLevel2 extends JPanel implements ActionListener, TypingA
         int x = (int) (Math.random() * (PANEL_WIDTH - zombie1Icon.getIconWidth()));
         int y = 0; // spawn at top
 
-        String word = db.getRandomWord(1, 3, 10); // get word from DB
+        String word = db.getRandomWord(2, 3, 10); // get word from DB
         if (word == null) word = "???"; // fallback
         Zombie tmpZombie = new Zombie(x, y, word);
         zombies.add(tmpZombie);
