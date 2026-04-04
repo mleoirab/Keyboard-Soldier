@@ -80,6 +80,7 @@ public class Shop extends JPanel implements ActionListener {
         add(buy1);
 
         buy1.addActionListener(e -> {
+            SoundManager.playSound("clickButton.wav");
             confirmPurchace("Extra Life", price1);
         });
 
@@ -97,6 +98,7 @@ public class Shop extends JPanel implements ActionListener {
         add(buy2);
 
         buy2.addActionListener(e -> {
+            SoundManager.playSound("clickButton.wav");
             confirmPurchace("Reduce Time", price2);
         });
 
@@ -114,6 +116,7 @@ public class Shop extends JPanel implements ActionListener {
         add(buy3);
 
         buy3.addActionListener(e -> {
+            SoundManager.playSound("clickButton.wav");
             confirmPurchace("Kill Zombie", price3);
         });
 

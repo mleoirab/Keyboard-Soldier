@@ -36,7 +36,6 @@ public class PlayerScreenHeaderLabel extends JPanel {
     });
 
     public PlayerScreenHeaderLabel(JLabel title) {
-        timer.start();
         this.setBackground(Color.BLUE);
         this.setLayout(new BorderLayout());
 
@@ -78,6 +77,7 @@ public class PlayerScreenHeaderLabel extends JPanel {
         statsPanel.add(wpmLabel);
 
         this.add(statsPanel, BorderLayout.CENTER);
+        timer.start();
     }
 
     //Method to add the level header label to the panel

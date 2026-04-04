@@ -98,6 +98,7 @@ public class ChoseLevelFrame2 extends JFrame {
         level1Button.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
+                SoundManager.playSound("clickButton.wav");
                 PlayThisLevelFrame playThisLevelFrame = new PlayThisLevelFrame(1, app, player);
                 ChoseLevelFrame2.this.dispose();
             }
@@ -113,6 +114,7 @@ public class ChoseLevelFrame2 extends JFrame {
         level2Button.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
+                SoundManager.playSound("clickButton.wav");
                 PlayThisLevelFrame playThisLevelFrame = new PlayThisLevelFrame(2, app, player);
                 ChoseLevelFrame2.this.dispose();
             }
@@ -128,6 +130,7 @@ public class ChoseLevelFrame2 extends JFrame {
         level3Button.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
+                SoundManager.playSound("clickButton.wav");
                 PlayThisLevelFrame playThisLevelFrame = new PlayThisLevelFrame(3, app, player);
                 ChoseLevelFrame2.this.dispose();
             }
@@ -145,6 +148,7 @@ public class ChoseLevelFrame2 extends JFrame {
         level4Button.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
+                SoundManager.playSound("clickButton.wav");
                 PlayThisLevelFrame playThisLevelFrame = new PlayThisLevelFrame(4, app, player);
                 ChoseLevelFrame2.this.dispose();
             }
@@ -160,6 +164,7 @@ public class ChoseLevelFrame2 extends JFrame {
         level5Button.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
+                SoundManager.playSound("clickButton.wav");
                 PlayThisLevelFrame playThisLevelFrame = new PlayThisLevelFrame(5, app, player);
                 ChoseLevelFrame2.this.dispose();
             }

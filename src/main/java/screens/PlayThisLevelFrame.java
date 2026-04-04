@@ -20,9 +20,6 @@ public class PlayThisLevelFrame extends JFrame {
     public PlayThisLevelFrame(int level, ScreenManager app, Player player) {
         this.app = app;
         this.player = player;
-        
-        //play music
-        SoundManager.playLoopingSound("level music.wav");
 
         //Frame defaults
         this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
@@ -108,17 +105,16 @@ public class PlayThisLevelFrame extends JFrame {
         button2.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
+                SoundManager.playSound("clickButton.wav");
                 switch (playThisLevel) {
                     case 1: gameEngine.setCurrentLevel(1);
                             gameEngine.startGame();
                             PlayerScreenLevel1Frame playerScreenLevel1Frame = new PlayerScreenLevel1Frame();
-                            SoundManager.stopLoopingSound();
                             PlayThisLevelFrame.this.dispose();
                             break;
                     case 2: gameEngine.setCurrentLevel(2);
                             gameEngine.startGame();
                             PlayerScreenLevel2Frame playerScreenLevel2Frame = new PlayerScreenLevel2Frame();
-                            SoundManager.stopLoopingSound();
                             PlayThisLevelFrame.this.dispose();
                             break;
                     case 3: gameEngine.setCurrentLevel(3);
@@ -131,19 +127,16 @@ public class PlayThisLevelFrame extends JFrame {
                             gameEngine.startGame();
                             PlayerScreenLevel4Frame playerScreenLevel4Frame = new PlayerScreenLevel4Frame();
                             PlayThisLevelFrame.this.dispose();
-                            SoundManager.stopLoopingSound();
                             break;
                     case 5: gameEngine.setCurrentLevel(5);
                             gameEngine.startGame();
                             PlayerScreenLevel5Frame playerScreenLevel5Frame = new PlayerScreenLevel5Frame();
                             PlayThisLevelFrame.this.dispose();
-                            SoundManager.stopLoopingSound();
                             break;
                 }
-                SoundManager.stopLoopingSound();
-                PlayThisLevelFrame.this.dispose();
             }
         });
+
         button2.setEnabled(true);
 
         //Button 3 (Go back button)
@@ -159,6 +152,7 @@ public class PlayThisLevelFrame extends JFrame {
         button3.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
+                SoundManager.playSound("clickButton.wav");
                 new ChoseLevelFrame2(app, player);
                 SoundManager.stopLoopingSound();
                 PlayThisLevelFrame.this.dispose();

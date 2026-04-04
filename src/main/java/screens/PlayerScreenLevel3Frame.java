@@ -1,10 +1,16 @@
 package screens;
 
 import javax.swing.*;
+
+import controller.SoundManager;
+
 import java.awt.*;
 
 public class PlayerScreenLevel3Frame {
     public PlayerScreenLevel3Frame() {
+        //play music
+        SoundManager.playLoopingSound("level music.wav");
+
         //Title of the level
         JLabel levelTitle = new JLabel();
         levelTitle.setText("LEVEL 3");

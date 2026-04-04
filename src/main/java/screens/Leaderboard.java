@@ -9,6 +9,7 @@ import javax.swing.JButton;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import controller.ScreenManager;
+import controller.SoundManager;
 import models.Player;
 import models.ScreenPlayerDatabase;
 
@@ -47,6 +48,7 @@ public class Leaderboard extends JPanel implements ActionListener {
 
     public void actionPerformed(ActionEvent e){
         if(e.getSource()== back){
+            SoundManager.playSound("clickButton.wav");
             app.showScreen(ScreenManager.MENU);
         }
     }
