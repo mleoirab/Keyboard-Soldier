@@ -1,16 +1,25 @@
 package screens;
 
 import javax.swing.*;
+
+import controller.ScreenManager;
+
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import models.*;
 
 public class PlayThisLevelForResumeFrame extends JFrame{
     private JPanel topPanel; //For game title
     private JPanel middlePanel; //It holds the buttons
     private int playThisLevel;
+    private ScreenManager app;
+    private Player player;
 
-    public PlayThisLevelForResumeFrame(int level) {
+    public PlayThisLevelForResumeFrame(int level, ScreenManager app, Player player) {
+        this.app = app;
+        this.player = player;
+        
         //Frame defaults
         this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         this.setResizable(true);
@@ -129,7 +138,7 @@ public class PlayThisLevelForResumeFrame extends JFrame{
         button3.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                new ChoseLevelFrame1();
+                new ChoseLevelFrame1(app, player);
                 PlayThisLevelForResumeFrame.this.dispose();
             }
         });

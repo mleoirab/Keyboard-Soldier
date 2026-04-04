@@ -7,6 +7,9 @@ import controller.ScreenManager;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.beans.PropertyChangeListener;
+import models.Player;
+import controller.*;
 
 
 public class ChoseLevelFrame1 extends JFrame {
@@ -14,8 +17,15 @@ public class ChoseLevelFrame1 extends JFrame {
     private JPanel middlePanel;
     private JPanel bottomPanel;
     private int lastLevel = 1;
+    private ScreenManager app;
+    private GameEngine gameEngine;
+    private Player player;
 
-    public ChoseLevelFrame1() {
+    public ChoseLevelFrame1(ScreenManager app, Player player) {
+        this.app = app;
+        this.gameEngine = new GameEngine();
+        this.player = player;
+
         //Frame defaults
         this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         this.setResizable(true);
@@ -94,7 +104,7 @@ public class ChoseLevelFrame1 extends JFrame {
         button1.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                new PlayThisLevelForResumeFrame(lastLevel);
+                new PlayThisLevelForResumeFrame(lastLevel, app, player);
                 ChoseLevelFrame1.this.dispose();
             }
         });
@@ -110,7 +120,7 @@ public class ChoseLevelFrame1 extends JFrame {
         button2.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                new ChoseLevelFrame2();
+                ChoseLevelFrame2 goToChoseLevelFrame2 = new ChoseLevelFrame2(app, player);
                 ChoseLevelFrame1.this.dispose();
             }
         });
@@ -133,8 +143,8 @@ public class ChoseLevelFrame1 extends JFrame {
         button3.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                ScreenManager screenManager = new ScreenManager();
-                screenManager.showScreen(ScreenManager.MENU);
+                Player player = app.getActivePlayer();
+                PlayerScreenMenu playerScreenMenu = new PlayerScreenMenu(app);
                 ChoseLevelFrame1.this.dispose();
             }
         });
@@ -161,10 +171,6 @@ public class ChoseLevelFrame1 extends JFrame {
 
     public void getLastLevel() {
         //change to return int last level
-    }
-
-    public static void main(String[] args) {
-        new ChoseLevelFrame1();
     }
 
 

@@ -9,6 +9,7 @@ import controller.ScreenManager;
 import controller.SoundManager;
 import models.Player;
 import models.ScreenPlayerDatabase;
+import controller.GameEngine;
 
 /** The main menu screen that the player sees after logging in. From here they can select a level to play, view their stats, or go to the shop. 
  * @author Fatima Bala
@@ -32,13 +33,15 @@ public class PlayerScreenMenu extends JPanel  {
     /** Toggle button for dark mode settings. */
     private JToggleButton darkModeToggle;
 
+    private GameEngine gameEngine;
+
     /** Constructor for the player screen menu.
      * @param app The screen manager for handling screen transitions.
      * @param currentPlayer The currently logged in player whose data will be displayed and modified in
      */
-    public PlayerScreenMenu(ScreenManager app, Player currentPlayer) {
+    public PlayerScreenMenu(ScreenManager app) {
         this.app = app;
-        this.currentPlayer = currentPlayer;
+        this.currentPlayer = app.getActivePlayer();
         this.setUI();
     }
 
@@ -47,7 +50,7 @@ public class PlayerScreenMenu extends JPanel  {
      * @param currentPlayer The player whose settings will be reflected in the UI.
      */
     public void setCurrentPlayer(Player currentPlayer) {
-        this.currentPlayer = currentPlayer;
+        this.currentPlayer = app.getActivePlayer();
         syncToggleState();
     }
 
@@ -129,29 +132,29 @@ public class PlayerScreenMenu extends JPanel  {
         selectLevelButton.setFont(new Font("Courier New", Font.BOLD, 20));
         selectLevelButton.addActionListener(e -> {
             SoundManager.playSound("clickButton.wav");
-            JLabel levelTitle = new JLabel("LEVEL 1");
-            levelTitle.setFont(new Font("Courier New", Font.BOLD, 28));
-            levelTitle.setForeground(Color.YELLOW);
-            levelTitle.setHorizontalAlignment(JLabel.CENTER);
+            //JLabel levelTitle = new JLabel("LEVEL 1");
+            //levelTitle.setFont(new Font("Courier New", Font.BOLD, 28));
+            //levelTitle.setForeground(Color.YELLOW);
+            //levelTitle.setHorizontalAlignment(JLabel.CENTER);
 
-            Window menuWindow = SwingUtilities.getWindowAncestor(PlayerScreenMenu.this);
-            if (menuWindow != null) {
-                menuWindow.setVisible(false);
-            }
+            //Window menuWindow = SwingUtilities.getWindowAncestor(PlayerScreenMenu.this);
+            //if (menuWindow != null) {
+                //menuWindow.setVisible(false);
+            //}
 
-            ChoseLevelFrame1 gameFrame = new ChoseLevelFrame1();
-            gameFrame.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
-            gameFrame.addWindowListener(new WindowAdapter() {
-                @Override
-                public void windowClosed(WindowEvent e) {
-                    if (menuWindow != null) {
-                        menuWindow.setVisible(true);
-                        menuWindow.toFront();
-                        menuWindow.requestFocus();
-                    }
-                }
+            ChoseLevelFrame1 gameFrame = new ChoseLevelFrame1(app, currentPlayer);
+            //gameFrame.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+            //gameFrame.addWindowListener(new WindowAdapter() {
+                //@Override
+                //public void windowClosed(WindowEvent e) {
+                    //if (menuWindow != null) {
+                        //menuWindow.setVisible(true);
+                        //menuWindow.toFront();
+                        //menuWindow.requestFocus();
+                    //}
+                //}
             });
-        });
+        //});
 
         statsButton = new RoundedButton(160, 120, 200);
         statsButton.setPreferredSize(new Dimension(250, 60));
@@ -159,8 +162,7 @@ public class PlayerScreenMenu extends JPanel  {
         statsButton.setFont(new Font("Courier New", Font.BOLD, 20));
         statsButton.addActionListener(e -> {
                     SoundManager.playSound("clickButton.wav");
-                    //Change to the stats screen
-                    //app.showScreen(ScreenManager.STATISTICS);
+                    StatisticsFrame statsFrame = new StatisticsFrame(app, this.currentPlayer);
                 });
 
 
@@ -169,7 +171,7 @@ public class PlayerScreenMenu extends JPanel  {
         shopButton.setText("SHOP");
         shopButton.setFont(new Font("Courier New", Font.BOLD, 20));
         shopButton.addActionListener(e -> {
-            // SoundManager.playSound("clickButton.wav");
+            SoundManager.playSound("clickButton.wav");
             app.showScreen(ScreenManager.SHOP);
         });
         
@@ -178,7 +180,7 @@ public class PlayerScreenMenu extends JPanel  {
         logoutButton.setText("GO BACK");
         logoutButton.setFont(new Font("Courier New", Font.BOLD, 20));
         logoutButton.addActionListener(e -> {
-            // SoundManager.playSound("clickButton.wav");
+            SoundManager.playSound("clickButton.wav");
             app.onLogout();
         });
 

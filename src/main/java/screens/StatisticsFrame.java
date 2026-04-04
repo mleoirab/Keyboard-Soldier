@@ -19,14 +19,15 @@ public class StatisticsFrame extends JFrame {
     private int errorCount = 0;
     private int haveGamesBeenPlayed = 0;
     private GameEngine gameEngine;
+    private ScreenManager app;
+    private Player currentPlayer;
     //stats
 
 
-    public StatisticsFrame() {
-        //remove, this is just to test: 
-        gameEngine = new GameEngine();
-        Player dummyPlayer = ScreenPlayerDatabase.findPlayer("1234");
-        gameEngine.setActivePlayer(dummyPlayer);
+    public StatisticsFrame(ScreenManager app, Player currentPlayer) {
+        this.app = app;
+        this.gameEngine = gameEngine;
+        this.currentPlayer = currentPlayer;
 
         //initialize statistics
         initializeStats();
@@ -149,6 +150,15 @@ public class StatisticsFrame extends JFrame {
         label9.setFont(new Font("Courier New", Font.BOLD, 20));
         label9.setHorizontalAlignment(JLabel.CENTER);
 
+        JButton exit = new JButton("Exit");
+        statsPanel.add(exit);
+
+        exit.addActionListener(e -> {
+            PlayerScreenMenu playerScreenMenu = new PlayerScreenMenu(app);
+            StatisticsFrame.this.dispose();
+        });
+        
+
 
         //Add the stats
         statsPanel.add(Box.createVerticalStrut(5));
@@ -180,7 +190,7 @@ public class StatisticsFrame extends JFrame {
 
     //Initialize the statistics
     public void initializeStats() {
-        Player player = gameEngine.getActivePlayer();
+        Player player = currentPlayer;
         averageWPM = player.getStatistics().getPlayerAverageWpm();
         accuracy = player.getStatistics().getPlayerAccuracy();
         totalTimePlayed = player.getStatistics().getPlayerTotalGameplayTime();
@@ -190,9 +200,4 @@ public class StatisticsFrame extends JFrame {
         numberOfWordsTyped = player.getStatistics().getPlayerTotalWordsTypedCorrectly();
         errorCount = player.getStatistics().getPlayerTotalErrorCount();
     }
-
-    public static void main(String[] args) {
-        new StatisticsFrame();
-    }
-
 }

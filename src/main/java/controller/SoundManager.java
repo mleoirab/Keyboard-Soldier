@@ -9,6 +9,35 @@ import java.net.URL;
 public class SoundManager {
 
     private static boolean soundEnabled = true;
+    private static Clip loopingClip = null;
+
+    public static void playLoopingSound(String fileName) {
+        stopLoopingSound();
+        if (!soundEnabled) return;
+
+        URL soundUrl = SoundManager.class.getResource("/sounds/" + fileName);
+        if (soundUrl == null) {
+            System.err.println("Sound file not found: /sounds/" + fileName);
+            return;
+        }
+
+        try {
+            AudioInputStream audioStream = AudioSystem.getAudioInputStream(soundUrl);
+            loopingClip = AudioSystem.getClip();
+            loopingClip.open(audioStream);
+            loopingClip.loop(Clip.LOOP_CONTINUOUSLY);
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
+    public static void stopLoopingSound() {
+        if (loopingClip != null && loopingClip.isRunning()) {
+            loopingClip.stop();
+            loopingClip.close();
+        }
+        loopingClip = null;
+    }
 
     public static void playSound(String fileName) {
         if (!soundEnabled) {

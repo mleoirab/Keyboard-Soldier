@@ -47,7 +47,7 @@ public class ScreenManager extends JFrame {
 
         
 
-        playerScreenMenu = new PlayerScreenMenu(this, activePlayer);
+        playerScreenMenu = new PlayerScreenMenu(this);
         screenContainer.add(playerScreenMenu, PLAYER_SCREEN_MENU);
 
         //screenContainer.add(new Tutorial(this), TUTORIAL);
