@@ -14,9 +14,11 @@ public class PlayerScreenFrame extends JFrame {
     private JPanel typingBox; //Panel for the typing box
     private JPanel warZone;
     private GameEngine gameEngine = new GameEngine();
+    private ZombiePanelLevel1 zombiePanelRef;
 
 
-    public PlayerScreenFrame(JLabel titleLabel, JPanel zombiePanel, int levelNumber) {
+    public PlayerScreenFrame(JLabel titleLabel, ZombiePanelLevel1 zombiePanel, int levelNumber) {
+        this.zombiePanelRef = zombiePanel;
         //Some default layouts of the player screens
         this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         this.setResizable(true);
@@ -163,6 +165,7 @@ public class PlayerScreenFrame extends JFrame {
                                 gameEngine.gameOver();
                             }
                         } else {
+                            zombiePanelRef.removeZombieByWord(selectedZombie.getWord());
                             gameEngine.removeZombie(selectedZombie);
                             gameEngine.addScore(25 * selectedZombie.getWord().length());
                         }

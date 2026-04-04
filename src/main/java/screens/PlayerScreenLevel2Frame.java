@@ -20,8 +20,8 @@ public class PlayerScreenLevel2Frame {
         levelTitle.setAlignmentX(Component.CENTER_ALIGNMENT);
 
         //Add the player screen style
-        ZombiePanelLevel2 zombiePanelLevel2 = new ZombiePanelLevel2();
-        PlayerScreenFrame playerLevel2ScreenFrame = new PlayerScreenFrame(levelTitle, zombiePanelLevel2, 2  );
+        ZombiePanelLevel1 zombiePanelLevel1 = new ZombiePanelLevel1();
+        PlayerScreenFrame playerLevel2ScreenFrame = new PlayerScreenFrame(levelTitle, zombiePanelLevel1, 2  );
   
 
         playerLevel2ScreenFrame.setVisible(true);

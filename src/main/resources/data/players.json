@@ -29,7 +29,7 @@
   },
   {
     "username": "michael_smith",
-    "password": "anotherpassword",
+    "password": "testPwd",
     "parentalID": "LHUI",
     "role": "CHILD",
     "settings": {
@@ -49,7 +49,7 @@
       "playerPeakWpm": 0.0,
       "playerAccuracy": 0.0,
       "playerTotalErrorCount": 0,
-      "playerMaxHighScore": 200,
+      "playerMaxHighScore": 0,
       "playerTotalGameplayTime": 0.0,
       "playerTotalWordsTypedCorrectly": 0
     }
