@@ -1,16 +1,39 @@
 package controller;
 
-import javax.swing.JLabel;
 import javax.swing.SwingUtilities;
 
-import screens.PlayThisLevelFrame;
-import screens.PlayerScreenFrame;
+import models.Player;
+import models.ScreenPlayerDatabase;
+
+// import screens.PlayThisLevelFrame;
+// import screens.PlayerScreenFrame;
+import screens.PlayerScreenLevel1Frame;
+import screens.PlayerScreenLevel2Frame;
+import screens.PlayerScreenLevel3Frame;
+import screens.PlayerScreenLevel4Frame;
+import screens.PlayerScreenLevel5Frame;
+import screens.ChoseLevelFrame1;
+import screens.GameOverScreen;
+import screens.ChoseLevelFrame2;
+
+
 
 public class Main {
     
     public static void main(String[] args) {
-        SwingUtilities.invokeLater(() -> new ScreenManager());
+        // GameEngine gameEngine = new GameEngine();
+        // Player accessPlayer = new Player("TestUser", "TestPassword", "GHNEW");
+        // ScreenPlayerDatabase.addPlayer(accessPlayer); 
+        //SwingUtilities.invokeLater(() -> new ScreenManager());
         //JLabel label = new JLabel("Keyboard Warrior");
-        //SwingUtilities.invokeLater(() -> new PlayThisLevelFrame(1));
+        //SwingUtilities.invokeLater(() -> new PlayerScreenLevel2Frame());
+        SwingUtilities.invokeLater(() -> new PlayerScreenLevel1Frame());
+        //SwingUtilities.invokeLater(() -> new PlayerScreenLevel3Frame());
+        //SwingUtilities.invokeLater(() -> new PlayerScreenLevel4Frame());
+        //SwingUtilities.invokeLater(() -> new PlayerScreenLevel5Frame());
+        //SwingUtilities.invokeLater(() -> new ChoseLevelFrame1());
+        //SwingUtilities.invokeLater(() -> new ChoseLevelFrame2());
+        //SwingUtilities.invokeLater(() -> new GameOverScreen(gameEngine, accessPlayer, 1, 0));
     }
+    
 }

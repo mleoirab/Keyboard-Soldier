@@ -5,14 +5,22 @@ import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import controller.GameEngine;
+import controller.ScreenManager;
+import controller.SoundManager;
+import models.*;
 
 public class PlayThisLevelFrame extends JFrame {
     private JPanel topPanel; //For game title
     private JPanel middlePanel; //It holds the buttons
     private int playThisLevel;
     private GameEngine gameEngine = new GameEngine();
+    private ScreenManager app;
+    private Player player;
 
-    public PlayThisLevelFrame(int level) {
+    public PlayThisLevelFrame(int level, ScreenManager app, Player player) {
+        this.app = app;
+        this.player = player;
+
         //Frame defaults
         this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         this.setResizable(true);
@@ -97,6 +105,7 @@ public class PlayThisLevelFrame extends JFrame {
         button2.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
+                SoundManager.playSound("clickButton.wav");
                 switch (playThisLevel) {
                     case 1: gameEngine.setCurrentLevel(1);
                             gameEngine.startGame();
@@ -111,6 +120,7 @@ public class PlayThisLevelFrame extends JFrame {
                     case 3: gameEngine.setCurrentLevel(3);
                             gameEngine.startGame();
                             PlayerScreenLevel3Frame playerScreenLevel3Frame = new PlayerScreenLevel3Frame();
+                            SoundManager.stopLoopingSound();
                             PlayThisLevelFrame.this.dispose();
                             break;
                     case 4: gameEngine.setCurrentLevel(4);
@@ -124,9 +134,9 @@ public class PlayThisLevelFrame extends JFrame {
                             PlayThisLevelFrame.this.dispose();
                             break;
                 }
-                PlayThisLevelFrame.this.dispose();
             }
         });
+
         button2.setEnabled(true);
 
         //Button 3 (Go back button)
@@ -142,7 +152,9 @@ public class PlayThisLevelFrame extends JFrame {
         button3.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                new ChoseLevelFrame2();
+                SoundManager.playSound("clickButton.wav");
+                new ChoseLevelFrame2(app, player);
+                SoundManager.stopLoopingSound();
                 PlayThisLevelFrame.this.dispose();
             }
         });

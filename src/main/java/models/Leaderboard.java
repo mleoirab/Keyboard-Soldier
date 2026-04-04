@@ -53,7 +53,7 @@ public class Leaderboard {
         return Collections.unmodifiableList(highScores);
     }
 
-    private void adjustLeaderboard() {
+    public void adjustLeaderboard() {
         highScores.sort((a, b) -> Integer.compare(b.getScore(), a.getScore()));
         if (highScores.size() > scoresLimit) {
             highScores.subList(scoresLimit, highScores.size()).clear();

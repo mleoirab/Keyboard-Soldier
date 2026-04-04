@@ -1,41 +1,31 @@
 package screens;
 
 import javax.swing.*;
+
+import controller.GameEngine;
+import controller.SoundManager;
+
 import java.awt.*;
 
 public class PlayerScreenLevel3Frame {
     public PlayerScreenLevel3Frame() {
+        //play music
+        SoundManager.playLoopingSound("level music.wav");
+
         //Title of the level
         JLabel levelTitle = new JLabel();
         levelTitle.setText("LEVEL 3");
         levelTitle.setFont(new Font("Courier New", Font.BOLD, 25));
         levelTitle.setAlignmentX(Component.CENTER_ALIGNMENT);
 
-        //Add the player screen style
-        PlayerScreenFrame playerLevel3ScreenFrame = new PlayerScreenFrame(levelTitle);
-
-        //Add zombie label
-        PlayerScreenZombie1Label playerScreenZombie1Label = new PlayerScreenZombie1Label();
-        PlayerScreenZombie2Label playerScreenZombie2Label = new PlayerScreenZombie2Label();
-
-        //Arrange zombies
-        //Arrange zombie 1 in the war zone panel
-        for (int i = 0; i < 4; i++) {
-            JLabel zombie1Label = new JLabel();
-            zombie1Label.setIcon(playerScreenZombie1Label.getZombie1Icon());
-            zombie1Label.setVerticalAlignment(JLabel.CENTER);
-            zombie1Label.setHorizontalAlignment(JLabel.CENTER);
-            playerLevel3ScreenFrame.addToWarZone(zombie1Label);
-        }
-
-        //Arrange zombie 2 in the war zone panel
-            JLabel zombie2Label = new JLabel();
-            zombie2Label.setIcon(playerScreenZombie2Label.getZombie2Icon());
-            zombie2Label.setVerticalAlignment(JLabel.CENTER);
-            zombie2Label.setHorizontalAlignment(JLabel.CENTER);
-            playerLevel3ScreenFrame.addToWarZone(zombie2Label);
+        // Create shared GameEngine for this level
+        GameEngine gameEngine = new GameEngine();
+        ZombiePanelLevel3 zombiePanelLevel3 = new ZombiePanelLevel3(gameEngine);
+        PlayerScreenFrame playerLevel3ScreenFrame = new PlayerScreenFrame(levelTitle, zombiePanelLevel3, 3, gameEngine);
 
         playerLevel3ScreenFrame.setVisible(true);
 
     }
+
+    
 }

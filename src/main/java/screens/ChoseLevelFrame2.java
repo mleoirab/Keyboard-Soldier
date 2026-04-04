@@ -1,18 +1,27 @@
 package screens;
 
 import javax.swing.*;
+
+import controller.ScreenManager;
+import controller.SoundManager;
+
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import models.*;
 
 public class ChoseLevelFrame2 extends JFrame {
     private JPanel topPanel;
     private JPanel middlePanel;
-    private JPanel bottomPanel;
     private int[] levelUnlocked = {1,1,1,1,1};
+    private ScreenManager app;
+    private Player player;
 
 
-    public ChoseLevelFrame2 () {
+    public ChoseLevelFrame2 (ScreenManager app, Player player) {
+        this.app = app;
+        this.player = player;
+
         //Frame defaults
         this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         this.setResizable(true);
@@ -88,7 +97,8 @@ public class ChoseLevelFrame2 extends JFrame {
         level1Button.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                PlayThisLevelFrame playThisLevelFrame = new PlayThisLevelFrame(1);
+                SoundManager.playSound("clickButton.wav");
+                PlayThisLevelFrame playThisLevelFrame = new PlayThisLevelFrame(1, app, player);
                 ChoseLevelFrame2.this.dispose();
             }
         });
@@ -103,7 +113,8 @@ public class ChoseLevelFrame2 extends JFrame {
         level2Button.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                PlayThisLevelFrame playThisLevelFrame = new PlayThisLevelFrame(2);
+                SoundManager.playSound("clickButton.wav");
+                PlayThisLevelFrame playThisLevelFrame = new PlayThisLevelFrame(2, app, player);
                 ChoseLevelFrame2.this.dispose();
             }
         });
@@ -118,7 +129,8 @@ public class ChoseLevelFrame2 extends JFrame {
         level3Button.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                PlayThisLevelFrame playThisLevelFrame = new PlayThisLevelFrame(3);
+                SoundManager.playSound("clickButton.wav");
+                PlayThisLevelFrame playThisLevelFrame = new PlayThisLevelFrame(3, app, player);
                 ChoseLevelFrame2.this.dispose();
             }
         });
@@ -135,7 +147,8 @@ public class ChoseLevelFrame2 extends JFrame {
         level4Button.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                PlayThisLevelFrame playThisLevelFrame = new PlayThisLevelFrame(4);
+                SoundManager.playSound("clickButton.wav");
+                PlayThisLevelFrame playThisLevelFrame = new PlayThisLevelFrame(4, app, player);
                 ChoseLevelFrame2.this.dispose();
             }
         });
@@ -150,7 +163,8 @@ public class ChoseLevelFrame2 extends JFrame {
         level5Button.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                PlayThisLevelFrame playThisLevelFrame = new PlayThisLevelFrame(5);
+                SoundManager.playSound("clickButton.wav");
+                PlayThisLevelFrame playThisLevelFrame = new PlayThisLevelFrame(5, app, player);
                 ChoseLevelFrame2.this.dispose();
             }
         });
@@ -158,6 +172,18 @@ public class ChoseLevelFrame2 extends JFrame {
         buttonContainer2.add(level5Button);
         buttonWrapper.add(Box.createVerticalStrut(30));
         buttonWrapper.add(buttonContainer2);
+
+        //back button
+        JButton exit = new JButton("Exit");
+        exit.setBounds(10,300,100,25);
+        add(exit);
+        exit.addActionListener(e -> {
+            SoundManager.playSound("clickButton.wav");
+            app.showScreen(app.PLAYER_SCREEN_MENU, player);
+            ChoseLevelFrame2.this.dispose();
+        });
+        
+
 
         // Add wrapper to middlePanel using GridBagConstraints to center
         GridBagConstraints gbc = new GridBagConstraints();

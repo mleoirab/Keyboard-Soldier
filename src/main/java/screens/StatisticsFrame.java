@@ -2,24 +2,36 @@ package screens;
 
 import javax.swing.*;
 import java.awt.*;
+import models.*;
+import controller.*;
 
 public class StatisticsFrame extends JFrame {
     private JPanel topPanel; //For game title
     private JPanel middlePanel; //For title of the stats panel
     private JPanel statsPanel;//For the stats
-    private int averageWPM = 0;
-    private int accuracy = 0;
-    private int totalTimePlayed = 0;
-    private int peakWPM = 0;
+    private float averageWPM = 0;
+    private float accuracy = 0;
+    private float totalTimePlayed = 0;
+    private float peakWPM = 0;
     private int highScore = 0;
     private int highestLevelReached = 0;
     private int numberOfWordsTyped = 0;
     private int errorCount = 0;
     private int haveGamesBeenPlayed = 0;
+    private GameEngine gameEngine;
+    private ScreenManager app;
+    private Player currentPlayer;
     //stats
 
 
-    public StatisticsFrame() {
+    public StatisticsFrame(ScreenManager app, Player currentPlayer) {
+        this.app = app;
+        this.gameEngine = gameEngine;
+        this.currentPlayer = currentPlayer;
+
+        //initialize statistics
+        initializeStats();
+
         //Frame defaults
         this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         this.setResizable(true);
@@ -138,6 +150,16 @@ public class StatisticsFrame extends JFrame {
         label9.setFont(new Font("Courier New", Font.BOLD, 20));
         label9.setHorizontalAlignment(JLabel.CENTER);
 
+        JButton exit = new JButton("Exit");
+        statsPanel.add(exit);
+
+        exit.addActionListener(e -> {
+            SoundManager.playSound("clickButton.wav");
+            PlayerScreenMenu playerScreenMenu = new PlayerScreenMenu(app);
+            StatisticsFrame.this.dispose();
+        });
+        
+
 
         //Add the stats
         statsPanel.add(Box.createVerticalStrut(5));
@@ -159,7 +181,7 @@ public class StatisticsFrame extends JFrame {
         statsPanel.add(Box.createVerticalStrut(20));
         statsPanel.add(label8);
         statsPanel.add(Box.createVerticalStrut(20));
-        if (haveGamesBeenPlayed == 0) {
+        if (totalTimePlayed == 0) {
             statsPanel.add(label9);
         }
         statsPanel.add(Box.createVerticalStrut(250));
@@ -169,11 +191,14 @@ public class StatisticsFrame extends JFrame {
 
     //Initialize the statistics
     public void initializeStats() {
-
+        Player player = currentPlayer;
+        averageWPM = player.getStatistics().getPlayerAverageWpm();
+        accuracy = player.getStatistics().getPlayerAccuracy();
+        totalTimePlayed = player.getStatistics().getPlayerTotalGameplayTime();
+        peakWPM = player.getStatistics().getPlayerPeakWpm();
+        highScore = player.getStatistics().getPlayerMaxHighScore();
+        highestLevelReached = player.getProgress().getMaxLevelUnlocked();
+        numberOfWordsTyped = player.getStatistics().getPlayerTotalWordsTypedCorrectly();
+        errorCount = player.getStatistics().getPlayerTotalErrorCount();
     }
-
-    public static void main(String[] args) {
-        new StatisticsFrame();
-    }
-
 }
