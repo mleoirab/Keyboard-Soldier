@@ -41,8 +41,8 @@ public class ParentalControl {
     }
 
     /** Authenticates a parent player to access parental controls
-     * <p> Authentication succeeds if the parent's role is PARENT, their parentalID matches
-     * the child's, and the provided password matches the parental control password. </p>
+     * <p> Authentication succeeds if the parent's role is PARENT and the provided password
+     * matches the stored parental control password for that parent username. </p>
      * @param parentalControlPassword The parental control password to verify
      * @return true if authentication is successful, false otherwise
      */
@@ -50,7 +50,7 @@ public class ParentalControl {
         if (!parent.canAccessParentalControls(parent, selectedPlayer)) {
             return false;
         }
-        isAuthenticated = parentalControlDatabase.authenticate(parent.getParentalID(), parentalControlPassword);
+        isAuthenticated = parentalControlDatabase.authenticate(parent.getUsername(), parentalControlPassword);
         return isAuthenticated;
 
     }

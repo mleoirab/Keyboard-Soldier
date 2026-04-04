@@ -5,6 +5,8 @@ import javax.swing.border.EmptyBorder;
 import java.awt.*;
 
 import controller.GameEngine;
+import models.*;
+
 
 public class PlayerScreenHeaderLabel extends JPanel {
     private int score = 0;
@@ -14,18 +16,23 @@ public class PlayerScreenHeaderLabel extends JPanel {
     private JPanel livesCell;
     private int livesLeft = 5;
     private JPanel powerUpsCell;
-    private int[] powerUpsLeft = {1,1,1,1,1};
+    private Boolean[] powerUpsLeft = {true, false, true};
     private JLabel scoreLabel;
     private JLabel timeRemainingLabel;
     private JLabel wpmLabel;
+    private JLabel[] powerUpLabels = new JLabel[3];
+    
     private final Font STATS_FONT = new Font("Courier New", Font.BOLD, 20);
     Timer timer = new Timer(1000, e -> {
         timeRemaining = gameEngine.getTimeRemaining();
         score = gameEngine.getScore();
         wpm = gameEngine.calculateCurrentWPM();
+        livesLeft = gameEngine.getHp();
         scoreLabel.setText(String.valueOf(score));
         timeRemainingLabel.setText(String.valueOf(timeRemaining));
         wpmLabel.setText(String.valueOf(wpm));
+        updateLivesPannel();
+        updatePowerUpPanel();
     });
 
     public PlayerScreenHeaderLabel(JLabel title) {
@@ -33,6 +40,12 @@ public class PlayerScreenHeaderLabel extends JPanel {
         this.setBackground(Color.BLUE);
         this.setLayout(new BorderLayout());
 
+        // DEBUG REMOVE LATER
+        PlayerDatabase data = new PlayerDatabase("src/main/resources/data/players.json");
+        data.loadPlayerData("src/main/resources/data/players.json");
+        Player p1 = data.getPlayerByUsername("test");
+        powerUpsLeft = p1.getProgress().getPowerUps();
+        // DEBUG REMOVE LATER
 
         //Row 1
         title.setHorizontalAlignment(JLabel.CENTER);
@@ -122,33 +135,58 @@ public class PlayerScreenHeaderLabel extends JPanel {
 
     //Method that will display the power ups available
     public  JPanel getPowerUps() {
-        int powerUpsRemaining = powerUpsLeft();
-        JPanel panel = new JPanel(new FlowLayout(FlowLayout.CENTER, powerUpsRemaining, 0));
+        JPanel panel = new JPanel(new FlowLayout(FlowLayout.CENTER, 10, 0));
         panel.setBackground(Color.BLUE);
 
-        PlayerScreenPowerUpsLabel playerScreenPowerUpsLabel = new PlayerScreenPowerUpsLabel();
-        for (int i = 0; i < 5; i++) {
-                if (powerUpsLeft[i] == 1) {
-                    JLabel label = new JLabel(playerScreenPowerUpsLabel.getPowerUpIcon(i + 1));
-                    label.setVerticalAlignment(JLabel.CENTER);
-                    label.setHorizontalAlignment(JLabel.CENTER);
-                    panel.add(label);
+        PlayerScreenPowerUpsLabel icons = new PlayerScreenPowerUpsLabel();
+
+        for (int i = 0; i < 3; i++) {
+            int index = i;
+            powerUpLabels[i] = new JLabel(); // empty slot
+            panel.add(powerUpLabels[i]);
+            powerUpLabels[i].addMouseListener(new java.awt.event.MouseAdapter() {
+                public void mouseClicked(java.awt.event.MouseEvent e) {
+                    if (powerUpLabels[index].getIcon() != null) {
+                        if(index == 0){
+                            gameEngine.applyPowerUp(new RestoreHealthPowerUp("name", 0, 1, gameEngine));
+                        } else if(index == 1){
+                            gameEngine.applyPowerUp(new ReduceTimePowerUp("name", 0, 10, gameEngine));
+                        } else {
+                            gameEngine.applyPowerUp(new ClearZombiePowerUp("name", 0, gameEngine));
+                        }
+                    }
                 }
+            });
         }
 
         return panel;
     }
 
-    //PowerUps left calculator method
-    public int powerUpsLeft() {
-        int sum = 0;
-        for (int i = 0; i < 5; i++) {
-            sum += powerUpsLeft[i];
-        }
-        return sum;
-    }
+    private void updateLivesPannel(){
+        livesCell.removeAll();
 
+        for (int i = 0; i < livesLeft; i++) {
+            PlayerScreenLivesLabel playerScreenLivesLabel = new PlayerScreenLivesLabel();
+            JLabel label = new JLabel(playerScreenLivesLabel.getLivesIcon());
+            label.setVerticalAlignment(JLabel.CENTER);
+            label.setHorizontalAlignment(JLabel.CENTER);    
+            livesCell.add(label);
+        }
+        livesCell.revalidate(); // refresh layout
+        livesCell.repaint(); 
+    }
     
+    public void updatePowerUpPanel() {
+        PlayerScreenPowerUpsLabel icons = new PlayerScreenPowerUpsLabel();
+
+        for (int i = 0; i < 3; i++) {
+            if (powerUpsLeft[i] == true) {
+                powerUpLabels[i].setIcon(icons.getPowerUpIcon(i + 1));
+            } else {
+                powerUpLabels[i].setIcon(null); // empty slot
+            }
+        }
+    }
 }
 
 

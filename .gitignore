@@ -1,8 +1,12 @@
-./vscode
+# VS Code
+.vscode/
+
 # macOS metadata
 .DS_Store
 **/.DS_Store
-# Ignore all class files
-**/*.class
-# Target directory for compiled classes
-target/Ø∏∏
+
+# Compiled Java files
+*.class
+
+# Build folder
+target/

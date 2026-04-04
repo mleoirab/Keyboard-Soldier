@@ -11,7 +11,10 @@
     "progress": {
       "currentLevel": 1,
       "maxLevelUnlocked": 1,
-      "coins": 0
+      "coins": 0,
+      "hasHealthPowerUp": false,
+      "hasTimePowerUp": false,
+      "hasClearPowerUp": false
     },
     "statistics": {
       "playerAverageWpm": 0.0,
@@ -36,7 +39,10 @@
     "progress": {
       "currentLevel": 5,
       "maxLevelUnlocked": 5,
-      "coins": 0
+      "coins": 0,
+      "hasHealthPowerUp": false,
+      "hasTimePowerUp": false,
+      "hasClearPowerUp": false
     },
     "statistics": {
       "playerAverageWpm": 0.0,
@@ -60,7 +66,10 @@
     "progress": {
       "currentLevel": 1,
       "maxLevelUnlocked": 1,
-      "coins": 0
+      "coins": 0,
+      "hasHealthPowerUp": false,
+      "hasTimePowerUp": false,
+      "hasClearPowerUp": false
     },
     "statistics": {
       "playerAverageWpm": 0.0,
@@ -85,7 +94,10 @@
     "progress": {
       "currentLevel": 0,
       "maxLevelUnlocked": 0,
-      "coins": 100
+      "coins": 100,
+      "hasHealthPowerUp": false,
+      "hasTimePowerUp": false,
+      "hasClearPowerUp": false
     },
     "statistics": {
       "playerAverageWpm": 0.0,
@@ -109,7 +121,10 @@
     "progress": {
       "currentLevel": 0,
       "maxLevelUnlocked": 0,
-      "coins": 0
+      "coins": 0,
+      "hasHealthPowerUp": false,
+      "hasTimePowerUp": false,
+      "hasClearPowerUp": false
     },
     "statistics": {
       "playerAverageWpm": 0.0,
@@ -134,7 +149,10 @@
     "progress": {
       "currentLevel": 0,
       "maxLevelUnlocked": 0,
-      "coins": 0
+      "coins": 0,
+      "hasHealthPowerUp": false,
+      "hasTimePowerUp": false,
+      "hasClearPowerUp": false
     },
     "statistics": {
       "playerAverageWpm": 0.0,
@@ -158,7 +176,10 @@
     "progress": {
       "currentLevel": 0,
       "maxLevelUnlocked": 0,
-      "coins": 100
+      "coins": 100,
+      "hasHealthPowerUp": false,
+      "hasTimePowerUp": false,
+      "hasClearPowerUp": false
     },
     "statistics": {
       "playerAverageWpm": 0.0,
@@ -182,7 +203,10 @@
     "progress": {
       "currentLevel": 0,
       "maxLevelUnlocked": 0,
-      "coins": 0
+      "coins": 0,
+      "hasHealthPowerUp": false,
+      "hasTimePowerUp": false,
+      "hasClearPowerUp": false
     },
     "statistics": {
       "playerAverageWpm": 0.0,
@@ -207,7 +231,10 @@
     "progress": {
       "currentLevel": 0,
       "maxLevelUnlocked": 0,
-      "coins": 0
+      "coins": 0,
+      "hasHealthPowerUp": false,
+      "hasTimePowerUp": false,
+      "hasClearPowerUp": false
     },
     "statistics": {
       "playerAverageWpm": 0.0,
@@ -232,7 +259,10 @@
     "progress": {
       "currentLevel": 0,
       "maxLevelUnlocked": 0,
-      "coins": 0
+      "coins": 0,
+      "hasHealthPowerUp": false,
+      "hasTimePowerUp": false,
+      "hasClearPowerUp": false
     },
     "statistics": {
       "playerAverageWpm": 0.0,
@@ -256,7 +286,10 @@
     "progress": {
       "currentLevel": 0,
       "maxLevelUnlocked": 0,
-      "coins": 0
+      "coins": 0,
+      "hasHealthPowerUp": false,
+      "hasTimePowerUp": false,
+      "hasClearPowerUp": false
     },
     "statistics": {
       "playerAverageWpm": 0.0,
@@ -280,7 +313,10 @@
     "progress": {
       "currentLevel": 2,
       "maxLevelUnlocked": 3,
-      "coins": 0
+      "coins": 0,
+      "hasHealthPowerUp": false,
+      "hasTimePowerUp": false,
+      "hasClearPowerUp": false
     },
     "statistics": {
       "playerAverageWpm": 60.7,
@@ -304,7 +340,10 @@
     "progress": {
       "currentLevel": 0,
       "maxLevelUnlocked": 0,
-      "coins": 0
+      "coins": 0,
+      "hasHealthPowerUp": false,
+      "hasTimePowerUp": false,
+      "hasClearPowerUp": false
     },
     "statistics": {
       "playerAverageWpm": 0.0,
@@ -328,7 +367,10 @@
     "progress": {
       "currentLevel": 0,
       "maxLevelUnlocked": 0,
-      "coins": 0
+      "coins": 0,
+      "hasHealthPowerUp": false,
+      "hasTimePowerUp": false,
+      "hasClearPowerUp": false
     },
     "statistics": {
       "playerAverageWpm": 0.0,
@@ -339,5 +381,33 @@
       "playerTotalGameplayTime": 0.0,
       "playerTotalWordsTypedCorrectly": 0
     }
+  },
+  {
+    "username": "test",
+    "password": "test",
+    "parentalID": "A3GP",
+    "role": "PARENT",
+    "settings": {
+      "isDarkMode": false,
+      "isOnSoundMode": false
+    },
+    "progress": {
+      "currentLevel": 0,
+      "maxLevelUnlocked": 0,
+      "coins": 0,
+      "hasHealthPowerUp": true,
+      "hasTimePowerUp": true,
+      "hasClearPowerUp": true
+    },
+    "statistics": {
+      "playerAverageWpm": 0.0,
+      "playerPeakWpm": 0.0,
+      "playerAccuracy": 0.0,
+      "playerTotalErrorCount": 0,
+      "playerMaxHighScore": 0,
+      "playerTotalGameplayTime": 0.0,
+      "playerTotalWordsTypedCorrectly": 0
+    },
+    "recoveryAnswer": "test"
   }
 ]

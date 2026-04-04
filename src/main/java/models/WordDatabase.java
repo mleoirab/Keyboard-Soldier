@@ -7,6 +7,9 @@ import com.google.gson.*;
 import java.io.IOException;
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
+import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Paths;
 
@@ -19,8 +22,6 @@ import java.nio.file.Paths;
 public class WordDatabase {
     /** A map to store words in a specific level */
     private Map<Integer, List<String>> words;
-    /** The total number of words loaded into the database */
-    private int totalWordsLoaded;
     /** A random number generator for selecting words */
     private Random random;
     /** The file path for the word database */
@@ -29,15 +30,13 @@ public class WordDatabase {
     /** Constructor for the WordDatabase class to initialize the variables and load the default database */
     public WordDatabase() {
         this.words = new HashMap<>();
-        this.totalWordsLoaded = 0;
         this.random = new Random();
-        this.filePath ="worddatabase.json"; // Default file path
+        this.filePath ="src/main/resources/data/wordDatabase.json"; // Default file path in this project
     }
 
     /** Constructor that allow for a custom location for the word database file (relative to the working directory). */
     public WordDatabase(String filePath) {
         this.words = new HashMap<>();
-        this.totalWordsLoaded = 0;
         this.random = new Random();
         this.filePath = filePath;
     }
@@ -56,26 +55,18 @@ public class WordDatabase {
     public boolean loadDatabase() {
         Gson gson = new Gson();
         try {
-            // Check if the file exists before attempting to read it
-            if (Files.exists(Paths.get(this.filePath))) {
-                try (BufferedReader reader = Files.newBufferedReader(Paths.get(this.filePath))) {
-                    LevelWord[] levelWordsArray = gson.fromJson(reader, LevelWord[].class);
-                    totalWordsLoaded = 0;
-                    words.clear(); // Clear existing words before loading new ones
+            try (BufferedReader reader = openDatabaseReader()) {
+                LevelWord[] levelWordsArray = gson.fromJson(reader, LevelWord[].class);
+                words.clear(); // Clear existing words before loading new ones
 
-                    if (levelWordsArray != null) {
-                        for (LevelWord lw : levelWordsArray) {
-                            if (lw != null && lw.words != null) {
-                                words.put(lw.level, new ArrayList<>(lw.words));
-                                totalWordsLoaded += lw.words.size();
-                            }
+                if (levelWordsArray != null) {
+                    for (LevelWord lw : levelWordsArray) {
+                        if (lw != null && lw.words != null) {
+                            words.put(lw.level, new ArrayList<>(lw.words));
                         }
                     }
-                    return true; // Successfully loaded the database
                 }
-            } else {
-                System.err.println("File does not exist: " + this.filePath);
-                return false; // File doesn't exist
+                return true; // Successfully loaded the database
             }
         } catch (Exception e) {
             System.err.println("Error loading word database: " + e.getMessage());
@@ -94,7 +85,7 @@ public class WordDatabase {
             System.err.println("Minimum length cannot be greater than maximum length.");
             return null; // min length is greater than max length
         }
-        try(BufferedReader reader = Files.newBufferedReader(Paths.get(this.filePath))) {
+        try(BufferedReader reader = openDatabaseReader()) {
             JsonArray levelWordsArray = JsonParser.parseReader(reader).getAsJsonArray();
 
             for(JsonElement levelWord: levelWordsArray){
@@ -123,6 +114,24 @@ public class WordDatabase {
             System.err.println("Error retrieving random word: " + e.getMessage());
             return null; // Failed to retrieve a random word due to an IO error
         }
+    }
+
+    private BufferedReader openDatabaseReader() throws IOException {
+        if (Files.exists(Paths.get(this.filePath))) {
+            return Files.newBufferedReader(Paths.get(this.filePath));
+        }
+
+        String normalized = this.filePath.startsWith("/") ? this.filePath.substring(1) : this.filePath;
+        String[] candidates = {normalized, "data/wordDatabase.json", "wordDatabase.json"};
+
+        for (String candidate : candidates) {
+            InputStream input = WordDatabase.class.getClassLoader().getResourceAsStream(candidate);
+            if (input != null) {
+                return new BufferedReader(new InputStreamReader(input, StandardCharsets.UTF_8));
+            }
+        }
+
+        throw new IOException("File does not exist: " + this.filePath);
     }
 
     /** Adds a word to the specified level in the words map

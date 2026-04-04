@@ -82,14 +82,14 @@ public class ParentalControlDatabase {
         }
     }
 
-    /** Authenticates a parental control password for a given parental ID
-     * @param parentalID The parental ID to authenticate
+    /** Authenticates a parental control password for a given parent username
+     * @param username The parent username to authenticate
      * @param password The password to authenticate
      * @return true if the password matches, false otherwise
      */
-    public boolean authenticate(String parentalID, String password) {
+    public boolean authenticate(String username, String password) {
         for (ParentalControl.ParentalControlData entry : entries) {
-            if (entry.parentalID.equals(parentalID) &&
+            if (entry.username.equals(username) &&
                 entry.parentalControlPassword.equals(password)) {
                 return true;
             }
@@ -99,7 +99,7 @@ public class ParentalControlDatabase {
 
     /** Adds a new parental control entry for a parent player
      * @param username The parent's username
-     * @param parentalID The parent's parental ID
+    * @param parentalID The parent's parental ID
      * @param parentalControlPassword The parent's parental control password
      * @return true if the entry was added successfully, false otherwise
      */

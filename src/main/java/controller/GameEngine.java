@@ -43,7 +43,7 @@ public class GameEngine {
                               new Level(3, 1.8f, 6000, 3, new int[]{2, 8}, 180),
                               new Level(4, 1.5f, 8000, 2, new int[]{6, 9}, 180),
                               new Level(5, 2f, 20000, 4, new int[]{5, 8}, 400)};
-        remainingHP = 0;
+        remainingHP = 5;
         errorCount = 0;
         statistics = new GameStatisticsCalculator();
         countdownTimer = new Timer(1000, e -> {

@@ -12,6 +12,9 @@ public class ScreenPlayerDatabase {
     private static final String FILE_PATH = "src/main/resources/data/players.json";
     private static Gson gson = new GsonBuilder().setPrettyPrinting().create();
 
+    public ScreenPlayerDatabase(String filePath){
+
+    }
     
     public static List<Player> loadPlayers() {
         try (Reader reader = new FileReader(FILE_PATH)) {
@@ -41,31 +44,15 @@ public class ScreenPlayerDatabase {
     }
 
     public static boolean addPlayer(Player newPlayer) {
-        if(newPlayer == null || newPlayer.getUsername() == null || newPlayer.getParentalID() == null) {
-            return false; // Invalid player data
-        }
         List<Player> players = loadPlayers();
-        if (findPlayer(newPlayer.getUsername()) != null) {
-            return false; // Player with this username already exists
+        if (findPlayer(newPlayer.getUsername()) == null) {
+            players.add(newPlayer);
+            return savePlayers(players);
         }
-        
-        // If this is a parent player, save parental control credentials
-        if (newPlayer.getRole() == Player.Role.PARENT) {
-            ParentalControlDatabase parentalControlDB = new ParentalControlDatabase("src/main/resources/data/parentalControl.json");
-            if (!parentalControlDB.addParentalControlEntry(newPlayer.getUsername(), newPlayer.getParentalID(), newPlayer.getPassword())) {
-                System.err.println("Failed to save parental control credentials for: " + newPlayer.getUsername());
-                return false;
-            }
-        }
-        
-        players.add(newPlayer);
-        return savePlayers(players);
+        return false;
     }
 
     public static boolean updatePlayer(Player updated) {
-        if (updated == null || updated.getUsername() == null || updated.getParentalID() == null) {
-            return false; // Invalid player data
-        }
         List<Player> players = loadPlayers();
         for (int i = 0; i < players.size(); i++) {
             if (players.get(i).getUsername().equals(updated.getUsername())) {
