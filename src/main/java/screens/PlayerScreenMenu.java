@@ -2,6 +2,8 @@ package screens;
 
 import javax.swing.*;
 import java.awt.*;
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
 
 import controller.ScreenManager;
 import controller.SoundManager;
@@ -123,13 +125,33 @@ public class PlayerScreenMenu extends JPanel  {
 
         selectLevelButton = new RoundedButton(160, 120, 200);
         selectLevelButton.setPreferredSize(new Dimension(250, 60));
-        selectLevelButton.setText("SELECT LEVEL");
+        selectLevelButton.setText("PLAY");
         selectLevelButton.setFont(new Font("Courier New", Font.BOLD, 20));
-            selectLevelButton.addActionListener(e -> {
-                SoundManager.playSound("clickButton.wav");
-                //Change to the play this level screen (or maybe the select level screen if we have time to make that)
-                //app.showScreen(ScreenManager.PLAY_THIS_LEVEL);
+        selectLevelButton.addActionListener(e -> {
+            SoundManager.playSound("clickButton.wav");
+            JLabel levelTitle = new JLabel("LEVEL 1");
+            levelTitle.setFont(new Font("Courier New", Font.BOLD, 28));
+            levelTitle.setForeground(Color.YELLOW);
+            levelTitle.setHorizontalAlignment(JLabel.CENTER);
+
+            Window menuWindow = SwingUtilities.getWindowAncestor(PlayerScreenMenu.this);
+            if (menuWindow != null) {
+                menuWindow.setVisible(false);
+            }
+
+            ChoseLevelFrame1 gameFrame = new ChoseLevelFrame1();
+            gameFrame.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+            gameFrame.addWindowListener(new WindowAdapter() {
+                @Override
+                public void windowClosed(WindowEvent e) {
+                    if (menuWindow != null) {
+                        menuWindow.setVisible(true);
+                        menuWindow.toFront();
+                        menuWindow.requestFocus();
+                    }
+                }
             });
+        });
 
         statsButton = new RoundedButton(160, 120, 200);
         statsButton.setPreferredSize(new Dimension(250, 60));
