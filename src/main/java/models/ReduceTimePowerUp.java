@@ -2,6 +2,7 @@ package models;
 
 import interfaces.PowerUp;
 import controller.GameEngine;
+import controller.SoundManager;
 /**
  * Powerup implementation that reduces the remaining time in a level
  * @author Declan Hallam
@@ -31,6 +32,7 @@ public class ReduceTimePowerUp implements PowerUp{
      * In this case, reduces time from the timer
      */
     public void activate(){
+        SoundManager.playSound("time.wav");
         gameEngine.reduceLevelTimer(timeReduceSecs);
     }
 

@@ -1,6 +1,11 @@
 //This was created by this ai conversation: https://claude.ai/share/39cecd06-c9f9-4a72-a034-bc2f3a554376
 package controller;
 
+/**
+ * Handles the sound clips, playing, looping and stopping them where required
+ * @author Matthew Horack with the help of this AI conversation: https://claude.ai/share/39cecd06-c9f9-4a72-a034-bc2f3a554376
+ * @version 1.0
+ */
 import javax.sound.sampled.AudioInputStream;
 import javax.sound.sampled.AudioSystem;
 import javax.sound.sampled.Clip;
