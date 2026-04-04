@@ -31,9 +31,9 @@ public class WordDatabase {
     public WordDatabase() {
         this.words = new HashMap<>();
         this.random = new Random();
-        this.filePath ="src/main/resources/data/wordDatabase.json"; // Default file path in this project
+        this.filePath = "src/main/resources/data/wordDatabase.json"; // Default file path in this project
     }
-
+    
     /** Constructor that allow for a custom location for the word database file (relative to the working directory). */
     public WordDatabase(String filePath) {
         this.words = new HashMap<>();
@@ -214,6 +214,13 @@ public class WordDatabase {
             System.err.println("Error removing word from database: " + e.getMessage());
             return false; // Failed to remove the word due to an IO error
         }
+    }
+
+    /** Gets the internal words map for unit testing purposes
+     * @return The map of words organized by level
+     */
+    public Map<Integer, List<String>> getWords() {
+        return this.words;
     }
 
 }

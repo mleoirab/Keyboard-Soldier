@@ -59,6 +59,9 @@ public class Level {
         return targetScore;
     }
 
+    /** Gets the time limit for the level
+     * @return the time limit for the level
+     */
     public int getLevelTime(){
         return levelTime;
     }

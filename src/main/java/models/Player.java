@@ -152,19 +152,26 @@ public class Player {
         public void setMaxLevelUnlocked(int maxLevelUnlocked) {
             this.maxLevelUnlocked = maxLevelUnlocked;
         }
-
+        /**
+         * Getter method to get the player's current power-up status
+         * @return An array of booleans representing the player's power-up status
+         */
         public Boolean[] getPowerUps(){
             Boolean[] tmpArray = new Boolean[]{hasHealthPowerUp, hasTimePowerUp, hasClearPowerUp};
             return tmpArray;
         }
 
+        /** Setter method to set the player's power-up status
+         * @param powerUps An array of booleans representing the new power-up status to set
+         */
         public void setPowerUps(Boolean[] powerUps){
             hasHealthPowerUp = powerUps[0];
             hasTimePowerUp = powerUps[1];
             hasClearPowerUp = powerUps[2];
         }
     }
-
+    
+    /** Represents the player's statistics in the game */
     public static class Statistics {
         /** Player's average words per minute */
         float playerAverageWpm = 0.0f;

@@ -18,10 +18,5 @@
     "username": "newParent",
     "parentalControlPassword": "parentPassword",
     "parentalID": "GH67"
-  },
-  {
-    "username": "test",
-    "parentalControlPassword": "test",
-    "parentalID": "A3GP"
   }
 ]

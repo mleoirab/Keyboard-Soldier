@@ -10,11 +10,12 @@ import models.Zombie;
 
 public class PowerUpTest {
     
+    //Tests for ReduceTimePowerUp, RestoreHealthPowerUp, and ClearZombiePowerUp
     @Test
     public void testTimeReduction(){
         controller.GameEngine gameEngine = new GameEngine();
         ReduceTimePowerUp testPowerUpTime = new ReduceTimePowerUp("testName", 100, 10, gameEngine);
-        gameEngine.setLevelStartTime(100);
+        GameEngine.setLevelStartTime(100);
         int testStartTime = gameEngine.getLevelStartTime();
         gameEngine.applyPowerUp(testPowerUpTime);
         int testRemainingTime = gameEngine.getTimeRemaining();

@@ -6,7 +6,7 @@
     "role": "PARENT",
     "settings": {
       "isDarkMode": true,
-      "isOnSoundMode": false
+      "isOnSoundMode": true
     },
     "progress": {
       "currentLevel": 1,
@@ -192,62 +192,6 @@
     }
   },
   {
-    "username": "newUser",
-    "password": "updatedPassword",
-    "parentalID": "LHUI",
-    "role": "PARENT",
-    "settings": {
-      "isDarkMode": false,
-      "isOnSoundMode": false
-    },
-    "progress": {
-      "currentLevel": 0,
-      "maxLevelUnlocked": 0,
-      "coins": 0,
-      "hasHealthPowerUp": false,
-      "hasTimePowerUp": false,
-      "hasClearPowerUp": false
-    },
-    "statistics": {
-      "playerAverageWpm": 0.0,
-      "playerPeakWpm": 0.0,
-      "playerAccuracy": 0.0,
-      "playerTotalErrorCount": 0,
-      "playerMaxHighScore": 0,
-      "playerTotalGameplayTime": 0.0,
-      "playerTotalWordsTypedCorrectly": 0
-    },
-    "recoveryAnswer": "Lisa"
-  },
-  {
-    "username": "newParent",
-    "password": "parentPassword",
-    "parentalID": "GH67",
-    "role": "PARENT",
-    "settings": {
-      "isDarkMode": false,
-      "isOnSoundMode": false
-    },
-    "progress": {
-      "currentLevel": 0,
-      "maxLevelUnlocked": 0,
-      "coins": 0,
-      "hasHealthPowerUp": false,
-      "hasTimePowerUp": false,
-      "hasClearPowerUp": false
-    },
-    "statistics": {
-      "playerAverageWpm": 0.0,
-      "playerPeakWpm": 0.0,
-      "playerAccuracy": 0.0,
-      "playerTotalErrorCount": 0,
-      "playerMaxHighScore": 0,
-      "playerTotalGameplayTime": 0.0,
-      "playerTotalWordsTypedCorrectly": 0
-    },
-    "recoveryAnswer": "Katherine"
-  },
-  {
     "username": "child1",
     "password": "1234",
     "parentalID": "1234",
@@ -409,5 +353,60 @@
       "playerTotalWordsTypedCorrectly": 0
     },
     "recoveryAnswer": "test"
+  },
+  {
+    "username": "TestUser",
+    "password": "TestPassword",
+    "parentalID": "GHNEW",
+    "role": "CHILD",
+    "settings": {
+      "isDarkMode": false,
+      "isOnSoundMode": false
+    },
+    "progress": {
+      "currentLevel": 0,
+      "maxLevelUnlocked": 0,
+      "coins": 0,
+      "hasHealthPowerUp": false,
+      "hasTimePowerUp": false,
+      "hasClearPowerUp": false
+    },
+    "statistics": {
+      "playerAverageWpm": 0.0,
+      "playerPeakWpm": 0.0,
+      "playerAccuracy": 0.0,
+      "playerTotalErrorCount": 0,
+      "playerMaxHighScore": 0,
+      "playerTotalGameplayTime": 0.0,
+      "playerTotalWordsTypedCorrectly": 0
+    }
+  },
+  {
+    "username": "newUser",
+    "password": "updatedPassword",
+    "parentalID": "LHUI",
+    "role": "PARENT",
+    "settings": {
+      "isDarkMode": false,
+      "isOnSoundMode": false
+    },
+    "progress": {
+      "currentLevel": 0,
+      "maxLevelUnlocked": 0,
+      "coins": 0,
+      "hasHealthPowerUp": false,
+      "hasTimePowerUp": false,
+      "hasClearPowerUp": false
+    },
+    "statistics": {
+      "playerAverageWpm": 0.0,
+      "playerPeakWpm": 0.0,
+      "playerAccuracy": 0.0,
+      "playerTotalErrorCount": 0,
+      "playerMaxHighScore": 0,
+      "playerTotalGameplayTime": 0.0,
+      "playerTotalWordsTypedCorrectly": 0
+    },
+    "recoveryAnswer": "Lisa"
   }
 ]

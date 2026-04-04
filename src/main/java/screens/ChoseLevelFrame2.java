@@ -13,7 +13,6 @@ import models.*;
 public class ChoseLevelFrame2 extends JFrame {
     private JPanel topPanel;
     private JPanel middlePanel;
-    private JPanel bottomPanel;
     private int[] levelUnlocked = {1,1,1,1,1};
     private ScreenManager app;
     private Player player;
