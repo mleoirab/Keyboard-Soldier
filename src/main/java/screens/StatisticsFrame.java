@@ -154,6 +154,7 @@ public class StatisticsFrame extends JFrame {
         statsPanel.add(exit);
 
         exit.addActionListener(e -> {
+            SoundManager.playSound("clickButton.wav");
             PlayerScreenMenu playerScreenMenu = new PlayerScreenMenu(app);
             StatisticsFrame.this.dispose();
         });

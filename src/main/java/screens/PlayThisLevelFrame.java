@@ -109,6 +109,7 @@ public class PlayThisLevelFrame extends JFrame {
             @Override
             public void actionPerformed(ActionEvent e) {
                 switch (playThisLevel) {
+                    SoundManager.playSound("clickButton.wav");
                     case 1: gameEngine.setCurrentLevel(1);
                             gameEngine.startGame();
                             PlayerScreenLevel1Frame playerScreenLevel1Frame = new PlayerScreenLevel1Frame();
@@ -159,6 +160,7 @@ public class PlayThisLevelFrame extends JFrame {
         button3.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
+                SoundManager.playSound("clickButton.wav");
                 new ChoseLevelFrame2(app, player);
                 SoundManager.stopLoopingSound();
                 PlayThisLevelFrame.this.dispose();

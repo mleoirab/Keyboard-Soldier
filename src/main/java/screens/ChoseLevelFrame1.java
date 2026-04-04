@@ -2,8 +2,6 @@ package screens;
 
 import javax.swing.*;
 
-import controller.ScreenManager;
-
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
@@ -104,6 +102,7 @@ public class ChoseLevelFrame1 extends JFrame {
         button1.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
+                SoundManager.playSound("clickButton.wav");
                 new PlayThisLevelForResumeFrame(lastLevel, app, player);
                 ChoseLevelFrame1.this.dispose();
             }
@@ -120,6 +119,7 @@ public class ChoseLevelFrame1 extends JFrame {
         button2.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
+                SoundManager.playSound("clickButton.wav");
                 ChoseLevelFrame2 goToChoseLevelFrame2 = new ChoseLevelFrame2(app, player);
                 ChoseLevelFrame1.this.dispose();
             }
@@ -144,6 +144,7 @@ public class ChoseLevelFrame1 extends JFrame {
             @Override
             public void actionPerformed(ActionEvent e) {
                 Player player = app.getActivePlayer();
+                SoundManager.playSound("clickButton.wav");
                 PlayerScreenMenu playerScreenMenu = new PlayerScreenMenu(app);
                 ChoseLevelFrame1.this.dispose();
             }
