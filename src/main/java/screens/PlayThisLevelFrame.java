@@ -5,14 +5,25 @@ import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import controller.GameEngine;
+import controller.ScreenManager;
+import controller.SoundManager;
+import models.*;
 
 public class PlayThisLevelFrame extends JFrame {
     private JPanel topPanel; //For game title
     private JPanel middlePanel; //It holds the buttons
     private int playThisLevel;
     private GameEngine gameEngine = new GameEngine();
+    private ScreenManager app;
+    private Player player;
 
-    public PlayThisLevelFrame(int level) {
+    public PlayThisLevelFrame(int level, ScreenManager app, Player player) {
+        this.app = app;
+        this.player = player;
+        
+        //play music
+        SoundManager.playLoopingSound("level music.wav");
+
         //Frame defaults
         this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         this.setResizable(true);
@@ -101,29 +112,35 @@ public class PlayThisLevelFrame extends JFrame {
                     case 1: gameEngine.setCurrentLevel(1);
                             gameEngine.startGame();
                             PlayerScreenLevel1Frame playerScreenLevel1Frame = new PlayerScreenLevel1Frame();
+                            SoundManager.stopLoopingSound();
                             PlayThisLevelFrame.this.dispose();
                             break;
                     case 2: gameEngine.setCurrentLevel(2);
                             gameEngine.startGame();
                             PlayerScreenLevel2Frame playerScreenLevel2Frame = new PlayerScreenLevel2Frame();
+                            SoundManager.stopLoopingSound();
                             PlayThisLevelFrame.this.dispose();
                             break;
                     case 3: gameEngine.setCurrentLevel(3);
                             gameEngine.startGame();
                             PlayerScreenLevel3Frame playerScreenLevel3Frame = new PlayerScreenLevel3Frame();
+                            SoundManager.stopLoopingSound();
                             PlayThisLevelFrame.this.dispose();
                             break;
                     case 4: gameEngine.setCurrentLevel(4);
                             gameEngine.startGame();
                             PlayerScreenLevel4Frame playerScreenLevel4Frame = new PlayerScreenLevel4Frame();
                             PlayThisLevelFrame.this.dispose();
+                            SoundManager.stopLoopingSound();
                             break;
                     case 5: gameEngine.setCurrentLevel(5);
                             gameEngine.startGame();
                             PlayerScreenLevel5Frame playerScreenLevel5Frame = new PlayerScreenLevel5Frame();
                             PlayThisLevelFrame.this.dispose();
+                            SoundManager.stopLoopingSound();
                             break;
                 }
+                SoundManager.stopLoopingSound();
                 PlayThisLevelFrame.this.dispose();
             }
         });
@@ -142,7 +159,8 @@ public class PlayThisLevelFrame extends JFrame {
         button3.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                new ChoseLevelFrame2();
+                new ChoseLevelFrame2(app, player);
+                SoundManager.stopLoopingSound();
                 PlayThisLevelFrame.this.dispose();
             }
         });

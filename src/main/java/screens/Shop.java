@@ -7,6 +7,7 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JButton;
 import controller.ScreenManager;
+import controller.SoundManager;
 import models.Player;
 import models.ScreenPlayerDatabase;
 
@@ -49,7 +50,6 @@ public class Shop extends JPanel implements ActionListener {
 
         numCoins = activePlayer.getProgress().getCoins();
         
-        System.out.println(numCoins);
         coinsLabel = new JLabel("Coins: "+ numCoins);
         coinsLabel.setBounds(600,10,100,25);
         add(coinsLabel);
@@ -120,14 +120,13 @@ public class Shop extends JPanel implements ActionListener {
         exit = new JButton("return to game");
         exit.setBounds(10,200,200,25);
         add(exit);
+
+        exit.addActionListener(e -> {
+                SoundManager.playSound("clickButton.wav");
+                app.showScreen(app.PLAYER_SCREEN_MENU, activePlayer);
+            });
     }
     
-    public void actionPerformed(ActionEvent e) {
-        if(e.getSource()==exit){
-            //goes back to gameplay/game over screen, will be implemented when it gets adde
-            app.showScreen(ScreenManager.MENU);
-        }   
-    }
 
     public void confirmPurchace(String powerup, int coinsSpent){
         confirmed.setVisible(false);
@@ -150,6 +149,13 @@ public class Shop extends JPanel implements ActionListener {
             revalidate();
             repaint();
         }
+    }
+
+
+    @Override
+    public void actionPerformed(ActionEvent e) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'actionPerformed'");
     }
     
 }

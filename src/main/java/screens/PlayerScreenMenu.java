@@ -7,6 +7,7 @@ import controller.ScreenManager;
 import controller.SoundManager;
 import models.Player;
 import models.ScreenPlayerDatabase;
+import controller.GameEngine;
 
 /** The main menu screen that the player sees after logging in. From here they can select a level to play, view their stats, or go to the shop. 
  * @author Fatima Bala
@@ -30,13 +31,15 @@ public class PlayerScreenMenu extends JPanel  {
     /** Toggle button for dark mode settings. */
     private JToggleButton darkModeToggle;
 
+    private GameEngine gameEngine;
+
     /** Constructor for the player screen menu.
      * @param app The screen manager for handling screen transitions.
      * @param currentPlayer The currently logged in player whose data will be displayed and modified in
      */
-    public PlayerScreenMenu(ScreenManager app, Player currentPlayer) {
+    public PlayerScreenMenu(ScreenManager app) {
         this.app = app;
-        this.currentPlayer = currentPlayer;
+        this.currentPlayer = app.getActivePlayer();
         this.setUI();
     }
 
@@ -45,7 +48,7 @@ public class PlayerScreenMenu extends JPanel  {
      * @param currentPlayer The player whose settings will be reflected in the UI.
      */
     public void setCurrentPlayer(Player currentPlayer) {
-        this.currentPlayer = currentPlayer;
+        this.currentPlayer = app.getActivePlayer();
         syncToggleState();
     }
 
@@ -129,6 +132,7 @@ public class PlayerScreenMenu extends JPanel  {
                 SoundManager.playSound("clickButton.wav");
                 //Change to the play this level screen (or maybe the select level screen if we have time to make that)
                 //app.showScreen(ScreenManager.PLAY_THIS_LEVEL);
+                ChoseLevelFrame1 choseLevelFrame1 = new ChoseLevelFrame1(app, currentPlayer);
             });
 
         statsButton = new RoundedButton(160, 120, 200);
@@ -139,6 +143,7 @@ public class PlayerScreenMenu extends JPanel  {
                     SoundManager.playSound("clickButton.wav");
                     //Change to the stats screen
                     //app.showScreen(ScreenManager.STATISTICS);
+                    StatisticsFrame statsFrame = new StatisticsFrame(app, this.currentPlayer);
                 });
 
 
