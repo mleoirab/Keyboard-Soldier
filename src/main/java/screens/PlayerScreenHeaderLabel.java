@@ -10,8 +10,8 @@ import models.*;
 
 public class PlayerScreenHeaderLabel extends JPanel {
     private int score = 0;
-    private GameEngine gameEngine = new GameEngine();
-    private int timeRemaining = gameEngine.getTimeRemaining();
+    private GameEngine gameEngine;
+    private int timeRemaining = 0;
     private float wpm = 0;
     private JPanel livesCell;
     private int livesLeft = 5;
@@ -21,9 +21,11 @@ public class PlayerScreenHeaderLabel extends JPanel {
     private JLabel timeRemainingLabel;
     private JLabel wpmLabel;
     private JLabel[] powerUpLabels = new JLabel[3];
+    private int highScore = 0;
+    private JLabel highScoreLabel;
     
-    private final Font STATS_FONT = new Font("Courier New", Font.BOLD, 20);
-    Timer timer = new Timer(1000, e -> {
+        private final Font STATS_FONT = new Font("Courier New", Font.BOLD, 20);
+        Timer timer = new Timer(1000, e -> {
         timeRemaining = gameEngine.getTimeRemaining();
         score = gameEngine.getScore();
         wpm = gameEngine.calculateCurrentWPM();
@@ -35,7 +37,15 @@ public class PlayerScreenHeaderLabel extends JPanel {
         updatePowerUpPanel();
     });
 
-    public PlayerScreenHeaderLabel(JLabel title) {
+    public PlayerScreenHeaderLabel(JLabel title, GameEngine gameEngine) {
+        this.gameEngine = gameEngine;
+        timeRemaining = gameEngine.getTimeRemaining();
+        Player player = gameEngine.getActivePlayer();
+
+        if (player != null) {
+         highScore = player.getStatistics().getPlayerMaxHighScore();
+}
+
         this.setBackground(Color.BLUE);
         this.setLayout(new BorderLayout());
 
@@ -45,7 +55,7 @@ public class PlayerScreenHeaderLabel extends JPanel {
         this.add(title,   BorderLayout.NORTH);
 
         //Grid that will arrange the stats
-        JPanel statsPanel = new JPanel(new GridLayout(2, 5));
+        JPanel statsPanel = new JPanel(new GridLayout(2, 6));
         statsPanel.setBackground(Color.blue);
 
         // Row 2 (titles)
@@ -54,20 +64,23 @@ public class PlayerScreenHeaderLabel extends JPanel {
         statsPanel.add(createLabel("LIVES"));
         statsPanel.add(createLabel("POWER-UPS"));
         statsPanel.add(createLabel("WPM"));
+        statsPanel.add(createLabel("HIGH SCORE"));
 
-        // Row 3 (dashes)
+    
         //Get the labels that will be displayed and add them
         scoreLabel = getScore();
         timeRemainingLabel = getTimeRemaining();
         wpmLabel = getWPM();
         this.livesCell = getLivesLeft();
         this.powerUpsCell = getPowerUps();
+        this.highScoreLabel = getHighScore();
 
         statsPanel.add(scoreLabel);
         statsPanel.add(timeRemainingLabel);
         statsPanel.add(livesCell);
         statsPanel.add(powerUpsCell);
         statsPanel.add(wpmLabel);
+        statsPanel.add(highScoreLabel);
 
         this.add(statsPanel, BorderLayout.CENTER);
         timer.start();
@@ -179,6 +192,13 @@ public class PlayerScreenHeaderLabel extends JPanel {
                 powerUpLabels[i].setIcon(null); // empty slot
             }
         }
+    }
+
+    public JLabel getHighScore() {
+        JLabel label = new JLabel(String.valueOf(highScore), JLabel.CENTER);
+        label.setForeground(Color.WHITE);
+        label.setFont(STATS_FONT);
+        return label;
     }
 }
 

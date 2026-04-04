@@ -2,6 +2,7 @@ package screens;
 
 import javax.swing.*;
 import java.awt.*;
+import java.awt.event.ActionListener;
 import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
 import java.time.chrono.JapaneseChronology;
@@ -32,11 +33,9 @@ public class PlayerScreenFrame extends JFrame {
         this.getContentPane().setBackground(Color.BLUE); //window colour
 
         this.setLayout(new BorderLayout()); //Set a layout
-        PlayerScreenHeaderLabel playerScreenHeaderLabel = new PlayerScreenHeaderLabel(titleLabel);
-        playerScreenHeaderLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
-        this.addToTopPanel(titleLabel);
-
+        
         //Add the title and header panel
+        this.addToTopPanel(titleLabel);
         this.add(topPanel, BorderLayout.NORTH);
 
        // Wrap the zombie panel in a horizontally centered container
@@ -66,9 +65,28 @@ public class PlayerScreenFrame extends JFrame {
 
     //Method to add a panel for level title and header
     public void addToTopPanel(JLabel titleLabel){
-        topPanel = new PlayerScreenHeaderLabel(titleLabel);
+    topPanel = new JPanel(new BorderLayout());
+    topPanel.setBackground(Color.BLUE);
 
-    }
+    // Header goes at the TOP, not CENTER
+    PlayerScreenHeaderLabel header = new PlayerScreenHeaderLabel(titleLabel, gameEngine);
+    topPanel.add(header, BorderLayout.NORTH);
+
+    // Exit button on the right
+    RoundedButton exitButton = new RoundedButton(255, 255, 255);
+    exitButton.setPreferredSize(new Dimension(100, 50));
+    exitButton.setText("EXIT");
+    exitButton.addActionListener(e -> {
+        gameEngine.stopGame();
+        dispose();
+    });
+
+    JPanel rightPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT));
+    rightPanel.setOpaque(false);
+    rightPanel.add(exitButton);
+
+    topPanel.add(rightPanel, BorderLayout.EAST);
+}
 
     //Method to add a panel that will be the container for the zombies and the shooter (war zone)
         public JPanel addWarZone(JPanel zombiePanel) {
@@ -80,7 +98,7 @@ public class PlayerScreenFrame extends JFrame {
     shooterLabel.setIcon(shooter.getShooterIcon());
     shooterLabel.setHorizontalAlignment(JLabel.CENTER);
 
-    warPanel.add(zombiePanel, BorderLayout.CENTER); // ✅ FIXED
+    warPanel.add(zombiePanel, BorderLayout.CENTER); 
     warPanel.add(shooterLabel, BorderLayout.SOUTH);
 
     return warPanel;
