@@ -2,6 +2,7 @@ package screens;
 
 import javax.swing.*;
 
+import controller.GameEngine;
 import controller.SoundManager;
 
 import java.awt.*;
@@ -18,8 +19,10 @@ public class PlayerScreenLevel4Frame {
         levelTitle.setAlignmentX(Component.CENTER_ALIGNMENT);
 
         //Add the player screen style
-         ZombiePanelLevel4 zombiePanelLevel4 = new ZombiePanelLevel4();
-        PlayerScreenFrame playerLevel4ScreenFrame = new PlayerScreenFrame(levelTitle, zombiePanelLevel4, 4);;
+        // Create shared GameEngine for this level
+        GameEngine gameEngine = new GameEngine();
+        ZombiePanelLevel4 zombiePanelLevel4 = new ZombiePanelLevel4(gameEngine);
+        PlayerScreenFrame playerLevel4ScreenFrame = new PlayerScreenFrame(levelTitle, zombiePanelLevel4, 4, gameEngine);;
 
 
         playerLevel4ScreenFrame.setVisible(true);

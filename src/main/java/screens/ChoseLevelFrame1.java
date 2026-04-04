@@ -170,9 +170,9 @@ public class ChoseLevelFrame1 extends JFrame {
     }
 
 
-    public void getLastLevel() {
-        //change to return int last level
-    }
+    // public void getLastLevel() {
+    //     //change to return int last level
+    // }
 
 
 }

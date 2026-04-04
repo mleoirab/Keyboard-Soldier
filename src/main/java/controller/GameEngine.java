@@ -3,9 +3,7 @@ package controller;
 import interfaces.PowerUp;
 import models.*;
 import javax.swing.*;
-import java.awt.*;
-import java.awt.event.*;
-import java.nio.channels.WritePendingException;
+
 /**
  * The Game Engine is a class that controlles all elements of the gameplay sections of this project
  * It's subclass is {@Link Statistics}, which controlls the players statistics over the course of 
@@ -183,6 +181,42 @@ public class GameEngine {
     
     public int calculateFinalScore(){
         return statistics.calculateScore(levelList[currentLevel].getDifficultyMultiplier(),timeRemaining);
+    }
+
+    /** Attempts to match the typed word against active zombie words.
+     * If a match is found, removes the zombie and updates score/stats.
+     * If no match is found, decrements HP and increments error count.
+     * 
+     * @param typedWord the word the player typed
+     * @return true if the word matched a zombie, false otherwise
+     */
+    public boolean tryMatch(String typedWord) {
+        if (typedWord == null || typedWord.trim().isEmpty()) {
+            return false;
+        }
+
+        // Search for matching zombie
+        for (Zombie zombie : activeZombies) {
+            if (zombie.getWord().equalsIgnoreCase(typedWord)) {
+                // Match found: remove zombie and update stats
+                removeZombie(zombie);
+                addScore(100); // Bonus for correct word
+                startTyping();
+                stopTyping();
+                return true;
+            }
+        }
+
+        // No match: incorrect word typed
+        errorCount++;
+        remainingHP--;
+        
+        if (remainingHP <= 0) {
+            isGameOver = true;
+            stopGame();
+        }
+        
+        return false;
     }
 
     /** Gets the active player

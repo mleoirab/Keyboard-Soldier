@@ -12,11 +12,10 @@ class StatisticsTest {
 
     @BeforeEach
     void setUp() {
-        // No mocks needed! Pure model testing.
         statistics = new GameStatisticsCalculator();
     }
 
-    // ── calculateCurrentWPM ──────────────────────────────────────────────────
+    // Tests for calculateCurrentWPM
 
     @Test
     void calculateCurrentWPM_computesCorrectly() {
@@ -45,7 +44,7 @@ class StatisticsTest {
         assertEquals(4.0f, statistics.getPeakWPM(), 0.01f);
     }
 
-    // ── calculateAccuracy ────────────────────────────────────────────────────
+    // Tests for calculateAccuracy
 
     @Test
     void calculateAccuracy_perfectMatch_returns100() {
@@ -101,13 +100,13 @@ class StatisticsTest {
         assertEquals(2, statistics.getErrorCount());
     }
 
-    // ── calculateScore ───────────────────────────────────────────────────────
+   //Test calculateScore and addScore together since they are closely related
 
     @Test
     void calculateScore_returnsPositiveValue() {
         statistics.calculateCurrentWPM(60, "0123456789"); // 2 WPM
         char[] c = {'a','b','c','d','e'};
-        statistics.calculateAccuracy(c, c);               // 100%
+        statistics.calculateAccuracy(c, c); // 100%
 
         int score = statistics.calculateScore(1.0f, 60);
         assertTrue(score > 0);
@@ -155,7 +154,7 @@ class StatisticsTest {
         assertEquals(round1 + round2, statistics.getScore());
     }
 
-    // ── addScore ─────────────────────────────────────────────────────────────
+    // Tests for addScore
 
     @Test
     void addScore_incrementsTotalScore() {

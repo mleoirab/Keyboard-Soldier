@@ -2,6 +2,7 @@ package screens;
 
 import javax.swing.*;
 
+import controller.GameEngine;
 import controller.SoundManager;
 
 import java.awt.*;
@@ -19,14 +20,12 @@ public class PlayerScreenLevel1Frame {
         levelTitle.setFont(new Font("Courier New", Font.BOLD, 25));
         levelTitle.setAlignmentX(Component.CENTER_ALIGNMENT);
 
-        ZombiePanelLevel1 zombiePanelLevel1 = new ZombiePanelLevel1();
+        // Create shared GameEngine for this level
+        GameEngine gameEngine = new GameEngine();
+        ZombiePanelLevel1 zombiePanelLevel1 = new ZombiePanelLevel1(gameEngine);
 
         //Add the player screen style
-        PlayerScreenFrame playerLevel1ScreenFrame = new PlayerScreenFrame(levelTitle, zombiePanelLevel1, 1);
-
-        //Add zombie label
-        PlayerScreenZombie1Label playerScreenZombie1Label = new PlayerScreenZombie1Label();
-
+        PlayerScreenFrame playerLevel1ScreenFrame = new PlayerScreenFrame(levelTitle, zombiePanelLevel1, 1, gameEngine);
 
         playerLevel1ScreenFrame.setVisible(true);
     }

@@ -12,29 +12,41 @@ import models.ScreenPlayerDatabase;
 /**
  * ParentalControls screen allows parent players to manage child accounts,
  * reset passwords, reset statistics, and reset the global high score table
- * @author
+ * @author Fatima Bala
  * @version 1.0
+ * @see ScreenManager
  */
 public class ParentalControls extends JPanel {
+    /** The screen manager for handling screen transitions. */
     private ScreenManager app;
+    /** The card layout for the middle panel. */
     private CardLayout middleCardLayout;
+    /** The panel that holds the different views (auth, controls, etc.) */
     private JPanel middleCardPanel;
 
-    // Auth section
+    /** Text field for parent username input. */
     private JTextField parentUsernameText;
+    /** Text field for password input. */
     private JTextField passwordText;
+    /** Label for authentication status updates. */
     private JLabel authStatusLabel;
+    /** The authenticated parent player. */
     private Player authenticatedParent;
+    /** Database for managing parental controls. */
     private ParentalControlDatabase parentalControlDatabase;
 
-    // Recovery section
+    /** Panel for password recovery. */
     private JPanel recoveryPanel;
+    /** Text field for recovery username input. */
     private JTextField recoveryUsernameText;
+    /** Text field for recovery answer input. */
     private JTextField recoveryAnswerText;
+    /** Label for recovery status updates. */
     private JLabel recoveryStatusLabel;
 
-    // Controls section
+    /** Panel for the main controls view. */
     private JPanel controlsPanel;
+    /** Panel for the controls view. */
     private JPanel controlsViewPanel;
 
     // Reset password sub-panel

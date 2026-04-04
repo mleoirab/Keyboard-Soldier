@@ -4,62 +4,58 @@ import javax.swing.*;
 import java.awt.*;
 import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
-import java.time.chrono.JapaneseChronology;
+import java.awt.image.BufferedImage;
 
 import controller.GameEngine;
 import models.Zombie;
 
 public class PlayerScreenFrame extends JFrame {
     private JPanel topPanel; //Panel for the header and title
-    private JPanel typingBox; //Panel for the typing box
     private JPanel warZone;
-    private GameEngine gameEngine = new GameEngine();
-    private ZombiePanelLevel1 zombiePanelRef;
+    private GameEngine gameEngine;
+    private int levelNumber;
+    private TypingAwareZombiePanel zombiePanel; // To communicate typed text for highlighting
 
 
-    public PlayerScreenFrame(JLabel titleLabel, ZombiePanelLevel1 zombiePanel, int levelNumber) {
-        this.zombiePanelRef = zombiePanel;
+    public PlayerScreenFrame(JLabel titleLabel, JPanel zombiePanel, int levelNumber, GameEngine gameEngine) {
+        this.gameEngine = gameEngine;
         //Some default layouts of the player screens
         this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         this.setResizable(true);
+        this.levelNumber = levelNumber;
+        
+        // Store the zombie panel if it implements TypingAwareZombiePanel
+        if (zombiePanel instanceof TypingAwareZombiePanel) {
+            this.zombiePanel = (TypingAwareZombiePanel) zombiePanel;
+        }
 
         //Initialize game engine
-        gameEngine.setCurrentLevel(1);
-        gameEngine.startGame(); // starts countdown and WPM timers
-       
+        gameEngine.setCurrentLevel(levelNumber);
+        GameEngine.startGame(); // starts countdown and WPM timers
+    
         //Logo of the window
-        ImageIcon logo = new ImageIcon("Images/zombie1.png");
+        ImageIcon logo = new ImageIcon("/sprites/zombie1.png");
         this.setIconImage(logo.getImage());
 
         this.getContentPane().setBackground(Color.BLUE); //window colour
 
         this.setLayout(new BorderLayout()); //Set a layout
-        PlayerScreenHeaderLabel playerScreenHeaderLabel = new PlayerScreenHeaderLabel(titleLabel);
-        playerScreenHeaderLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
         this.addToTopPanel(titleLabel);
 
         //Add the title and header panel
         this.add(topPanel, BorderLayout.NORTH);
 
-       // Wrap the zombie panel in a horizontally centered container
+       // Wrap the zombie panel in a horizontally centered container with transparent background
         JPanel centerWrapper = new JPanel(new FlowLayout(FlowLayout.CENTER));
-        centerWrapper.setBackground(Color.BLUE); // match background
+        centerWrapper.setOpaque(false); // Transparent so background shows through
         centerWrapper.add(zombiePanel);
 
          // Now add the wrapper to the frame instead of the raw zombie panel
-        warZone = addWarZone(centerWrapper);
+        warZone = addWarZone(centerWrapper, levelNumber);
         this.add(warZone, BorderLayout.CENTER);
 
         //Add the typing box panel
-        JPanel typingBoxPanel = addTypingBoxPanel();
-        this.add(typingBoxPanel, BorderLayout.SOUTH);
-
-        JPanel textPanel = new JPanel(new FlowLayout());
-        JLabel typedText = new JLabel("");
-        textPanel.add(typedText);
-
-        typingBoxPanel.add(textPanel, BorderLayout.SOUTH);
-
+        this.add(addTypingBoxPanel(), BorderLayout.SOUTH);
 
         this.pack();
         this.setVisible(true);
@@ -68,74 +64,96 @@ public class PlayerScreenFrame extends JFrame {
 
     //Method to add a panel for level title and header
     public void addToTopPanel(JLabel titleLabel){
-        topPanel = new PlayerScreenHeaderLabel(titleLabel);
+        topPanel = new PlayerScreenHeaderLabel(titleLabel, gameEngine);
 
     }
+    /**
+     * Adds the background image to the zombie panel
+     * Logic modified by Gemini on Apr 3, 2026 to integrate background image in war zone properly
+     */
+    public JPanel addWarZone(JPanel zombiePanel, int levelNumber) {
+        
+        BufferedImage backgroundImage = BackgroundGenerator.getBackgroundForLevel(levelNumber, 1000, 500);
+        
+        // Create the warPanel with background image
+        BackgroundPanel warPanel = new BackgroundPanel(backgroundImage, true);
+        warPanel.setLayout(new BorderLayout());
 
-    //Method to add a panel that will be the container for the zombies and the shooter (war zone)
-        public JPanel addWarZone(JPanel zombiePanel) {
-    JPanel warPanel = new JPanel(new BorderLayout());
-    warPanel.setBackground(Color.BLUE);
+        JLabel shooterLabel = new JLabel();
+        ImageIcon shooterIcon = new ImageIcon("/sprites/editedUFO.png");
+        shooterLabel.setIcon(shooterIcon);
+        shooterLabel.setHorizontalAlignment(JLabel.CENTER);
+        
+        // Make zombie panel transparent so background shows
+        if (zombiePanel instanceof JPanel) {
+            ((JPanel) zombiePanel).setOpaque(false);
+        }
 
-    JLabel shooterLabel = new JLabel();
-    PlayerScreenShooterLabel shooter = new PlayerScreenShooterLabel();
-    shooterLabel.setIcon(shooter.getShooterIcon());
-    shooterLabel.setHorizontalAlignment(JLabel.CENTER);
+        warPanel.add(zombiePanel, BorderLayout.CENTER);
+        warPanel.add(shooterLabel, BorderLayout.SOUTH);
 
-    warPanel.add(zombiePanel, BorderLayout.CENTER); // ✅ FIXED
-    warPanel.add(shooterLabel, BorderLayout.SOUTH);
+        return warPanel;
+    }
 
-    return warPanel;
-}
-
-        //Method to add to the war zone
+    
     public void addToWarZone(JLabel label) {
         warZone.add(label);
     }
 
     //Panel that will have the typing box
     public JPanel addTypingBoxPanel() {
-        //Panel that will position the typing box
-        JPanel bottomPanel = new JPanel();
-        bottomPanel.setBackground(Color.BLUE);
-        bottomPanel.setPreferredSize(new Dimension(1000, 300));
-        bottomPanel.setLayout(new BorderLayout());
+    JPanel bottomPanel = new JPanel();
+    //Panel that will position the typing box
+    bottomPanel.setBackground(Color.BLUE);
+    bottomPanel.setPreferredSize(new Dimension(1000, 120));
+    bottomPanel.setLayout(new BorderLayout());
 
-        //Empty panels to help push around the typing box
-        //Side
-        JPanel emptySidePanel = new JPanel();
-        emptySidePanel.setBackground(Color.BLUE);
-        emptySidePanel.setPreferredSize(new Dimension(100,200));
-        bottomPanel.add(emptySidePanel, BorderLayout.WEST);
+    // Side padding
+    JPanel emptySidePanel = new JPanel();
+    emptySidePanel.setBackground(Color.BLUE);
+    emptySidePanel.setPreferredSize(new Dimension(100, 80));
+    bottomPanel.add(emptySidePanel, BorderLayout.WEST);
 
-        //Bottom
-        JPanel emptyBottomPanel = new JPanel();
-        emptyBottomPanel.setBackground(Color.BLUE);
-        emptyBottomPanel.setPreferredSize(new Dimension(1000, 25));
-        bottomPanel.add(emptyBottomPanel, BorderLayout.SOUTH);
+    // Bottom padding
+    JPanel emptyBottomPanel = new JPanel();
+    emptyBottomPanel.setBackground(Color.BLUE);
+    emptyBottomPanel.setPreferredSize(new Dimension(1000, 15));
+    bottomPanel.add(emptyBottomPanel, BorderLayout.SOUTH);
 
-        //Center
-        JPanel emptyCenterPanel = new JPanel();
-        emptyCenterPanel.setBackground(Color.BLUE);
-        emptyCenterPanel.setLayout(new FlowLayout(FlowLayout.LEFT, 0, 70));
-        bottomPanel.add(emptyCenterPanel, BorderLayout.CENTER);
+    // Center — typing box sits here
+    JPanel emptyCenterPanel = new JPanel();
+    emptyCenterPanel.setBackground(Color.BLUE);
+    emptyCenterPanel.setLayout(new FlowLayout(FlowLayout.LEFT, 0, 15));
+    bottomPanel.add(emptyCenterPanel, BorderLayout.CENTER);
 
-        RoundedPanel typingBox = new RoundedPanel();
-        typingBox.setPreferredSize(new Dimension(250, 150));
-        emptyCenterPanel.add(typingBox);
-        
-        //Text that the player is currently typing
-        typingBox.setPreferredSize(new Dimension(250, 150));
-        typingBox.setLayout(new BoxLayout(typingBox, BoxLayout.Y_AXIS));
-        
-        JLabel typedText = new JLabel("");
-        
-        typedText.setAlignmentX(Component.CENTER_ALIGNMENT);
-        typingBox.add(typedText);
-        JTextField inputField = new JTextField(20);
-        inputField.setMaximumSize(inputField.getPreferredSize());
-        inputField.setAlignmentX(Component.CENTER_ALIGNMENT);
-        typingBox.add(inputField);
+    // Typing box — short, white, rounded
+    RoundedPanel typingBox = new RoundedPanel();
+    typingBox.setPreferredSize(new Dimension(350, 55));
+    typingBox.setBackground(Color.WHITE);
+    typingBox.setLayout(new BoxLayout(typingBox, BoxLayout.X_AXIS));
+    typingBox.setBorder(BorderFactory.createEmptyBorder(5, 10, 5, 10));
+
+    // Prompt label inside the box
+    JLabel promptLabel = new JLabel("TYPE: ");
+    promptLabel.setFont(new Font("Courier New", Font.BOLD, 16));
+    promptLabel.setForeground(Color.DARK_GRAY);
+
+    // Input field — transparent so box background shows through
+    JTextField inputField = new JTextField(20);
+    inputField.setFont(new Font("Courier New", Font.PLAIN, 16));
+    inputField.setForeground(Color.BLACK);
+    inputField.setBackground(Color.WHITE);
+    inputField.setCaretColor(Color.BLACK);
+    inputField.setBorder(BorderFactory.createEmptyBorder(0, 4, 0, 4));
+    inputField.setOpaque(false);
+
+    typingBox.add(promptLabel);
+    typingBox.add(inputField);
+    emptyCenterPanel.add(typingBox);
+    
+    // Text that the player is currently typing
+    JLabel typedText = new JLabel("");
+    
 
         inputField.addKeyListener(new KeyAdapter() {
             boolean zombieSelected = false;
@@ -143,14 +161,28 @@ public class PlayerScreenFrame extends JFrame {
             int currentLetterPosition = 0;
             public void keyReleased(KeyEvent e) {
                 String text = inputField.getText();
+                
+                // Update word highlighting in the zombie panel
+                if (PlayerScreenFrame.this.zombiePanel != null) {
+                    PlayerScreenFrame.this.zombiePanel.setCurrentTypedText(text);
+                }
+                
+                // Ignore empty input
+                if (text.isEmpty()) {
+                    return;
+                }
+                
                 if (e.getKeyCode() == KeyEvent.VK_BACK_SPACE) {
                     // Do nothing
                 } else if(zombieSelected == true){
-                    if(text.toCharArray()[currentLetterPosition] != selectedZombie.getWord().toCharArray()[currentLetterPosition]){
-                        gameEngine.setErrorCount(gameEngine.getErrorCount() + 1);
+                    // Check bounds before accessing character arrays
+                    if (currentLetterPosition < text.length() && currentLetterPosition < selectedZombie.getWord().length()) {
+                        if(text.toCharArray()[currentLetterPosition] != selectedZombie.getWord().toCharArray()[currentLetterPosition]){ 
+                            gameEngine.setErrorCount(gameEngine.getErrorCount() + 1);
+                            gameEngine.setTotalTyped(gameEngine.getTotalTyped() + 1);
+                        } 
                         gameEngine.setTotalTyped(gameEngine.getTotalTyped() + 1);
-                    } 
-                    gameEngine.setTotalTyped(gameEngine.getTotalTyped() + 1);
+                    }
                     if(text.length() == selectedZombie.getWord().length()){
                         boolean wasCorrect = true;
                         for (int i = 0; i < text.length(); i++) {
@@ -168,6 +200,10 @@ public class PlayerScreenFrame extends JFrame {
                             zombiePanelRef.removeZombieByWord(selectedZombie.getWord());
                             gameEngine.removeZombie(selectedZombie);
                             gameEngine.addScore(25 * selectedZombie.getWord().length());
+                            // Remove from zombie panel display
+                            if (PlayerScreenFrame.this.zombiePanel != null) {
+                                PlayerScreenFrame.this.zombiePanel.removeZombieByWord(selectedZombie.getWord());
+                            }
                         }
                         zombieSelected = false;
                         selectedZombie = null;
@@ -175,31 +211,28 @@ public class PlayerScreenFrame extends JFrame {
                         text = "";
                         inputField.setText("");
                         typedText.setText("");
-                        gameEngine.stopTyping();
+                        GameEngine.stopTyping();
                     }
                     currentLetterPosition += 1;
                 } else {
                     boolean foundWord = false;
-                    String targetText = "";
                     for (Zombie zombie : gameEngine.getActiveZombies()) {
-                        if(text.toCharArray()[0] == zombie.getWord().toCharArray()[0]){
+                        if (text.length() > 0 && zombie.getWord().length() > 0 && text.toCharArray()[0] == zombie.getWord().toCharArray()[0]) {
                             zombie.setIsFocused(true);
-                            targetText = zombie.getWord();
                             typedText.setText(zombie.getWord());
                             zombieSelected = true;
                             foundWord = true;
                             currentLetterPosition = 1;
                             selectedZombie = zombie;
                             gameEngine.setTotalTyped(gameEngine.getTotalTyped() + 1);
-                            gameEngine.startTyping();
+                            GameEngine.startTyping();
                             break;
                         }
                     }
-                    if (foundWord == false) {
+                    if (!foundWord) {
                         gameEngine.setErrorCount(gameEngine.getErrorCount() + 1);
                         inputField.setText("");
                         typedText.setText("");
-                        text = "";
                     }
                 }
             }
