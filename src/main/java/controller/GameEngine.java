@@ -55,7 +55,7 @@ public class GameEngine {
         });
     }
     
-    /** Starts the gameplay segment, which includes tracking WPM, acuracy,
+    /** Starts the gameplay segment
      * and begins the timer for the level
      * @param timer The timer which tracks the length of the level, and
      * is used to calculate WPM.
@@ -65,14 +65,20 @@ public class GameEngine {
         countdownTimer.start();
     }
 
+    /** Stops the gameplay segment
+     * and ends the timer for the level
+     */
     public static void stopGame(){
         countdownTimer.stop();
     }
-
+    /** Starts the timer for the WPM calculation
+     */
     public static void startTyping(){
         WPMAccuracyTimer.start();
     }
 
+    /** Stops the timer for the WPM calculation
+     */
     public static void stopTyping(){
         WPMAccuracyTimer.stop();
     }
@@ -93,7 +99,11 @@ public class GameEngine {
         }
         activeZombies = new Zombie[0];
     }
-
+    /** Removes a specific zombie from the active zombies
+     * @param zombie The zombie to be removed from the function
+     * @see clearZombies
+     * @see spawnZombie
+     */
     public void removeZombie(Zombie zombie){
         for (int i = 0; i < activeZombies.length; i++) {
             if(activeZombies[i].equals(zombie)){
@@ -113,6 +123,7 @@ public class GameEngine {
      * of active zombies.
      * @param word The word the zombie will spawn with (optional)
      * @see clearZombies
+     * @see removeZombie
      */
     public void spawnZombie(){
         Zombie newZombie = new Zombie();
@@ -154,7 +165,6 @@ public class GameEngine {
      * @return the current WPM
      * @see calculateAccuracy
      */
-
     public static float calculateCurrentWPM(){
         statistics.calculateCurrentWPM(totalTimeTyping, totalTyped);
         return statistics.getCurrentWPM();
@@ -175,10 +185,16 @@ public class GameEngine {
         return statistics.calculateAccuracy(correct, input);
     }
 
+    /** Adds score to the current score in Statistics
+     * @param addScore score to be added
+     */
     public void addScore(int addScore){
         statistics.addScore(addScore);
     }
     
+    /** Calculates the score for the end of the level
+     * @return final score for the level
+     */
     public int calculateFinalScore(){
         return statistics.calculateScore(levelList[currentLevel].getDifficultyMultiplier(),timeRemaining);
     }
@@ -296,6 +312,9 @@ public class GameEngine {
         return totalTyped;
     }
 
+    /** Gets the score
+     * @return the score
+     */
     public int getScore(){
         return statistics.getScore();
     }
