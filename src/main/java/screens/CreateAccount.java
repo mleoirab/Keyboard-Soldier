@@ -13,7 +13,7 @@ import models.ScreenPlayerDatabase;
 import java.util.Random;
 
 
-public class CreateAccount extends JPanel implements ActionListener {
+public class CreateAccount extends JPanel{
     private JLabel userLabel;
     private JLabel passwordLabel;
     private JTextField userText;
