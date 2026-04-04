@@ -16,12 +16,15 @@ public class PlayerScreenFrame extends JFrame {
     private GameEngine gameEngine = new GameEngine();
 
 
-    public PlayerScreenFrame(JLabel titleLabel) {
+    public PlayerScreenFrame(JLabel titleLabel, JPanel zombiePanel, int levelNumber) {
         //Some default layouts of the player screens
         this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         this.setResizable(true);
-        this.setSize(1000, 800);
 
+        //Initialize game engine
+        gameEngine.setCurrentLevel(1);
+        gameEngine.startGame(); // starts countdown and WPM timers
+       
         //Logo of the window
         ImageIcon logo = new ImageIcon("Images/zombie1.png");
         this.setIconImage(logo.getImage());
@@ -29,59 +32,59 @@ public class PlayerScreenFrame extends JFrame {
         this.getContentPane().setBackground(Color.BLUE); //window colour
 
         this.setLayout(new BorderLayout()); //Set a layout
-        PlayerScreenHeaderLabel playerScreenHeaderLabel = new PlayerScreenHeaderLabel(titleLabel);
+        PlayerScreenHeaderLabel playerScreenHeaderLabel = new PlayerScreenHeaderLabel(titleLabel, gameEngine);
         playerScreenHeaderLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
         this.addToTopPanel(titleLabel);
 
         //Add the title and header panel
         this.add(topPanel, BorderLayout.NORTH);
 
-        //Add the war zone panel
-        JPanel warPanel = addWarZone();
-        this.add(warPanel, BorderLayout.CENTER);
+       // Wrap the zombie panel in a horizontally centered container
+        JPanel centerWrapper = new JPanel(new FlowLayout(FlowLayout.CENTER));
+        centerWrapper.setBackground(Color.BLUE); // match background
+        centerWrapper.add(zombiePanel);
+
+         // Now add the wrapper to the frame instead of the raw zombie panel
+        warZone = addWarZone(centerWrapper);
+        this.add(warZone, BorderLayout.CENTER);
 
         //Add the typing box panel
         JPanel typingBoxPanel = addTypingBoxPanel();
         this.add(typingBoxPanel, BorderLayout.SOUTH);
-
-        this.setVisible(true);
 
         JPanel textPanel = new JPanel(new FlowLayout());
         JLabel typedText = new JLabel("");
         textPanel.add(typedText);
 
         typingBoxPanel.add(textPanel, BorderLayout.SOUTH);
+
+
+        this.pack();
+        this.setVisible(true);
+
     }
 
     //Method to add a panel for level title and header
     public void addToTopPanel(JLabel titleLabel){
-        topPanel = new PlayerScreenHeaderLabel(titleLabel);
+        topPanel = new PlayerScreenHeaderLabel(titleLabel, gameEngine);
 
     }
 
     //Method to add a panel that will be the container for the zombies and the shooter (war zone)
-        public JPanel addWarZone() {
-            JPanel warPanel = new JPanel();
-            warPanel.setBackground(Color.BLUE);
-            warPanel.setLayout(new BorderLayout());
+        public JPanel addWarZone(JPanel zombiePanel) {
+    JPanel warPanel = new JPanel(new BorderLayout());
+    warPanel.setBackground(Color.BLUE);
 
-            //Panel to Hold the zombies
-            JPanel zombiePanel = new JPanel(new FlowLayout());
-            zombiePanel.setBackground(Color.BLUE);
-            this.warZone = zombiePanel;
+    JLabel shooterLabel = new JLabel();
+    PlayerScreenShooterLabel shooter = new PlayerScreenShooterLabel();
+    shooterLabel.setIcon(shooter.getShooterIcon());
+    shooterLabel.setHorizontalAlignment(JLabel.CENTER);
 
-            //Add Shooter image
-            JLabel shooterLabel = new JLabel();
-            PlayerScreenShooterLabel playerScreenShooterLabel = new PlayerScreenShooterLabel();
-            shooterLabel.setIcon(playerScreenShooterLabel.getShooterIcon());
-            shooterLabel.setHorizontalAlignment(JLabel.CENTER);
-            shooterLabel.setVerticalAlignment(JLabel.BOTTOM);
+    warPanel.add(zombiePanel, BorderLayout.CENTER); // ✅ FIXED
+    warPanel.add(shooterLabel, BorderLayout.SOUTH);
 
-            warPanel.add(zombiePanel, BorderLayout.NORTH);
-            warPanel.add(shooterLabel, BorderLayout.SOUTH);
-
-            return warPanel;
-        }
+    return warPanel;
+}
 
         //Method to add to the war zone
     public void addToWarZone(JLabel label) {
@@ -126,11 +129,11 @@ public class PlayerScreenFrame extends JFrame {
         JLabel typedText = new JLabel("");
         
         typedText.setAlignmentX(Component.CENTER_ALIGNMENT);
-        typingBox.add(typedText, BorderLayout.NORTH);
+        typingBox.add(typedText);
         JTextField inputField = new JTextField(20);
         inputField.setMaximumSize(inputField.getPreferredSize());
         inputField.setAlignmentX(Component.CENTER_ALIGNMENT);
-        typingBox.add(inputField, BorderLayout.NORTH);
+        typingBox.add(inputField);
         
         //DEBUG
 
@@ -204,6 +207,12 @@ public class PlayerScreenFrame extends JFrame {
 
         return bottomPanel;
     }
+
+    public JPanel getWarZone(JPanel warZone) {
+         return warZone;
+    }
+
+
 
 }
 
