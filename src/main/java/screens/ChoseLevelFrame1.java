@@ -1,10 +1,12 @@
 package screens;
 
 import javax.swing.*;
+
+import controller.ScreenManager;
+
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import java.beans.PropertyChangeListener;
 
 
 public class ChoseLevelFrame1 extends JFrame {
@@ -108,7 +110,7 @@ public class ChoseLevelFrame1 extends JFrame {
         button2.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                ChoseLevelFrame2 goToChoseLevelFrame2 = new ChoseLevelFrame2();
+                new ChoseLevelFrame2();
                 ChoseLevelFrame1.this.dispose();
             }
         });
@@ -131,7 +133,8 @@ public class ChoseLevelFrame1 extends JFrame {
         button3.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                new Menu();
+                ScreenManager screenManager = new ScreenManager();
+                screenManager.showScreen(ScreenManager.MENU);
                 ChoseLevelFrame1.this.dispose();
             }
         });
@@ -161,7 +164,7 @@ public class ChoseLevelFrame1 extends JFrame {
     }
 
     public static void main(String[] args) {
-        ChoseLevelFrame1 choseLevelFrame1 = new ChoseLevelFrame1();
+        new ChoseLevelFrame1();
     }
 
 
