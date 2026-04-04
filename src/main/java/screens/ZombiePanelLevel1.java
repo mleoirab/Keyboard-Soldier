@@ -104,6 +104,10 @@ public class ZombiePanelLevel1 extends JPanel implements ActionListener, TypingA
         }
     }
 
+    public void removeZombieByWord(String word) {
+        zombies.removeIf(z -> z.word.equals(word));
+    }
+
     @Override
     public void actionPerformed(ActionEvent e) {
         // Move zombies down
