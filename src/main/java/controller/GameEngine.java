@@ -6,8 +6,8 @@ import javax.swing.*;
 
 /**
  * The Game Engine is a class that controlles all elements of the gameplay sections of this project
- * It's subclass is {@Link Statistics}, which controlls the players statistics over the course of 
- * a gameplay segment. 
+ * It's subclass is {@Link Statistics}, which controlls the players statistics over the course of
+ * a gameplay segment.
  * @author Declan Hallam
  * @version 1.0
  */
@@ -26,78 +26,90 @@ public class GameEngine {
     private static Timer countdownTimer;
     private static Timer WPMAccuracyTimer;
     private static float totalTimeTyping;
+    private static boolean hasStartedTyping; // ← tracks first keystroke
 
-    /** Initializes a new GameEngine
-     */
-    static{
+    static {
         activePlayer = null;
         currentLevel = 0;
         timeRemaining = 0;
         activeZombies = new Zombie[0];
         levelStartTime = 0;
         isGameOver = false;
-        levelList = new Level[]{new Level(1, 1.0f, 2000, 1, new int[]{3, 5}, 60), 
-                              new Level(2, 1.3f, 4000, 2, new int[]{4, 7}, 120), 
-                              new Level(3, 1.8f, 6000, 3, new int[]{2, 8}, 180),
-                              new Level(4, 1.5f, 8000, 2, new int[]{6, 9}, 180),
-                              new Level(5, 2f, 20000, 4, new int[]{5, 8}, 400)};
+        levelList = new Level[]{
+            new Level(1, 1.0f, 2000, 1, new int[]{3, 5}, 60),
+            new Level(2, 1.3f, 4000, 2, new int[]{4, 7}, 120),
+            new Level(3, 1.8f, 6000, 3, new int[]{2, 8}, 180),
+            new Level(4, 1.5f, 8000, 2, new int[]{6, 9}, 180),
+            new Level(5, 2f,  20000, 4, new int[]{5, 8}, 400)
+        };
         remainingHP = 5;
         errorCount = 0;
+        totalTyped = 0;
+        hasStartedTyping = false;
         statistics = new GameStatisticsCalculator();
         countdownTimer = new Timer(1000, e -> {
             timeRemaining -= 1;
-            if(timeRemaining <= 0){;
+            if (timeRemaining <= 0) {
                 isGameOver = true;
             }
         });
+        // Ticks every 10ms — only runs after first keystroke
         WPMAccuracyTimer = new Timer(10, e -> {
-            totalTimeTyping += 0.01;
+            totalTimeTyping += 0.01f;
             statistics.calculateCurrentWPM(totalTimeTyping, totalTyped);
         });
     }
-    
-    /** Starts the gameplay segment, which includes tracking WPM, acuracy,
-     * and begins the timer for the level
-     * @param timer The timer which tracks the length of the level, and
-     * is used to calculate WPM.
-     */
-    public static void startGame(){
+
+
+    public static void startGame() {
         setLevelStartTime(levelList[currentLevel].getLevelTime());
         countdownTimer.start();
+        WPMAccuracyTimer.start(); 
     }
 
-    public static void stopGame(){
+    public static void stopGame() {
         countdownTimer.stop();
-    }
-
-    public static void startTyping(){
-        WPMAccuracyTimer.start();
-    }
-
-    public static void stopTyping(){
         WPMAccuracyTimer.stop();
+    }
+
+    public static void startTyping() {
+        //WPMAccuracyTimer.start();
+    }
+
+    public static void stopTyping() {
+        //WPMAccuracyTimer.stop();
+    }
+
+    /**
+     * Call this on every keystroke from your UI.
+     * Starts the WPM timer on first keypress so totalTimeTyping
+     * only counts time the player is actually engaged.
+     */
+    public static void notifyKeyPress() {
+        if (!hasStartedTyping) {
+            hasStartedTyping = true;
+            startTyping();
+        }
     }
 
     /** Reduces the time remaining by the given amount in seconds
      * @param seconds reduces the remaining time by x in seconds
      */
-    public void reduceLevelTimer(int seconds){
+    public void reduceLevelTimer(int seconds) {
         timeRemaining -= seconds;
     }
 
-    /** Clears the actives zombies on screen
-     * @see spawnZombie
-     */
-    public void clearZombies(){
+    /** Clears the active zombies on screen */
+    public void clearZombies() {
         for (int i = 0; i < activeZombies.length; i++) {
             activeZombies[i] = null;
         }
         activeZombies = new Zombie[0];
     }
 
-    public void removeZombie(Zombie zombie){
+    public void removeZombie(Zombie zombie) {
         for (int i = 0; i < activeZombies.length; i++) {
-            if(activeZombies[i].equals(zombie)){
+            if (activeZombies[i].equals(zombie)) {
                 Zombie[] tmpArray = new Zombie[activeZombies.length - 1];
                 for (int j = 0; j < i; j++) {
                     tmpArray[j] = activeZombies[j];
@@ -110,12 +122,7 @@ public class GameEngine {
         }
     }
 
-    /** Spawns a new zombie onto the screen, and adds it to the list
-     * of active zombies.
-     * @param word The word the zombie will spawn with (optional)
-     * @see clearZombies
-     */
-    public void spawnZombie(){
+    public void spawnZombie() {
         Zombie newZombie = new Zombie();
         Zombie[] tmpArray = new Zombie[activeZombies.length + 1];
         for (int i = 0; i < activeZombies.length; i++) {
@@ -125,7 +132,7 @@ public class GameEngine {
         activeZombies = tmpArray;
     }
 
-    public void spawnZombie(String word){
+    public void spawnZombie(String word) {
         Zombie newZombie = new Zombie(word);
         Zombie[] tmpArray = new Zombie[activeZombies.length + 1];
         for (int i = 0; i < activeZombies.length; i++) {
@@ -135,59 +142,39 @@ public class GameEngine {
         activeZombies = tmpArray;
     }
 
-    /** Activates the provided powerup to have its relevent effects
-     * @param powerUp the powerup to be activated
-     */
-    public void applyPowerUp(PowerUp powerUp){
+    public void applyPowerUp(PowerUp powerUp) {
         powerUp.activate();
     }
 
-    /** Ends the gameplay segment and transitions to the end-of-game statistics
-     * scene.
-     */
-    public void gameOver(){
+    public void gameOver() {
         //todo: Ping SceneManager to go to a GameOver scene
     }
-    
-    /** Calls the statistics subclass to calculate the current WPM
-     * @param timerValue the current value of the timer in seconds
-     * @param text All of the text the user has typed, which will be calculated into WPM
-     * @return the current WPM
-     * @see calculateAccuracy
-     */
 
-    public static float calculateCurrentWPM(){
+    public static float calculateCurrentWPM() {
         statistics.calculateCurrentWPM(totalTimeTyping, totalTyped);
         return statistics.getCurrentWPM();
     }
 
-    public static float calculateCurrentWPM(int seconds, String characters){
+    public static float calculateCurrentWPM(int seconds, String characters) {
         statistics.calculateCurrentWPM(seconds, characters);
         return statistics.getCurrentWPM();
     }
 
-    /** Calls the statistics subclass to calculate the current accuracy
-     * @param correct A character array of the correct sentence, for the input to be compared against
-     * @param input A character array of the currently typed letters, which is checked against the correct letters
-     * @return the current accuracy
-     * @see calculateCurrentWPM
-     */
-    public float calculateAccuracy(char[] correct, char[] input){
+    public float calculateAccuracy(char[] correct, char[] input) {
         return statistics.calculateAccuracy(correct, input);
     }
 
-    public void addScore(int addScore){
+    public void addScore(int addScore) {
         statistics.addScore(addScore);
     }
-    
-    public int calculateFinalScore(){
-        return statistics.calculateScore(levelList[currentLevel].getDifficultyMultiplier(),timeRemaining);
+
+    public int calculateFinalScore() {
+        return statistics.calculateScore(levelList[currentLevel].getDifficultyMultiplier(), timeRemaining);
     }
 
     /** Attempts to match the typed word against active zombie words.
      * If a match is found, removes the zombie and updates score/stats.
      * If no match is found, decrements HP and increments error count.
-     * 
      * @param typedWord the word the player typed
      * @return true if the word matched a zombie, false otherwise
      */
@@ -196,141 +183,54 @@ public class GameEngine {
             return false;
         }
 
-        // Search for matching zombie
         for (Zombie zombie : activeZombies) {
             if (zombie.getWord().equalsIgnoreCase(typedWord)) {
-                // Match found: remove zombie and update stats
                 removeZombie(zombie);
-                addScore(100); // Bonus for correct word
-                startTyping();
-                stopTyping();
+                addScore(100);
+                totalTyped += typedWord.length(); // ← feeds WPM calculation
                 return true;
             }
         }
 
-        // No match: incorrect word typed
         errorCount++;
         remainingHP--;
-        
+
         if (remainingHP <= 0) {
             isGameOver = true;
             stopGame();
         }
-        
+
         return false;
     }
 
-    /** Gets the active player
-     * @return the active player
-     */
-    public Player getActivePlayer() {
-        return activePlayer;
-    }
+    public Player getActivePlayer() { return activePlayer; }
+    public Level getCurrentLevel() { return levelList[currentLevel]; }
+    public int getErrorCount() { return errorCount; }
+    public Level[] getLevelList() { return levelList; }
+    public static GameStatisticsCalculator getStatistics() { return statistics; }
+    public int getHp() { return remainingHP; }
+    public boolean isGameOver() { return isGameOver; }
+    public int getTimeRemaining() { return timeRemaining; }
+    public Zombie[] getActiveZombies() { return activeZombies; }
+    public int getLevelStartTime() { return levelStartTime; }
+    public int getTotalTyped() { return totalTyped; }
+    public int getScore() { return statistics.getScore(); }
 
-    /** Gets the current level
-     * @return the the current level
-     */
-    public Level getCurrentLevel() {
-        return levelList[currentLevel];
-    }
-
-    /** Gets the error count
-     * @return the error count
-     */
-    public int getErrorCount() {
-        return errorCount;
-    }
-
-    /** Gets the level list
-     * @return the level list
-     */
-    public Level[] getLevelList() {
-        return levelList;
-    }
-
-    /** Gets the statistics subclass
-     * @return the statistics subclass
-     */
-    public static GameStatisticsCalculator getStatistics() {
-        return statistics;
-    }
-
-    /** Gets the current Hp
-     * @return the current Hp
-     */
-    public int getHp(){
-        return remainingHP;
-    }
-
-    /** Gets whether the game is over
-     * @return true if the game is over, false otherwise
-     */
-    public boolean isGameOver() {
-        return isGameOver;
-    }
-
-    /** Gets the time remaining
-     * @return the time remaining
-     */
-    public int getTimeRemaining() {
-        return timeRemaining;
-    }
-
-    /** Gets the list of active zombies
-     * @return the list of actives zombies
-     */
-    public Zombie[] getActiveZombies(){
-        return activeZombies;
-    }
-
-    /** Gets the level start time
-     * @return the level start time
-     */
-    public int getLevelStartTime(){
-        return levelStartTime;
-    }
-
-    /** Gets the total words typed
-     * @return the total words typed
-     */
-    public int getTotalTyped(){
-        return totalTyped;
-    }
-
-    public int getScore(){
-        return statistics.getScore();
-    }
-
-    /** Resets the game state for a level restart
-     * Resets all statistics, HP, zombies, and game over flag
-     */
+    /** Resets the game state for a level restart */
     public static void resetGameState() {
         statistics.resetStats();
         remainingHP = 5;
         errorCount = 0;
         totalTyped = 0;
-        isGameOver = false;
         totalTimeTyping = 0;
+        isGameOver = false;
+        hasStartedTyping = false; // ← reset so timer waits for first keystroke again
     }
 
-    /** Sets the active player
-     * @param activePlayer the new active player
-     */
-    public void setActivePlayer(Player activePlayer) {
-        this.activePlayer = activePlayer;
-    }
+    public void setActivePlayer(Player activePlayer) { this.activePlayer = activePlayer; }
+    public void setHp(int health) { remainingHP = health; }
 
-    /** Sets the current health
-     * @param health the new current health
-     */
-    public void setHp(int health){
-        remainingHP = health;
-    }
-
-    /** Removes a life when a zombie reaches the shore
-     * Decrements remaining HP and triggers game over if HP reaches 0
-     */
-    public void removeLife(){
+    public void removeLife() {
         remainingHP--;
         if (remainingHP <= 0) {
             isGameOver = true;
@@ -338,38 +238,12 @@ public class GameEngine {
         }
     }
 
-    /** Sets the current level
-     * @param levelNumber the new current level
-     */
-    public void setCurrentLevel(int levelNumber) {
-        this.currentLevel = levelNumber;
-    }
+    public void setCurrentLevel(int levelNumber) { this.currentLevel = levelNumber; }
+    public void setErrorCount(int errorCount) { this.errorCount = errorCount; }
+    public void setLevelList(Level[] levelList) { this.levelList = levelList; }
+    public void setTotalTyped(int newTotalTyped) { this.totalTyped = newTotalTyped; }
 
-    /** Sets the error count
-     * @param errorCount the new error count 
-     */
-    public void setErrorCount(int errorCount) {
-        this.errorCount = errorCount;
-    }
-
-    /** Sets the level list
-     * @param levelList sets the new level list
-     */
-    public void setLevelList(Level[] levelList) {
-        this.levelList = levelList;
-    }
-
-    /** Sets the level list
-     * @param levelList sets the new total typed
-     */
-    public void setTotalTyped(int newTotalTyped){
-        this.totalTyped = newTotalTyped;
-    }
-
-    /** Sets the level starting time 
-     * @param newStartTime the new level starting time
-     */
-    public static void setLevelStartTime(int newStartTime){
+    public static void setLevelStartTime(int newStartTime) {
         levelStartTime = newStartTime;
         timeRemaining = newStartTime;
     }
