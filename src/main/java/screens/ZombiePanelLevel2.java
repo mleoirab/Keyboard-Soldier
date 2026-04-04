@@ -5,6 +5,7 @@ import java.awt.*;
 import java.awt.event.*;
 import java.util.ArrayList;
 import models.WordDatabase;
+import controller.GameEngine;
 
 //This class handles the zombie animations of level 2
 public class ZombiePanelLevel2 extends JPanel implements ActionListener {
@@ -17,6 +18,7 @@ public class ZombiePanelLevel2 extends JPanel implements ActionListener {
     private Timer timer;       // For movement and repaint
     private Timer spawnTimer;  // For spawning new zombies
     private double yVelocity = 1.5; // downward speed
+    private GameEngine gameEngine = new GameEngine();
 
     private ArrayList<Zombie> zombies = new ArrayList<>();
     private WordDatabase db = new WordDatabase(); // single instance
@@ -59,8 +61,9 @@ public class ZombiePanelLevel2 extends JPanel implements ActionListener {
 
         String word = db.getRandomWord(1, 3, 10); // get word from DB
         if (word == null) word = "???"; // fallback
-
-        zombies.add(new Zombie(x, y, word));
+        Zombie tmpZombie = new Zombie(x, y, word);
+        zombies.add(tmpZombie);
+        gameEngine.spawnZombie(word);
     }
 
     @Override

@@ -134,12 +134,6 @@ public class PlayerScreenFrame extends JFrame {
         inputField.setMaximumSize(inputField.getPreferredSize());
         inputField.setAlignmentX(Component.CENTER_ALIGNMENT);
         typingBox.add(inputField);
-        
-        //DEBUG
-
-        gameEngine.spawnZombie("word");
-
-        //DEBUG
 
         inputField.addKeyListener(new KeyAdapter() {
             boolean zombieSelected = false;
