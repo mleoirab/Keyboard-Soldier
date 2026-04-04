@@ -12,29 +12,41 @@ import models.ScreenPlayerDatabase;
 /**
  * ParentalControls screen allows parent players to manage child accounts,
  * reset passwords, reset statistics, and reset the global high score table
- * @author
+ * @author Fatima Bala
  * @version 1.0
+ * @see ScreenManager
  */
 public class ParentalControls extends JPanel {
+    /** The screen manager for handling screen transitions. */
     private ScreenManager app;
+    /** The card layout for the middle panel. */
     private CardLayout middleCardLayout;
+    /** The panel that holds the different views (auth, controls, etc.) */
     private JPanel middleCardPanel;
 
-    // Auth section
+    /** Text field for parent username input. */
     private JTextField parentUsernameText;
+    /** Text field for password input. */
     private JTextField passwordText;
+    /** Label for authentication status updates. */
     private JLabel authStatusLabel;
+    /** The authenticated parent player. */
     private Player authenticatedParent;
+    /** Database for managing parental controls. */
     private ParentalControlDatabase parentalControlDatabase;
 
-    // Recovery section
+    /** Panel for password recovery. */
     private JPanel recoveryPanel;
+    /** Text field for recovery username input. */
     private JTextField recoveryUsernameText;
+    /** Text field for recovery answer input. */
     private JTextField recoveryAnswerText;
+    /** Label for recovery status updates. */
     private JLabel recoveryStatusLabel;
 
-    // Controls section
+    /** Panel for the main controls view. */
     private JPanel controlsPanel;
+    /** Panel for the controls view. */
     private JPanel controlsViewPanel;
 
     // Reset password sub-panel
@@ -97,10 +109,8 @@ public class ParentalControls extends JPanel {
 
     /** Middle panel */
     public JPanel getMiddlePanel() {
-        JPanel panel = new JPanel();
+        JPanel panel = new JPanel(new BorderLayout());
         panel.setBackground(Color.BLUE);
-        panel.setLayout(new GridBagLayout());
-        
 
         middleCardLayout = new CardLayout();
         middleCardPanel = new JPanel(middleCardLayout);
@@ -109,7 +119,12 @@ public class ParentalControls extends JPanel {
         middleCardPanel.add(getAuthView(), "AUTH");
         middleCardPanel.add(getControlsView(), "CONTROLS");
 
-        panel.add(middleCardPanel);
+        JScrollPane scrollPane = new JScrollPane(middleCardPanel);
+        scrollPane.setBorder(null);
+        scrollPane.setBackground(Color.BLUE);
+        scrollPane.getViewport().setBackground(Color.BLUE);
+
+        panel.add(scrollPane, BorderLayout.CENTER);
         middleCardLayout.show(middleCardPanel, "AUTH");
         return panel;
     }
@@ -179,7 +194,7 @@ public class ParentalControls extends JPanel {
         passwordRow.setOpaque(false);
         passwordRow.setMaximumSize(new Dimension(450, 40));
 
-        JLabel passwordLabel = new JLabel("PARENTAL PASSWORD:");
+        JLabel passwordLabel = new JLabel("PASSWORD:");
         passwordLabel.setFont(new Font("Courier New", Font.BOLD, 15));
         passwordLabel.setForeground(Color.WHITE);
         passwordLabel.setPreferredSize(new Dimension(170, 35));
@@ -661,9 +676,10 @@ public class ParentalControls extends JPanel {
         }
 
         Player parent = ScreenPlayerDatabase.findPlayer(parentUsername);
-        boolean authenticated = parent != null
+        boolean authenticated = 
+            parent != null
             && parent.getRole() == Player.Role.PARENT
-            && parentalControlDatabase.authenticate(parentUsername, parentPassword);
+            && parent.login(parentUsername, parentPassword);
 
         if (authenticated) {
             authenticatedParent = parent;

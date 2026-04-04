@@ -1,8 +1,8 @@
-package tests.java.controller;
+package controller;
 
 import javax.swing.*;
 
-import main.java.controller.GameEngine;
+import controller.GameEngine;
 
 import java.awt.*;
 import java.awt.event.*;
@@ -30,12 +30,12 @@ public class WPMtest {
             timerLabel.setText(String.valueOf(timerValue));
         });
 
-        gameEngine.startGame(timer);
+        gameEngine.startGame();
         
         inputField.addKeyListener(new KeyAdapter() {
             public void keyReleased(KeyEvent e) {
                 String text = inputField.getText();
-                float gameAccuracy = gameEngine.calcualteAccuracy(targetText.toCharArray(), text.toCharArray());
+                float gameAccuracy = gameEngine.calculateAccuracy(targetText.toCharArray(), text.toCharArray());
                 liveLabel.setText("CurrentWPM: " + gameEngine.calculateCurrentWPM(timerValue, text));
                 accuracy.setText("Accuracy: " + String.format("%.1f", gameAccuracy) + "%");
             }

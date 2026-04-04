@@ -1,5 +1,11 @@
 package screens;
 
+/**
+ * Displays the leaderboard of the top 10 players in the game
+ * @author Matthew Horack
+ * @version 1.0
+ */
+
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.Comparator;
@@ -18,6 +24,10 @@ public class Leaderboard extends JPanel implements ActionListener {
     private JLabel leaderboardText;
     private JButton back;
 
+    /**
+     * Displays the leaderboard of the top 10 players in the game
+     * @param app A ScreenManager that lets all the screens interact with each other
+     */
     public Leaderboard(ScreenManager app){
         this.app = app;
         setLayout(null);

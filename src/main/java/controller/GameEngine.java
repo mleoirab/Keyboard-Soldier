@@ -3,9 +3,7 @@ package controller;
 import interfaces.PowerUp;
 import models.*;
 import javax.swing.*;
-import java.awt.*;
-import java.awt.event.*;
-import java.nio.channels.WritePendingException;
+
 /**
  * The Game Engine is a class that controlles all elements of the gameplay sections of this project
  * It's subclass is {@Link Statistics}, which controlls the players statistics over the course of 
@@ -54,6 +52,7 @@ public class GameEngine {
         });
         WPMAccuracyTimer = new Timer(10, e -> {
             totalTimeTyping += 0.01;
+            statistics.calculateCurrentWPM(totalTimeTyping, totalTyped);
         });
     }
     
@@ -185,6 +184,42 @@ public class GameEngine {
         return statistics.calculateScore(levelList[currentLevel].getDifficultyMultiplier(),timeRemaining);
     }
 
+    /** Attempts to match the typed word against active zombie words.
+     * If a match is found, removes the zombie and updates score/stats.
+     * If no match is found, decrements HP and increments error count.
+     * 
+     * @param typedWord the word the player typed
+     * @return true if the word matched a zombie, false otherwise
+     */
+    public boolean tryMatch(String typedWord) {
+        if (typedWord == null || typedWord.trim().isEmpty()) {
+            return false;
+        }
+
+        // Search for matching zombie
+        for (Zombie zombie : activeZombies) {
+            if (zombie.getWord().equalsIgnoreCase(typedWord)) {
+                // Match found: remove zombie and update stats
+                removeZombie(zombie);
+                addScore(100); // Bonus for correct word
+                startTyping();
+                stopTyping();
+                return true;
+            }
+        }
+
+        // No match: incorrect word typed
+        errorCount++;
+        remainingHP--;
+        
+        if (remainingHP <= 0) {
+            isGameOver = true;
+            stopGame();
+        }
+        
+        return false;
+    }
+
     /** Gets the active player
      * @return the active player
      */
@@ -227,6 +262,13 @@ public class GameEngine {
         return remainingHP;
     }
 
+    /** Gets whether the game is over
+     * @return true if the game is over, false otherwise
+     */
+    public boolean isGameOver() {
+        return isGameOver;
+    }
+
     /** Gets the time remaining
      * @return the time remaining
      */
@@ -259,6 +301,18 @@ public class GameEngine {
         return statistics.getScore();
     }
 
+    /** Resets the game state for a level restart
+     * Resets all statistics, HP, zombies, and game over flag
+     */
+    public static void resetGameState() {
+        statistics.resetStats();
+        remainingHP = 5;
+        errorCount = 0;
+        totalTyped = 0;
+        isGameOver = false;
+        totalTimeTyping = 0;
+    }
+
     /** Sets the active player
      * @param activePlayer the new active player
      */
@@ -271,6 +325,17 @@ public class GameEngine {
      */
     public void setHp(int health){
         remainingHP = health;
+    }
+
+    /** Removes a life when a zombie reaches the shore
+     * Decrements remaining HP and triggers game over if HP reaches 0
+     */
+    public void removeLife(){
+        remainingHP--;
+        if (remainingHP <= 0) {
+            isGameOver = true;
+            stopGame();
+        }
     }
 
     /** Sets the current level

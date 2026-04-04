@@ -13,7 +13,7 @@ public class PlayerTest {
         @BeforeEach
         public void setUp() {
             parentPlayer = new Player("john_doe", "password123", "GH67890", "Lisa");
-            childPlayer = new Player("jane_doe", "password456", "GH67890", "Katherine");
+            childPlayer = new Player("jane_doe", "password456", "GH67890");
             parentPlayer2 = new Player("bob_smith", "password789", "H5678", "Mike");
         }
 
@@ -41,7 +41,7 @@ public class PlayerTest {
             assertEquals(childPlayer.getRole(), Player.Role.CHILD);
         }
         @Test
-        public void getRecoveryAnswer() {
+        public void testGetRecoveryAnswer() {
             assertEquals(parentPlayer.getRecoveryAnswer(), "Lisa");
         }
         @Test
@@ -109,7 +109,8 @@ public class PlayerTest {
         public void testLoginEmpty() {
             assertFalse(parentPlayer.login("", ""));
         }
-        //test acess to parental controls
+        
+        //Test acess to parental controls
         @Test
         public void testCanAccessParentalControls() {
             assertTrue(parentPlayer.canAccessParentalControls(parentPlayer, childPlayer));
@@ -131,14 +132,16 @@ public class PlayerTest {
         }
         @Test
         public void testChangePasswordChild() {
+            // Child tried to change parent's password - should not work
             childPlayer.changePassword(childPlayer, parentPlayer, "newpassword456");
-            assertEquals(parentPlayer.getPassword(), "password123");
+            assertEquals(parentPlayer.getPassword(), "password123"); // Should remain unchanged
 
         }
         @Test
         public void testChangePasswordWrongParentalID() {
+            // parentPlayer2 has different parental ID, so cannot change childPlayer's password
             parentPlayer2.changePassword(parentPlayer2, childPlayer, "shouldfail");
-            assertEquals(childPlayer.getPassword(), "newpassword456");
+            assertEquals(childPlayer.getPassword(), "password456"); // Should remain unchanged from setUp
         }
         @Test
         public void testChangePasswordEmpty() {

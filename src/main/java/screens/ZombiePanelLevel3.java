@@ -8,28 +8,30 @@ import models.WordDatabase;
 import controller.GameEngine;
 
 //This class handles the zombie animations of level 3
-public class ZombiePanelLevel3 extends JPanel implements ActionListener {
+public class ZombiePanelLevel3 extends JPanel implements ActionListener, TypingAwareZombiePanel {
 
     final int PANEL_HEIGHT = 500;
     final int PANEL_WIDTH = 500;
 
-    ImageIcon zombie1Icon = new PlayerScreenZombie1Label().getZombie1Icon();
-    ImageIcon zombie2Icon = new PlayerScreenZombie2Label().getZombie2Icon();
+    ImageIcon zombie1Icon = PlayerScreenIconLoader.loadScaled(100, 100, "zombie1.png");
+    ImageIcon zombie2Icon = PlayerScreenIconLoader.loadScaled(100, 100, "zombie2.png");
 
     private Timer timer;       // For movement and repaint
     private Timer spawnTimer;  // For spawning new zombies
     private int y1Velocity = 1; // downward speed of zombie 1
     private double y2Velocity = 1.5; // downward speed of zombie 2
-    private GameEngine gameEngine = new GameEngine();
+    private GameEngine gameEngine;
+    private String currentTypedText = "";
 
     private ArrayList<Zombie1> zombies1 = new ArrayList<>();
     private ArrayList<Zombie2> zombies2 = new ArrayList<>();
 
     private WordDatabase db = new WordDatabase(); // single instance
 
-    public ZombiePanelLevel3() {
+    public ZombiePanelLevel3(GameEngine gameEngine) {
+        this.gameEngine = gameEngine;
         this.setPreferredSize(new Dimension(PANEL_WIDTH, PANEL_HEIGHT));
-        this.setBackground(Color.BLUE);
+        this.setOpaque(false); // Transparent background so level background shows through
 
         // Load word database once
         db.loadDatabase();
@@ -101,6 +103,28 @@ public class ZombiePanelLevel3 extends JPanel implements ActionListener {
     }
 
 
+    @Override
+    public void setCurrentTypedText(String text) {
+        currentTypedText = text == null ? "" : text;
+        repaint();
+    }
+
+    public void removeZombieByWord(String word) {
+        for (int i = zombies1.size() - 1; i >= 0; i--) {
+            if (zombies1.get(i).word.equalsIgnoreCase(word)) {
+                zombies1.remove(i);
+                break;
+            }
+        }
+        for (int i = zombies2.size() - 1; i >= 0; i--) {
+            if (zombies2.get(i).word.equalsIgnoreCase(word)) {
+                zombies2.remove(i);
+                break;
+            }
+        }
+    }
+
+
 
     @Override
     protected void paintComponent(Graphics g) {
@@ -119,7 +143,7 @@ public class ZombiePanelLevel3 extends JPanel implements ActionListener {
             int wordWidth = fm.stringWidth(z.word);
             int wordX = z.x + (zombie1Icon.getIconWidth() - wordWidth) / 2;
             int wordY = z.y - 5; // above the zombie
-            g2d.drawString(z.word, wordX, wordY);
+            WordHighlightRenderer.drawHighlightedWord(g2d, z.word, wordX, wordY, currentTypedText);
         }
 
         for (Zombie2 z : zombies2) {
@@ -129,7 +153,7 @@ public class ZombiePanelLevel3 extends JPanel implements ActionListener {
             int wordWidth = fm.stringWidth(z.word);
              int wordX = z.x + (zombie2Icon.getIconWidth() - wordWidth) / 2;
             int wordY = z.y - 5;
-            g2d.drawString(z.word, wordX, wordY);
+            WordHighlightRenderer.drawHighlightedWord(g2d, z.word, wordX, wordY, currentTypedText);
 }
     }
 
@@ -140,8 +164,13 @@ public class ZombiePanelLevel3 extends JPanel implements ActionListener {
             Zombie1 z = zombies1.get(i);
             z.y += y1Velocity;
 
+            // Remove if reaches shore and lose a life
+            if (z.y >= PANEL_HEIGHT - 60) {
+                zombies1.remove(i);
+                gameEngine.removeLife();
+            }
             // Remove if off-screen
-            if (z.y >= PANEL_HEIGHT) {
+            else if (z.y >= PANEL_HEIGHT) {
                 zombies1.remove(i);
             }
         }
@@ -151,8 +180,13 @@ public class ZombiePanelLevel3 extends JPanel implements ActionListener {
             Zombie2 z = zombies2.get(i);
             z.y += y2Velocity;
 
+            // Remove if reaches shore and lose a life
+            if (z.y >= PANEL_HEIGHT - 60) {
+                zombies2.remove(i);
+                gameEngine.removeLife();
+            }
             // Remove if off-screen
-            if (z.y >= PANEL_HEIGHT) {
+            else if (z.y >= PANEL_HEIGHT) {
                 zombies2.remove(i);
             }
         }

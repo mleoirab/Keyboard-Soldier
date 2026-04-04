@@ -8,24 +8,26 @@ import models.WordDatabase;
 import controller.GameEngine;
 
 //This class handles the zombie animations of level 1
-public class ZombiePanelLevel1 extends JPanel implements ActionListener {
+public class ZombiePanelLevel1 extends JPanel implements ActionListener, TypingAwareZombiePanel {
 
     final int PANEL_HEIGHT = 500;
     final int PANEL_WIDTH = 500;
 
-    ImageIcon zombie1Icon = new PlayerScreenZombie1Label().getZombie1Icon();
+    ImageIcon zombie1Icon = PlayerScreenIconLoader.loadScaled(100, 100, "zombie1.png");
 
     private Timer timer;       // For movement and repaint
     private Timer spawnTimer;  // For spawning new zombies
     private int yVelocity = 1; // downward speed
-    private GameEngine gameEngine = new GameEngine();
+    private GameEngine gameEngine;
+    private String currentTypedText = "";
 
     private ArrayList<Zombie> zombies = new ArrayList<>();
     private WordDatabase db = new WordDatabase(); // single instance
 
-    public ZombiePanelLevel1() {
+    public ZombiePanelLevel1(GameEngine gameEngine) {
+        this.gameEngine = gameEngine;
         this.setPreferredSize(new Dimension(PANEL_WIDTH, PANEL_HEIGHT));
-        this.setBackground(Color.BLUE);
+        this.setOpaque(false); // Transparent background so level background shows through
 
         // Load word database once
         db.loadDatabase();
@@ -67,6 +69,21 @@ public class ZombiePanelLevel1 extends JPanel implements ActionListener {
     }
 
     @Override
+    public void setCurrentTypedText(String text) {
+        currentTypedText = text == null ? "" : text;
+        repaint();
+    }
+
+    public void removeZombieByWord(String word) {
+        for (int i = zombies.size() - 1; i >= 0; i--) {
+            if (zombies.get(i).word.equalsIgnoreCase(word)) {
+                zombies.remove(i);
+                break;
+            }
+        }
+    }
+
+    @Override
     protected void paintComponent(Graphics g) {
         super.paintComponent(g);
 
@@ -83,8 +100,12 @@ public class ZombiePanelLevel1 extends JPanel implements ActionListener {
             int wordWidth = fm.stringWidth(z.word);
             int wordX = z.x + (zombie1Icon.getIconWidth() - wordWidth) / 2;
             int wordY = z.y - 5; // above the zombie
-            g2d.drawString(z.word, wordX, wordY);
+            WordHighlightRenderer.drawHighlightedWord(g2d, z.word, wordX, wordY, currentTypedText);
         }
+    }
+
+    public void removeZombieByWord(String word) {
+        zombies.removeIf(z -> z.word.equals(word));
     }
 
     @Override
@@ -94,8 +115,13 @@ public class ZombiePanelLevel1 extends JPanel implements ActionListener {
             Zombie z = zombies.get(i);
             z.y += yVelocity;
 
+            // Remove if reaches shore and lose a life
+            if (z.y >= PANEL_HEIGHT - 60) {
+                zombies.remove(i);
+                gameEngine.removeLife();
+            }
             // Remove if off-screen
-            if (z.y >= PANEL_HEIGHT) {
+            else if (z.y >= PANEL_HEIGHT) {
                 zombies.remove(i);
             }
         }

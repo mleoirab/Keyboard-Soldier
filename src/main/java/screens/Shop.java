@@ -1,5 +1,11 @@
 package screens;
 
+/**
+ * Shop screen for the player to buy powerups, handles the visible parts as well as purchacing and adding to account functions
+ * @author Matthew Horack
+ * @version 1.0
+ */
+
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
@@ -34,7 +40,12 @@ public class Shop extends JPanel implements ActionListener {
     private JLabel numPowerups2;
     private JLabel numPowerups3;
 
+    /**
+     * Called by ScreenManager to make the screen visible
+     * @param app the ScreenManager class that is passed between all screens and makes all screens callable from one place
+     */
     public Shop(ScreenManager app){
+
         this.app = app;
         setLayout(null);
 
@@ -115,13 +126,35 @@ public class Shop extends JPanel implements ActionListener {
         buy3.setBounds(400,100,100,25);
         add(buy3);
 
+        numPowerups1 = new JLabel("You have a extra life powerup!");
+        numPowerups1.setBounds(10, 300, 400, 25);
+        add(numPowerups1);
+        if(activePlayer.getProgress().getPowerUps()[0] == false){
+            numPowerups1.setVisible(false);
+        }
+
+        numPowerups2 = new JLabel("You have a time powerup!");
+        numPowerups2.setBounds(10, 330, 400, 25);
+        add(numPowerups2);
+        if(activePlayer.getProgress().getPowerUps()[1] == false){
+            numPowerups2.setVisible(false);
+        }
+
+        numPowerups3 = new JLabel("You have a clear zombie powerup!");
+        numPowerups3.setBounds(10, 360, 460, 25);
+        add(numPowerups3);
+        if(activePlayer.getProgress().getPowerUps()[2] == false){
+            numPowerups3.setVisible(false);
+        }
+
+
         buy3.addActionListener(e -> {
             SoundManager.playSound("clickButton.wav");
             confirmPurchace("Kill Zombie", price3);
         });
 
-        exit = new JButton("return to game");
-        exit.setBounds(10,200,200,25);
+        exit = new JButton("exit");
+        exit.setBounds(10,200,100,25);
         add(exit);
 
         exit.addActionListener(e -> {
@@ -130,7 +163,11 @@ public class Shop extends JPanel implements ActionListener {
             });
     }
     
-
+    /**
+     * Handles purchacing a powerup by deducting the proper number of coins from their account as well as adding the powerup to their account
+     * @param powerup the name of the powerup the user is purchasing
+     * @param coinsSpent the number of coins the powerup costs
+     */
     public void confirmPurchace(String powerup, int coinsSpent){
         confirmed.setVisible(false);
         notEnoughCoins.setVisible(false);
@@ -149,6 +186,33 @@ public class Shop extends JPanel implements ActionListener {
             confirmed.setText("Bought "+ powerup + "powerup for " + coinsSpent + " coins");
             confirmed.setVisible(true);
             coinsLabel.setText("Coins: " + activePlayer.getProgress().getCoins());
+
+            //add powerups to account
+            if(powerup.equals("Extra Life")){
+                Boolean[] currentPowerups = activePlayer.getProgress().getPowerUps();
+                currentPowerups[0] = true;
+                numPowerups1.setVisible(true);
+                activePlayer.getProgress().setPowerUps(currentPowerups);
+                revalidate();
+                repaint();
+            }
+            else if(powerup.equals("Reduce Time")){
+                Boolean[] currentPowerups = activePlayer.getProgress().getPowerUps();
+                currentPowerups[1] = true;
+                numPowerups2.setVisible(true);
+                activePlayer.getProgress().setPowerUps(currentPowerups);
+                revalidate();
+                repaint();
+            }
+            else if(powerup.equals("Kill Zombie")){
+                Boolean[] currentPowerups = activePlayer.getProgress().getPowerUps();
+                currentPowerups[2] = true;
+                numPowerups3.setVisible(true);
+                activePlayer.getProgress().setPowerUps(currentPowerups);
+                revalidate();
+                repaint();
+            }
+
             revalidate();
             repaint();
         }

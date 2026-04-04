@@ -13,12 +13,19 @@ import models.ScreenPlayerDatabase;
  * @version 1.0
  */
 public class Login extends JPanel {
+    /** The screen manager for handling screen transitions. */
     private ScreenManager app;
+    /** Text field for entering the username. */
     private JTextField userText;
+    /** Password field for entering the password. */
     private JPasswordField passwordText;
+    /** Button to submit the login form. */
     private RoundedButton loginButton;
+    /** Button to navigate to the account creation screen. */
     private RoundedButton createAccountButton;
+    /** Button to exit the game. */
     private RoundedButton exitButton;
+    /** Label to display login status messages. */
     private JLabel statusLabel;
     /**
      * Constructor for the Login screen.
@@ -37,7 +44,9 @@ public class Login extends JPanel {
         this.add(getMiddlePanel(), BorderLayout.CENTER);
     }
 
-    /** Panel to contain game title */
+    /** Panel to contain game title 
+     * @return JPanel containing the game title label
+    */
     public JPanel getTopPanel() {
         JPanel topPanel = new JPanel();
         topPanel.setBackground(Color.BLUE);
@@ -54,7 +63,9 @@ public class Login extends JPanel {
         return topPanel;
     }
 
-    /** Middle panel that holds the login form and buttons */
+    /** Middle panel that holds the login form and buttons 
+     * @return JPanel containing the login form and buttons
+     */
     public JPanel getMiddlePanel() {
         JPanel panel = new JPanel();
         panel.setBackground(Color.BLUE);
@@ -101,8 +112,8 @@ public class Login extends JPanel {
         passwordText.setBackground(new Color(230, 230, 255));
         passwordText.setForeground(Color.BLACK);
         passwordText.setBorder(BorderFactory.createCompoundBorder(
-            BorderFactory.createLineBorder(Color.YELLOW, 1),
-            BorderFactory.createEmptyBorder(2, 6, 2, 6)
+                                BorderFactory.createLineBorder(Color.YELLOW, 1),
+                                BorderFactory.createEmptyBorder(2, 6, 2, 6)
         ));
 
         passwordText.addActionListener(e -> handleLogin());
@@ -152,6 +163,7 @@ public class Login extends JPanel {
             app.showScreen(ScreenManager.MENU);
         });
 
+        // Add components to the panel with spacing
         panel.add(Box.createVerticalStrut(20));
         panel.add(usernameRow);
         panel.add(Box.createVerticalStrut(12));
@@ -172,21 +184,24 @@ public class Login extends JPanel {
      * Handles the login process when the login button is clicked.
      */
     private void handleLogin() {
+        // Trim whitespace from username and password inputs
         String username = userText.getText().trim();
+        // Convert password char array to String and trim whitespace
         String password = new String(passwordText.getPassword()).trim();
 
+        // Validate that both fields are filled
         if (username.isEmpty() || password.isEmpty()) {
             statusLabel.setText("Please enter username and password.");
             statusLabel.setForeground(Color.WHITE);
             return;
         }
-
+        // Attempt to find the player in the database
         Player player = ScreenPlayerDatabase.findPlayer(username);
 
         if (player == null) {
             statusLabel.setText("Username not found.");
             statusLabel.setForeground(Color.WHITE);
-            return;
+            return; // Stop login process if username is not found
         }
 
         if (player.login(username, password)) {
