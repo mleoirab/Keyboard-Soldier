@@ -96,7 +96,7 @@ public class GameStatisticsCalculator {
         this.score = 0;
     }
 
-    // --- Getters ---
+    
     public int getScore() {
         return this.score;
     }
