@@ -218,6 +218,18 @@ public class ParentalControls extends JPanel {
             handleSignIn();
         });
 
+        // Main menu button
+        RoundedButton mainMenuButton = new RoundedButton(160, 120, 200);
+        mainMenuButton.setPreferredSize(new Dimension(280, 48));
+        mainMenuButton.setMaximumSize(new Dimension(280, 48));
+        mainMenuButton.setText("MAIN MENU");
+        mainMenuButton.setFont(new Font("Courier New", Font.BOLD, 20));
+        mainMenuButton.setAlignmentX(Component.CENTER_ALIGNMENT);
+        mainMenuButton.addActionListener(e -> {
+            SoundManager.playSound("clickButton.wav");
+            app.showScreen(ScreenManager.MENU);
+        });
+
         card.add(sectionTitle);
         card.add(Box.createVerticalStrut(15));
         card.add(usernameRow);
@@ -228,6 +240,8 @@ public class ParentalControls extends JPanel {
         card.add(Box.createVerticalStrut(10));
         card.add(Box.createVerticalStrut(15));
         card.add(signInButton);
+        card.add(Box.createVerticalStrut(10));
+        card.add(mainMenuButton);
 
         return card;
     }
@@ -641,7 +655,7 @@ public class ParentalControls extends JPanel {
         String parentPassword = passwordText.getText().trim();
 
         if (parentUsername.isEmpty() || parentPassword.isEmpty()) {
-            authStatusLabel.setForeground(Color.RED);
+            authStatusLabel.setForeground(Color.WHITE);
             authStatusLabel.setText("Please enter parent username and parental password.");
             return;
         }
