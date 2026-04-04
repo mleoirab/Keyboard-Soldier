@@ -1,5 +1,11 @@
 package screens;
 
+/**
+ * Shop screen for the player to buy powerups, handles the visible parts as well as purchacing and adding to account functions
+ * @author Matthew Horack
+ * @version 1.0
+ */
+
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
@@ -34,6 +40,10 @@ public class Shop extends JPanel implements ActionListener {
     private JLabel numPowerups2;
     private JLabel numPowerups3;
 
+    /**
+     * Called by ScreenManager to make the screen visible
+     * @param app the ScreenManager class that is passed between all screens and makes all screens callable from one place
+     */
     public Shop(ScreenManager app){
 
         this.app = app;
@@ -44,9 +54,6 @@ public class Shop extends JPanel implements ActionListener {
         price3 = 30;
 
         activePlayer = app.getActivePlayer();
-
-        //FOR TESTING PURPOUSES
-        activePlayer.getProgress().setCoins(100);
 
         label = new JLabel("Purchace Powerups to Get Through The Next Level!");
         label.setBounds(10,10,500,25);
@@ -156,7 +163,11 @@ public class Shop extends JPanel implements ActionListener {
             });
     }
     
-
+    /**
+     * Handles purchacing a powerup by deducting the proper number of coins from their account as well as adding the powerup to their account
+     * @param powerup the name of the powerup the user is purchasing
+     * @param coinsSpent the number of coins the powerup costs
+     */
     public void confirmPurchace(String powerup, int coinsSpent){
         confirmed.setVisible(false);
         notEnoughCoins.setVisible(false);
@@ -177,7 +188,7 @@ public class Shop extends JPanel implements ActionListener {
             coinsLabel.setText("Coins: " + activePlayer.getProgress().getCoins());
 
             //add powerups to account
-            if(powerup == "Extra Life"){
+            if(powerup.equals("Extra Life")){
                 Boolean[] currentPowerups = activePlayer.getProgress().getPowerUps();
                 currentPowerups[0] = true;
                 numPowerups1.setVisible(true);
@@ -185,7 +196,7 @@ public class Shop extends JPanel implements ActionListener {
                 revalidate();
                 repaint();
             }
-            else if(powerup == "Reduce Time"){
+            else if(powerup.equals("Reduce Time")){
                 Boolean[] currentPowerups = activePlayer.getProgress().getPowerUps();
                 currentPowerups[1] = true;
                 numPowerups2.setVisible(true);
@@ -193,7 +204,7 @@ public class Shop extends JPanel implements ActionListener {
                 revalidate();
                 repaint();
             }
-            else if(powerup == "Kill Zombie"){
+            else if(powerup.equals("Kill Zombie")){
                 Boolean[] currentPowerups = activePlayer.getProgress().getPowerUps();
                 currentPowerups[2] = true;
                 numPowerups3.setVisible(true);
