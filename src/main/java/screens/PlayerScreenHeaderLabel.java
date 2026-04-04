@@ -16,7 +16,7 @@ public class PlayerScreenHeaderLabel extends JPanel {
     private JPanel livesCell;
     private int livesLeft = 5;
     private JPanel powerUpsCell;
-    private Boolean[] powerUpsLeft = {true, false, true};
+    private Boolean[] powerUpsLeft = {true, true, true};
     private JLabel scoreLabel;
     private JLabel timeRemainingLabel;
     private JLabel wpmLabel;
@@ -87,6 +87,9 @@ public class PlayerScreenHeaderLabel extends JPanel {
         statsPanel.add(powerUpsCell);
         statsPanel.add(wpmLabel);
         statsPanel.add(maxHighestScoreLabel);
+
+        Player player = gameEngine.getActivePlayer();
+        powerUpsLeft = player.getProgress().getPowerUps();
 
         this.add(statsPanel, BorderLayout.CENTER);
         timer.start();
