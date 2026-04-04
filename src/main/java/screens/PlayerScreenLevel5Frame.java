@@ -22,9 +22,8 @@ public class PlayerScreenLevel5Frame {
         // Create shared GameEngine for this level
         GameEngine gameEngine = new GameEngine();
         ZombiePanelLevel5 zombiePanelLevel5 = new ZombiePanelLevel5(gameEngine);
-        PlayerScreenFrame playerLevel5ScreenFrame = new PlayerScreenFrame(levelTitle, zombiePanelLevel5, 5, gameEngine);;
+        PlayerScreenFrame playerLevel5ScreenFrame = new PlayerScreenFrame(levelTitle, zombiePanelLevel5, 5, gameEngine);
 
-    
         playerLevel5ScreenFrame.setVisible(true);
 
     }

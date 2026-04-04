@@ -2,8 +2,6 @@ package screens;
 
 import javax.swing.*;
 import java.awt.*;
-import java.awt.event.WindowAdapter;
-import java.awt.event.WindowEvent;
 
 import controller.ScreenManager;
 import controller.SoundManager;
@@ -62,15 +60,12 @@ public class PlayerScreenMenu extends JPanel  {
         // Set up title
         this.add(getTopPanel(), BorderLayout.NORTH);
 
-
-
         //Set up middle panel with buttons
         this.add(getMiddlePanel(), BorderLayout.CENTER);
 
         //Set up bottom panel for sound and dark mode toggles
         this.add(getCornerPanel(), BorderLayout.SOUTH);
-        
-        }
+    }
 
     /** Synchronizes the state of the toggle buttons with the current player's settings. */
     private void syncToggleState() {
@@ -88,19 +83,15 @@ public class PlayerScreenMenu extends JPanel  {
     }
 
         
-    /** Panel to contain game title */
     public JPanel getTopPanel() {
         JPanel topPanel = new JPanel();
         topPanel.setBackground(Color.BLUE);
         topPanel.setLayout(new BorderLayout());
 
-
-
         JLabel title = new JLabel("KEYBOARD SOLDIER");
         title.setFont(new Font("Courier New", Font.BOLD, 40));
         title.setForeground(Color.YELLOW);
         title.setHorizontalAlignment(JLabel.CENTER);
-
 
         topPanel.add(title, BorderLayout.CENTER);
         topPanel.setBorder(BorderFactory.createEmptyBorder(30, 0, 20, 0));
@@ -114,17 +105,10 @@ public class PlayerScreenMenu extends JPanel  {
         panel.setBackground(Color.BLUE);
         panel.setLayout(new BorderLayout());
 
-        JPanel upPanel = new JPanel();
-        upPanel.setBackground(Color.BLUE);
-        upPanel.setPreferredSize(new Dimension(1000, 200));
-        upPanel.setLayout(new GridBagLayout());
-
         //Button container
         JPanel buttonContainer = new JPanel(new GridLayout(2, 2, 20, 20));
         buttonContainer.setBackground(Color.BLUE);
         buttonContainer.setBorder(BorderFactory.createEmptyBorder(30, 100, 30, 100));
-
-
 
         selectLevelButton = new RoundedButton(160, 120, 200);
         selectLevelButton.setPreferredSize(new Dimension(250, 60));
@@ -132,29 +116,8 @@ public class PlayerScreenMenu extends JPanel  {
         selectLevelButton.setFont(new Font("Courier New", Font.BOLD, 20));
         selectLevelButton.addActionListener(e -> {
             SoundManager.playSound("clickButton.wav");
-            //JLabel levelTitle = new JLabel("LEVEL 1");
-            //levelTitle.setFont(new Font("Courier New", Font.BOLD, 28));
-            //levelTitle.setForeground(Color.YELLOW);
-            //levelTitle.setHorizontalAlignment(JLabel.CENTER);
-
-            //Window menuWindow = SwingUtilities.getWindowAncestor(PlayerScreenMenu.this);
-            //if (menuWindow != null) {
-                //menuWindow.setVisible(false);
-            //}
-
             ChoseLevelFrame1 gameFrame = new ChoseLevelFrame1(app, currentPlayer);
-            //gameFrame.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
-            //gameFrame.addWindowListener(new WindowAdapter() {
-                //@Override
-                //public void windowClosed(WindowEvent e) {
-                    //if (menuWindow != null) {
-                        //menuWindow.setVisible(true);
-                        //menuWindow.toFront();
-                        //menuWindow.requestFocus();
-                    //}
-                //}
-            });
-        //});
+        });
 
         statsButton = new RoundedButton(160, 120, 200);
         statsButton.setPreferredSize(new Dimension(250, 60));
@@ -204,17 +167,22 @@ public class PlayerScreenMenu extends JPanel  {
         soundToggle.setOpaque(false);
         soundToggle.setFont(new Font("Courier New", Font.BOLD, 14));
         soundToggle.addActionListener(e -> {
-            SoundManager.playSound("clickButton.wav");
             boolean isOn = soundToggle.isSelected();
 
             if (currentPlayer == null) {
                 return;
             }
 
-            currentPlayer.getSettings().setOnSoundMode(isOn);
             SoundManager.setSoundEnabled(isOn);
-
+            currentPlayer.getSettings().setOnSoundMode(isOn);
             ScreenPlayerDatabase.updatePlayer(currentPlayer);
+
+            // Play click sound only if sound is being turned ON, or just update state if turning OFF
+            if (isOn) {
+                SoundManager.playSound("clickButton.wav");
+            } else {
+                SoundManager.stopLoopingSound();
+            }
 
             soundToggle.setText(isOn ? "Sound: ON" : "Sound: OFF");
         });

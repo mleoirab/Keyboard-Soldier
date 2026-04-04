@@ -60,6 +60,27 @@ public class PlayerScreenFrame extends JFrame {
         this.pack();
         this.setVisible(true);
 
+        // Start a timer to check for game over
+        Timer gameOverCheckTimer = new Timer(500, e -> {
+            if (gameEngine.isGameOver()) {
+                // Dispose of the current frame
+                this.dispose();
+                
+                // Show the game over screen
+                JFrame gameOverFrame = new JFrame("Game Over");
+                GameOverScreen gameOverScreen = new GameOverScreen(gameEngine, gameEngine.getActivePlayer(), levelNumber, false);
+                gameOverFrame.add(gameOverScreen);
+                gameOverFrame.setSize(1000, 700);
+                gameOverFrame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+                gameOverFrame.setLocationRelativeTo(null);
+                gameOverFrame.setVisible(true);
+                
+                // Stop the timer
+                ((Timer) e.getSource()).stop();
+            }
+        });
+        gameOverCheckTimer.start();
+
     }
 
     //Method to add a panel for level title and header

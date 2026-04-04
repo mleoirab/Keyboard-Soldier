@@ -170,8 +170,13 @@ public class ZombiePanelLevel4 extends JPanel implements ActionListener, TypingA
             Zombie1 z = zombies1.get(i);
             z.y += y1Velocity;
 
+            // Remove if reaches shore and lose a life
+            if (z.y >= PANEL_HEIGHT - 60) {
+                zombies1.remove(i);
+                gameEngine.removeLife();
+            }
             // Remove if off-screen
-            if (z.y >= PANEL_HEIGHT) {
+            else if (z.y >= PANEL_HEIGHT) {
                 zombies1.remove(i);
             }
         }
@@ -181,8 +186,13 @@ public class ZombiePanelLevel4 extends JPanel implements ActionListener, TypingA
             Zombie2 z = zombies2.get(i);
             z.y += y2Velocity;
 
+            // Remove if reaches shore and lose a life
+            if (z.y >= PANEL_HEIGHT - 60) {
+                zombies2.remove(i);
+                gameEngine.removeLife();
+            }
             // Remove if off-screen
-            if (z.y >= PANEL_HEIGHT) {
+            else if (z.y >= PANEL_HEIGHT) {
                 zombies2.remove(i);
             }
         }
