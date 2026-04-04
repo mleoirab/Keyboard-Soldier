@@ -20,6 +20,7 @@ public class PlayerScreenHeaderLabel extends JPanel {
     private JLabel wpmLabel;
     private JLabel maxHighestScoreLabel;
     private JLabel[] powerUpLabels = new JLabel[3];
+    private TypingAwareZombiePanel zombiePanel;
 
     // Merged: Added your High Score variables
     private int highScore = 0;
@@ -59,6 +60,10 @@ public class PlayerScreenHeaderLabel extends JPanel {
         updateLivesPannel();
         updatePowerUpPanel();
     });
+
+    public void setZombiePanel(TypingAwareZombiePanel zombiePanel) {
+        this.zombiePanel = zombiePanel;
+    }
 
     public PlayerScreenHeaderLabel(JLabel title, GameEngine gameEngine) {
         this.gameEngine = gameEngine;
@@ -169,7 +174,10 @@ public class PlayerScreenHeaderLabel extends JPanel {
                     if (powerUpLabels[index].getIcon() != null) {
                         if(index == 0) gameEngine.applyPowerUp(new RestoreHealthPowerUp("name", 0, 1, gameEngine));
                         else if(index == 1) gameEngine.applyPowerUp(new ReduceTimePowerUp("name", 0, 10, gameEngine));
-                        else gameEngine.applyPowerUp(new ClearZombiePowerUp("name", 0, gameEngine));
+                        else {
+                            gameEngine.applyPowerUp(new ClearZombiePowerUp("name", 0, gameEngine));
+                            if (zombiePanel != null) zombiePanel.clearAllZombies();
+                        }
                     }
                 }
             });

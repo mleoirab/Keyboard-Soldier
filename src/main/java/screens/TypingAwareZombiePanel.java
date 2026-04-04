@@ -10,4 +10,5 @@ package screens;
 public interface TypingAwareZombiePanel {
     void setCurrentTypedText(String text);
     void removeZombieByWord(String word);
+    void clearAllZombies();
 }

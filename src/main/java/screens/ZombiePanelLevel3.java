@@ -124,6 +124,13 @@ public class ZombiePanelLevel3 extends JPanel implements ActionListener, TypingA
         }
     }
 
+    @Override
+    public void clearAllZombies() {
+        zombies1.clear();
+        zombies2.clear();
+        repaint();
+    }
+
 
 
     @Override

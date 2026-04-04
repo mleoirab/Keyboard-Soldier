@@ -59,11 +59,6 @@ public class GameEngine {
             statistics.calculateCurrentWPM(totalTimeTyping, totalTyped);
         });
     }
-<<<<<<< HEAD
-
-
-    public static void startGame() {
-=======
     
     /** Starts the gameplay segment
      * and begins the timer for the level
@@ -71,16 +66,11 @@ public class GameEngine {
      * is used to calculate WPM.
      */
     public static void startGame(){
->>>>>>> adc541299627f66881c1684c7046afb704a3ff7b
         setLevelStartTime(levelList[currentLevel].getLevelTime());
         countdownTimer.start();
         WPMAccuracyTimer.start(); 
     }
 
-<<<<<<< HEAD
-    public static void stopGame() {
-        countdownTimer.stop();
-=======
     /** Stops the gameplay segment
      * and ends the timer for the level
      */
@@ -96,16 +86,7 @@ public class GameEngine {
     /** Stops the timer for the WPM calculation
      */
     public static void stopTyping(){
->>>>>>> adc541299627f66881c1684c7046afb704a3ff7b
         WPMAccuracyTimer.stop();
-    }
-
-    public static void startTyping() {
-        //WPMAccuracyTimer.start();
-    }
-
-    public static void stopTyping() {
-        //WPMAccuracyTimer.stop();
     }
 
     /**
@@ -134,17 +115,12 @@ public class GameEngine {
         }
         activeZombies = new Zombie[0];
     }
-<<<<<<< HEAD
-
-    public void removeZombie(Zombie zombie) {
-=======
     /** Removes a specific zombie from the active zombies
      * @param zombie The zombie to be removed from the function
      * @see clearZombies
      * @see spawnZombie
      */
     public void removeZombie(Zombie zombie){
->>>>>>> adc541299627f66881c1684c7046afb704a3ff7b
         for (int i = 0; i < activeZombies.length; i++) {
             if (activeZombies[i].equals(zombie)) {
                 Zombie[] tmpArray = new Zombie[activeZombies.length - 1];
@@ -159,9 +135,6 @@ public class GameEngine {
         }
     }
 
-<<<<<<< HEAD
-    public void spawnZombie() {
-=======
     /** Spawns a new zombie onto the screen, and adds it to the list
      * of active zombies.
      * @param word The word the zombie will spawn with (optional)
@@ -169,7 +142,6 @@ public class GameEngine {
      * @see removeZombie
      */
     public void spawnZombie(){
->>>>>>> adc541299627f66881c1684c7046afb704a3ff7b
         Zombie newZombie = new Zombie();
         Zombie[] tmpArray = new Zombie[activeZombies.length + 1];
         for (int i = 0; i < activeZombies.length; i++) {
@@ -196,10 +168,6 @@ public class GameEngine {
     public void gameOver() {
         //todo: Ping SceneManager to go to a GameOver scene
     }
-<<<<<<< HEAD
-
-    public static float calculateCurrentWPM() {
-=======
     
     /** Calls the statistics subclass to calculate the current WPM
      * @param timerValue the current value of the timer in seconds
@@ -208,7 +176,6 @@ public class GameEngine {
      * @see calculateAccuracy
      */
     public static float calculateCurrentWPM(){
->>>>>>> adc541299627f66881c1684c7046afb704a3ff7b
         statistics.calculateCurrentWPM(totalTimeTyping, totalTyped);
         return statistics.getCurrentWPM();
     }
@@ -222,14 +189,6 @@ public class GameEngine {
         return statistics.calculateAccuracy(correct, input);
     }
 
-<<<<<<< HEAD
-    public void addScore(int addScore) {
-        statistics.addScore(addScore);
-    }
-
-    public int calculateFinalScore() {
-        return statistics.calculateScore(levelList[currentLevel].getDifficultyMultiplier(), timeRemaining);
-=======
     /** Adds score to the current score in Statistics
      * @param addScore score to be added
      */
@@ -242,7 +201,6 @@ public class GameEngine {
      */
     public int calculateFinalScore(){
         return statistics.calculateScore(levelList[currentLevel].getDifficultyMultiplier(),timeRemaining);
->>>>>>> adc541299627f66881c1684c7046afb704a3ff7b
     }
 
     /** Attempts to match the typed word against active zombie words.
@@ -277,21 +235,19 @@ public class GameEngine {
     }
 
     public Player getActivePlayer() { return activePlayer; }
-    public Level getCurrentLevel() { return levelList[currentLevel]; }
-    public int getErrorCount() { return errorCount; }
-    public Level[] getLevelList() { return levelList; }
-    public static GameStatisticsCalculator getStatistics() { return statistics; }
-    public int getHp() { return remainingHP; }
-    public boolean isGameOver() { return isGameOver; }
-    public int getTimeRemaining() { return timeRemaining; }
-    public Zombie[] getActiveZombies() { return activeZombies; }
-    public int getLevelStartTime() { return levelStartTime; }
-    public int getTotalTyped() { return totalTyped; }
-    public int getScore() { return statistics.getScore(); }
+    
+    //public Level getCurrentLevel() { return levelList[currentLevel]; }
+    //public int getErrorCount() { return errorCount; }
+    //public Level[] getLevelList() { return levelList; }
+    //public static GameStatisticsCalculator getStatistics() { return statistics; }
+    //public int getHp() { return remainingHP; }
+    //public boolean isGameOver() { return isGameOver; }
+    //public int getTimeRemaining() { return timeRemaining; }
+    //public Zombie[] getActiveZombies() { return activeZombies; }
+    //public int getLevelStartTime() { return levelStartTime; }
+    //public int getTotalTyped() { return totalTyped; }
+    //public int getScore() { return statistics.getScore(); }
 
-<<<<<<< HEAD
-    /** Resets the game state for a level restart */
-=======
     /** Gets the current level
      * @return the the current level
      */
@@ -372,7 +328,6 @@ public class GameEngine {
     /** Resets the game state for a level restart
      * Resets all statistics, HP, zombies, and game over flag
      */
->>>>>>> adc541299627f66881c1684c7046afb704a3ff7b
     public static void resetGameState() {
         statistics.resetStats();
         remainingHP = 5;

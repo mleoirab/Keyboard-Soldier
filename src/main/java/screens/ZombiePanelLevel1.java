@@ -109,6 +109,12 @@ public class ZombiePanelLevel1 extends JPanel implements ActionListener, TypingA
     }
 
     @Override
+    public void clearAllZombies() {
+        zombies.clear();
+        repaint();
+    }
+
+    @Override
     public void actionPerformed(ActionEvent e) {
         // Move zombies down
         for (int i = zombies.size() - 1; i >= 0; i--) {
