@@ -125,7 +125,8 @@ public class ScreenPlayerDatabase {
     public static String getUsernameByCode(String code) {
         if (code == null) return null;
         for (Player p : loadPlayers()) {
-            if (p != null && p.getParentalID() != null && p.getParentalID().equals(code)) {
+            if (p != null && p.getParentalID() != null && p.getParentalID().equals(code)
+                    && p.getRole() == Player.Role.PARENT) {
                 return p.getUsername();
             }
         }

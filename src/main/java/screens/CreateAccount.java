@@ -224,6 +224,12 @@ public class CreateAccount extends JPanel{
         enterValidationText.setVisible(false);
 
 
+        // Parental control password fields (unused but must be initialized to avoid NPE)
+        parentalControlPasswordLabel = new JLabel("Parental Control Password:");
+        parentalControlPasswordLabel.setVisible(false);
+        parentalControlPasswordText = new JPasswordField();
+        parentalControlPasswordText.setVisible(false);
+
         // Parent code display
         code = generateCode();
         codeText = new JLabel("Your Parent Code: " + code);
@@ -257,6 +263,13 @@ public class CreateAccount extends JPanel{
         invalidCodeText.setAlignmentX(Component.CENTER_ALIGNMENT);
         invalidCodeText.setMaximumSize(new Dimension(450, 20));
         invalidCodeText.setVisible(false);
+
+        emptyPasswordText = new JLabel("Password cannot be empty.");
+        emptyPasswordText.setFont(new Font("Courier New", Font.BOLD, 12));
+        emptyPasswordText.setForeground(Color.RED);
+        emptyPasswordText.setAlignmentX(Component.CENTER_ALIGNMENT);
+        emptyPasswordText.setMaximumSize(new Dimension(450, 20));
+        emptyPasswordText.setVisible(false);
 
         // Buttons
         createAccountButton = new RoundedButton(160, 120, 200);
@@ -297,6 +310,7 @@ public class CreateAccount extends JPanel{
         panel.add(Box.createVerticalStrut(10));
         panel.add(statusLabel);
         panel.add(invalidCodeText);
+        panel.add(emptyPasswordText);
         panel.add(Box.createVerticalStrut(15));
         panel.add(createAccountButton);
         panel.add(Box.createVerticalStrut(10));
@@ -356,6 +370,13 @@ public class CreateAccount extends JPanel{
         }
         emptyPasswordText.setVisible(false);
 
+        // Check if account type is selected
+        if (!studentBtn.isSelected() && !parentBtn.isSelected()) {
+            statusLabel.setText("Please select Student or Parent.");
+            statusLabel.setForeground(Color.RED);
+            return;
+        }
+
         String ID;
         Player player;
 
@@ -378,6 +399,8 @@ public class CreateAccount extends JPanel{
             
             // Check if recovery answer is empty
             if (recoveryA.isEmpty()) {
+                statusLabel.setText("Please enter an answer to the security question.");
+                statusLabel.setForeground(Color.RED);
                 invalidCodeText.setVisible(false);
                 emptyPasswordText.setVisible(false);
                 return;
