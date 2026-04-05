@@ -188,7 +188,16 @@ public class PlayerScreenFrame extends JFrame {
                     PlayerScreenFrame.this.zombiePanel.setCurrentTypedText(text);
                 }
                 
-                if (text.isEmpty()) return;
+                if (text.isEmpty()) {
+                    if (zombieSelected && selectedZombie != null) {
+                        selectedZombie.setIsFocused(false);
+                    }
+                    zombieSelected = false;
+                    selectedZombie = null;
+                    currentLetterPosition = 0;
+                    GameEngine.stopTyping();
+                    return;
+                }
                 
                 if (e.getKeyCode() == KeyEvent.VK_BACK_SPACE) {
                     // Do nothing

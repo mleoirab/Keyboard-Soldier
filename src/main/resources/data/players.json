@@ -89,12 +89,12 @@
     "role": "CHILD",
     "settings": {
       "isDarkMode": true,
-      "isOnSoundMode": true
+      "isOnSoundMode": false
     },
     "progress": {
-      "currentLevel": 1,
+      "currentLevel": 4,
       "maxLevelUnlocked": 2,
-      "coins": 20,
+      "coins": 0,
       "hasHealthPowerUp": true,
       "hasTimePowerUp": true,
       "hasClearPowerUp": true
@@ -492,5 +492,225 @@
       "playerTotalWordsTypedCorrectly": 0
     },
     "recoveryAnswer": "smith"
+  },
+  {
+    "username": "parent",
+    "password": "1234",
+    "parentalID": "3L68",
+    "role": "PARENT",
+    "settings": {
+      "isDarkMode": false,
+      "isOnSoundMode": false
+    },
+    "progress": {
+      "currentLevel": 0,
+      "maxLevelUnlocked": 0,
+      "coins": 0,
+      "hasHealthPowerUp": false,
+      "hasTimePowerUp": false,
+      "hasClearPowerUp": false
+    },
+    "statistics": {
+      "playerAverageWpm": 0.0,
+      "playerPeakWpm": 0.0,
+      "playerAccuracy": 0.0,
+      "playerTotalErrorCount": 0,
+      "playerMaxHighScore": 0,
+      "playerTotalGameplayTime": 0.0,
+      "playerTotalWordsTypedCorrectly": 0
+    },
+    "recoveryAnswer": "Smith"
+  },
+  {
+    "username": "child5",
+    "password": "newpwd",
+    "parentalID": "3L68",
+    "role": "CHILD",
+    "settings": {
+      "isDarkMode": false,
+      "isOnSoundMode": false
+    },
+    "progress": {
+      "currentLevel": 0,
+      "maxLevelUnlocked": 0,
+      "coins": 0,
+      "hasHealthPowerUp": false,
+      "hasTimePowerUp": false,
+      "hasClearPowerUp": false
+    },
+    "statistics": {
+      "playerAverageWpm": 0.0,
+      "playerPeakWpm": 0.0,
+      "playerAccuracy": 0.0,
+      "playerTotalErrorCount": 0,
+      "playerMaxHighScore": 0,
+      "playerTotalGameplayTime": 0.0,
+      "playerTotalWordsTypedCorrectly": 0
+    }
+  },
+  {
+    "username": "parent1",
+    "password": "1234",
+    "parentalID": "HU6X",
+    "role": "PARENT",
+    "settings": {
+      "isDarkMode": false,
+      "isOnSoundMode": false
+    },
+    "progress": {
+      "currentLevel": 0,
+      "maxLevelUnlocked": 0,
+      "coins": 0,
+      "hasHealthPowerUp": false,
+      "hasTimePowerUp": false,
+      "hasClearPowerUp": false
+    },
+    "statistics": {
+      "playerAverageWpm": 0.0,
+      "playerPeakWpm": 0.0,
+      "playerAccuracy": 0.0,
+      "playerTotalErrorCount": 0,
+      "playerMaxHighScore": 0,
+      "playerTotalGameplayTime": 0.0,
+      "playerTotalWordsTypedCorrectly": 0
+    },
+    "recoveryAnswer": "Smith"
+  },
+  {
+    "username": "child6",
+    "password": "newpwd",
+    "parentalID": "HU6X",
+    "role": "CHILD",
+    "settings": {
+      "isDarkMode": false,
+      "isOnSoundMode": false
+    },
+    "progress": {
+      "currentLevel": 0,
+      "maxLevelUnlocked": 0,
+      "coins": 0,
+      "hasHealthPowerUp": false,
+      "hasTimePowerUp": false,
+      "hasClearPowerUp": false
+    },
+    "statistics": {
+      "playerAverageWpm": 0.0,
+      "playerPeakWpm": 0.0,
+      "playerAccuracy": 0.0,
+      "playerTotalErrorCount": 0,
+      "playerMaxHighScore": 0,
+      "playerTotalGameplayTime": 0.0,
+      "playerTotalWordsTypedCorrectly": 0
+    }
+  },
+  {
+    "username": "parent2",
+    "password": "1234",
+    "parentalID": "AKPN",
+    "role": "PARENT",
+    "settings": {
+      "isDarkMode": false,
+      "isOnSoundMode": false
+    },
+    "progress": {
+      "currentLevel": 0,
+      "maxLevelUnlocked": 0,
+      "coins": 0,
+      "hasHealthPowerUp": false,
+      "hasTimePowerUp": false,
+      "hasClearPowerUp": false
+    },
+    "statistics": {
+      "playerAverageWpm": 0.0,
+      "playerPeakWpm": 0.0,
+      "playerAccuracy": 0.0,
+      "playerTotalErrorCount": 0,
+      "playerMaxHighScore": 0,
+      "playerTotalGameplayTime": 0.0,
+      "playerTotalWordsTypedCorrectly": 0
+    },
+    "recoveryAnswer": "Smith"
+  },
+  {
+    "username": "child7",
+    "password": "newpwd",
+    "parentalID": "AKPN",
+    "role": "CHILD",
+    "settings": {
+      "isDarkMode": false,
+      "isOnSoundMode": false
+    },
+    "progress": {
+      "currentLevel": 0,
+      "maxLevelUnlocked": 0,
+      "coins": 0,
+      "hasHealthPowerUp": false,
+      "hasTimePowerUp": false,
+      "hasClearPowerUp": false
+    },
+    "statistics": {
+      "playerAverageWpm": 0.0,
+      "playerPeakWpm": 0.0,
+      "playerAccuracy": 0.0,
+      "playerTotalErrorCount": 0,
+      "playerMaxHighScore": 0,
+      "playerTotalGameplayTime": 0.0,
+      "playerTotalWordsTypedCorrectly": 0
+    }
+  },
+  {
+    "username": "parent3",
+    "password": "1234",
+    "parentalID": "R66L",
+    "role": "PARENT",
+    "settings": {
+      "isDarkMode": false,
+      "isOnSoundMode": false
+    },
+    "progress": {
+      "currentLevel": 0,
+      "maxLevelUnlocked": 0,
+      "coins": 0,
+      "hasHealthPowerUp": false,
+      "hasTimePowerUp": false,
+      "hasClearPowerUp": false
+    },
+    "statistics": {
+      "playerAverageWpm": 0.0,
+      "playerPeakWpm": 0.0,
+      "playerAccuracy": 0.0,
+      "playerTotalErrorCount": 0,
+      "playerMaxHighScore": 0,
+      "playerTotalGameplayTime": 0.0,
+      "playerTotalWordsTypedCorrectly": 0
+    },
+    "recoveryAnswer": "Smith"
+  },
+  {
+    "username": "child8",
+    "password": "newpwd",
+    "parentalID": "R66L",
+    "role": "CHILD",
+    "settings": {
+      "isDarkMode": false,
+      "isOnSoundMode": false
+    },
+    "progress": {
+      "currentLevel": 0,
+      "maxLevelUnlocked": 0,
+      "coins": 0,
+      "hasHealthPowerUp": false,
+      "hasTimePowerUp": false,
+      "hasClearPowerUp": false
+    },
+    "statistics": {
+      "playerAverageWpm": 0.0,
+      "playerPeakWpm": 0.0,
+      "playerAccuracy": 0.0,
+      "playerTotalErrorCount": 0,
+      "playerMaxHighScore": 0,
+      "playerTotalGameplayTime": 0.0,
+      "playerTotalWordsTypedCorrectly": 0
+    }
   }
 ]
