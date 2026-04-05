@@ -145,7 +145,7 @@ public class ChoseLevelFrame1Light extends JFrame {
             public void actionPerformed(ActionEvent e) {
                 Player player = app.getActivePlayer();
                 SoundManager.playSound("clickButton.wav");
-                PlayerScreenMenuLight playerScreenMenu = new PlayerScreenMenuLight(app);
+                PlayerScreenMenu playerScreenMenu = new PlayerScreenMenu(app);
                 ChoseLevelFrame1Light.this.dispose();
             }
         });

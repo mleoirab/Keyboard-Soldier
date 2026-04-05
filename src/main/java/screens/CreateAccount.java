@@ -2,6 +2,8 @@ package screens;
 
 import javax.swing.*;
 import java.awt.*;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 import controller.ScreenManager;
 import controller.SoundManager;
 import models.Player;
@@ -405,12 +407,6 @@ public class CreateAccount extends JPanel{
         }
 
         return code;
-    }
-
-    @Override
-    public void actionPerformed(ActionEvent e) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'actionPerformed'");
     }
 
 }

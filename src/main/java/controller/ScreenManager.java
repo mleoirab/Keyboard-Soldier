@@ -107,7 +107,7 @@ public class ScreenManager extends JFrame {
      */
     public void onLogout() {
         setActivePlayer(null);
-        playerScreenMenu.setCurrentPlayer(null);
+        playerScreenMenu.setCurrentPlayer(null, true);
         SoundManager.setSoundEnabled(true);
         showScreen(MENU);
     }

@@ -5,7 +5,7 @@
     "parentalID": "LHUI",
     "role": "PARENT",
     "settings": {
-      "isDarkMode": true,
+      "isDarkMode": false,
       "isOnSoundMode": true
     },
     "progress": {
