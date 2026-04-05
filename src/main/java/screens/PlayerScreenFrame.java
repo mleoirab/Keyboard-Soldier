@@ -8,6 +8,7 @@ import java.awt.event.KeyEvent;
 import java.awt.image.BufferedImage;
 
 import controller.GameEngine;
+import controller.SoundManager;
 import models.Zombie;
 
 public class PlayerScreenFrame extends JFrame {
@@ -82,6 +83,7 @@ public class PlayerScreenFrame extends JFrame {
         topPanel.setBackground(Color.BLUE);
 
         PlayerScreenHeaderLabel header = new PlayerScreenHeaderLabel(titleLabel, gameEngine);
+        header.setZombiePanel(this.zombiePanel);
         topPanel.add(header, BorderLayout.NORTH);
 
         RoundedButton exitButton = new RoundedButton(255, 255, 255);
@@ -215,9 +217,11 @@ public class PlayerScreenFrame extends JFrame {
                     if (text.length() == selectedZombie.getWord().length()) {
                         boolean wasCorrect = text.equalsIgnoreCase(selectedZombie.getWord());
                         if (!wasCorrect) {
+                            SoundManager.playSound("wrong.wav");
                             gameEngine.setErrorCount(gameEngine.getErrorCount() + 1);
                             gameEngine.removeLife();
                         } else {
+                            SoundManager.playSound("correct.wav");
                             gameEngine.removeZombie(selectedZombie);
                             gameEngine.addScore(25 * selectedZombie.getWord().length());
                             if (PlayerScreenFrame.this.zombiePanel != null) {

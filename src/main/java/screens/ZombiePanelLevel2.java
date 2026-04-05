@@ -87,6 +87,12 @@ public class ZombiePanelLevel2 extends JPanel implements ActionListener, TypingA
     }
 
     @Override
+    public void clearAllZombies() {
+        zombies.clear();
+        repaint();
+    }
+
+    @Override
     protected void paintComponent(Graphics g) {
         super.paintComponent(g);
 

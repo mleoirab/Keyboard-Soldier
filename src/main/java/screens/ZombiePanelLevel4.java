@@ -102,7 +102,7 @@ public class ZombiePanelLevel4 extends JPanel implements ActionListener, TypingA
         int x = (int) (Math.random() * (PANEL_WIDTH - zombie1Icon.getIconWidth()));
         int y = 0; // spawn at top
 
-        String word = db.getRandomWord(1, 3, 5); // get Level 1 words for difficulty balance
+        String word = db.getRandomWord(4, 3, 10); // get word from DB
         if (word == null) word = "???"; // fallback
         Zombie2 tmpZombie = new Zombie2(x, y, word);
         zombies2.add(new Zombie2(x, y, word));
@@ -132,7 +132,12 @@ public class ZombiePanelLevel4 extends JPanel implements ActionListener, TypingA
         repaint();
     }
 
-
+    @Override
+    public void clearAllZombies() {
+        zombies1.clear();
+        zombies2.clear();
+        repaint();
+    }
 
     @Override
     protected void paintComponent(Graphics g) {

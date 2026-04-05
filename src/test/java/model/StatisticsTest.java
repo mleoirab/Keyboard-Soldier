@@ -19,7 +19,7 @@ class StatisticsTest {
 
     @Test
     void calculateCurrentWPM_computesCorrectly() {
-        // 10 chars / 5 = 2 "words", timer = 60s → 2 WPM
+        
         statistics.calculateCurrentWPM(60, "0123456789");
         assertEquals(2.0f, statistics.getCurrentWPM(), 0.01f);
     }
@@ -90,12 +90,11 @@ class StatisticsTest {
     @Test
     void calculateAccuracy_inputLongerThanCorrect_handlesSafelyAndPenalizes() {
         char[] correct = {'c', 'a', 't'};
-        char[] input   = {'c', 'a', 't', 's', '!'}; // 2 extra characters
+        char[] input   = {'c', 'a', 't', 's', '!'}; 
         
         float accuracy = statistics.calculateAccuracy(correct, input);
         
-        // Total input length = 5. Correct matches = 3. Errors = 2.
-        // (5 - 2) / 5 = 0.60 -> 60%
+  
         assertEquals(60.0f, accuracy, 0.01f);
         assertEquals(2, statistics.getErrorCount());
     }
@@ -131,7 +130,7 @@ class StatisticsTest {
 
         int easyScore = statistics.calculateScore(1.0f, 60);
 
-        // Reset & repeat with hard difficulty (Using the updated empty constructor)
+        // Reset & repeat with higher difficulty (Using the updated empty constructor)
         GameStatisticsCalculator fresh = new GameStatisticsCalculator();
         fresh.calculateCurrentWPM(60, "0123456789");
         fresh.calculateAccuracy(c, c);
@@ -143,14 +142,16 @@ class StatisticsTest {
     @Test
     void calculateScore_accumulatesIntoTotalScore() {
         char[] c = {'a','b','c','d','e'};
-        statistics.calculateCurrentWPM(60, "0123456789");
+        statistics.calculateCurrentWPM(10, "0123456789");
         statistics.calculateAccuracy(c, c);
         int round1 = statistics.calculateScore(1.0f, 60);
+        statistics.addScore(round1);
 
-        statistics.calculateCurrentWPM(60, "0123456789");
+        statistics.calculateCurrentWPM(10, "0123456789");
         statistics.calculateAccuracy(c, c);
         int round2 = statistics.calculateScore(1.0f, 60);
-
+        statistics.addScore(round2);
+        
         assertEquals(round1 + round2, statistics.getScore());
     }
 

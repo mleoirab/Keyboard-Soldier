@@ -1,5 +1,11 @@
 package controller;
 
+/**
+ * Manages the screens letting them link to one another
+ * @author Matthew Horack
+ * created with the help of this AI conversation: https://claude.ai/share/7d7e69b6-1746-42e0-8abe-be60baf1f664
+ * @version 1.0
+ */ 
 import java.awt.CardLayout;
 import javax.swing.JFrame;
 import javax.swing.JPanel;
@@ -61,10 +67,18 @@ public class ScreenManager extends JFrame {
         showScreen(MENU);
     }
 
+    /**
+     * Allows for switching screens
+     * @param screenName the name of the screen you want to switch to
+     */
     public void showScreen(String screenName) {
         cardLayout.show(screenContainer, screenName);
     }
 
+    /**
+     * Allows for switching screens for screens that need a player passed through them
+     * @param screenName the name of the screen you want to switch to
+     */
     public void showScreen(String screenName, Player player) {
         if (player != null) {
             setActivePlayer(player);
@@ -75,11 +89,18 @@ public class ScreenManager extends JFrame {
         cardLayout.show(screenContainer, screenName);
     }
 
+    /**
+     * Handles logging in the player
+     * @param player the player who is trying to log in
+     */
     public void onLoginSuccess(Player player) {
         SoundManager.setSoundEnabled(player.getSettings().isOnSoundMode());
         showScreen(PLAYER_SCREEN_MENU, player);
     }
 
+    /**
+     * Handles logging out the player
+     */
     public void onLogout() {
         setActivePlayer(null);
         playerScreenMenu.setCurrentPlayer(null);
@@ -87,10 +108,17 @@ public class ScreenManager extends JFrame {
         showScreen(MENU);
     }
 
+    /**
+     * Sets the active player of the screens to player
+     * @param player the active player
+     */
     public void setActivePlayer(Player player) {
         activePlayer = player;
     }
-
+    /**
+     * gets the active player logged in
+     * @return the active player
+     */
     public Player getActivePlayer() {
         return activePlayer;
     }
