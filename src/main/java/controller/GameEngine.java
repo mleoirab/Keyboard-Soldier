@@ -350,17 +350,14 @@ public class GameEngine {
         errorCount = 0;
         totalTyped = 0;
         totalTimeTyping = 0;
-<<<<<<< HEAD
         // Clear active zombies from previous level
         activeZombies = new Zombie[0];
         // Reset time remaining based on current level
         if (currentLevel >= 0 && currentLevel < levelList.length) {
             timeRemaining = levelList[currentLevel].getLevelTime();
         }
-=======
         isGameOver = false;
         hasStartedTyping = false; // ← reset so timer waits for first keystroke again
->>>>>>> afd6b6e6f7ac0c7c2fca32ab8433724cf55e3772
     }
 
     /** Sets the active player
@@ -388,7 +385,6 @@ public class GameEngine {
      * Used when a zombie falls to the shore without being typed
      * @param word the word of the zombie to remove
      */
-<<<<<<< HEAD
     public void removeZombieByWord(String word) {
         if (word == null) return;
         for (int i = 0; i < activeZombies.length; i++) {
@@ -408,9 +404,6 @@ public class GameEngine {
     public static void setCurrentLevel(int levelNumber) {
         currentLevel = levelNumber;
     }
-=======
-    public void setCurrentLevel(int levelNumber) { this.currentLevel = levelNumber; }
->>>>>>> afd6b6e6f7ac0c7c2fca32ab8433724cf55e3772
 
     /** Sets the error count
      * @param errorCount the new error count 
