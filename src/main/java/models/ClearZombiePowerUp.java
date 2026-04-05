@@ -11,7 +11,6 @@ import controller.SoundManager;
 public class ClearZombiePowerUp implements PowerUp{
     private String name;
     private int pointsCost;
-    private int powerUpID;
     private GameEngine gameEngine;
 
     /** Initializes a new ClearZombiePowerUp instance

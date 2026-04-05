@@ -88,7 +88,7 @@
     "parentalID": "LRUW",
     "role": "CHILD",
     "settings": {
-      "isDarkMode": false,
+      "isDarkMode": true,
       "isOnSoundMode": true
     },
     "progress": {

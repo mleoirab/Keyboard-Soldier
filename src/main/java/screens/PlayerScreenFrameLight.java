@@ -10,6 +10,10 @@ import java.awt.image.BufferedImage;
 import controller.GameEngine;
 import models.Zombie;
 
+/* A class representing the main game frame for the player screen. 
+ * @author Miracle
+ * @version 1.0
+ */
 public class PlayerScreenFrameLight extends JFrame {
     private JPanel topPanel; // Panel for the header and title
     private JPanel warZone;
@@ -36,7 +40,7 @@ public class PlayerScreenFrameLight extends JFrame {
         this.getContentPane().setBackground(new Color(204, 229, 255)); 
         this.setLayout(new BorderLayout()); 
 
-        // Merged: Logic to add title and header with the Exit button
+        // Logic to add title and header with the Exit button
         this.addToTopPanel(titleLabel);
         this.add(topPanel, BorderLayout.NORTH);
 

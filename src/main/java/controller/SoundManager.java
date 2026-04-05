@@ -12,10 +12,15 @@ import javax.sound.sampled.Clip;
 import java.net.URL;
 
 public class SoundManager {
-
+    /** Whether sound is enabled */
     private static boolean soundEnabled = true;
+    /** The looping sound clip */
     private static Clip loopingClip = null;
 
+    /**
+     * Plays a looping sound
+     * @param fileName the name of the sound file to play
+     */
     public static void playLoopingSound(String fileName) {
         stopLoopingSound();
         if (!soundEnabled) return;
@@ -43,7 +48,10 @@ public class SoundManager {
         }
         loopingClip = null;
     }
-
+    /**
+     * Plays the specified sound effect once
+     * @param fileName the name of the sound file to play
+     */
     public static void playSound(String fileName) {
         if (!soundEnabled) {
             return;
@@ -65,10 +73,17 @@ public class SoundManager {
         }
     }
 
+    /**
+     * Sets whether sound is enabled
+     * @param enabled true if sound should be enabled, false otherwise
+     */
     public static void setSoundEnabled(boolean enabled) {
         soundEnabled = enabled;
     }
-
+    /**
+     * Checks if sound is enabled
+     * @return true if sound is enabled, false otherwise
+     */
     public static boolean isSoundEnabled() {
         return soundEnabled;
     }

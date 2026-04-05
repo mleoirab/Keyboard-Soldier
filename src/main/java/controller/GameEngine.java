@@ -157,7 +157,6 @@ public class GameEngine {
     }
 
     public void spawnZombie(String word) {
-        System.out.println(word);
         Zombie newZombie = new Zombie(word);
         Zombie[] tmpArray = new Zombie[activeZombies.length + 1];
         for (int i = 0; i < activeZombies.length; i++) {

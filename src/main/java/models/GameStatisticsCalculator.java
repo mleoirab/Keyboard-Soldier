@@ -1,8 +1,13 @@
 package models;
 
+/**
+ * A class for calculating game statistics such as WPM and accuracy.
+ * @author Cheung Yu Fan
+ * @version 1.0
+ */
 public class GameStatisticsCalculator {
 
-    
+    /* Private fields for storing game statistics */
     private float currentWPM;
     private float currentAccuracy;
     private int errorCount;
@@ -11,7 +16,7 @@ public class GameStatisticsCalculator {
     private int lastCharCount = 0;
     private float lastCharTime = 0f;
 
-
+    /* Constructor that initializes the game statistics */
     public GameStatisticsCalculator() {
         resetStats();
     }
