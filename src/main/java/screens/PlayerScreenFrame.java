@@ -232,8 +232,9 @@ public class PlayerScreenFrame extends JFrame {
                             PlayerScreenFrame.this.zombiePanel.setCurrentTypedText("");
                         }
                         GameEngine.stopTyping();
+                    } else {
+                        currentLetterPosition += 1;
                     }
-                    currentLetterPosition += 1;
                 } else {
                     boolean foundWord = false;
                     for (Zombie zombie : gameEngine.getActiveZombies()) {
