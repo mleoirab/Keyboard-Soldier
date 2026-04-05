@@ -215,4 +215,20 @@ public class Login extends JPanel {
         }
     }
 
+    public void updateBackground(Color bg) {
+    this.setBackground(bg);
+    updateAllBackgrounds(this, bg);
+}
+
+private void updateAllBackgrounds(Component comp, Color bg) {
+    if (comp instanceof JPanel) {
+        comp.setBackground(bg);
+    }
+    if (comp instanceof Container) {
+        for (Component child : ((Container) comp).getComponents()) {
+            updateAllBackgrounds(child, bg);
+        }
+    }
+}
+
 }

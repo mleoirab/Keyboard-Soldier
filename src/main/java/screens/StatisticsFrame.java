@@ -24,7 +24,7 @@ public class StatisticsFrame extends JFrame {
     //stats
 
 
-    public StatisticsFrame(ScreenManager app, Player currentPlayer) {
+    public StatisticsFrame(ScreenManager app, Player currentPlayer, boolean isDarkMode) {
         this.app = app;
         this.gameEngine = gameEngine;
         this.currentPlayer = currentPlayer;
@@ -36,7 +36,11 @@ public class StatisticsFrame extends JFrame {
         this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         this.setResizable(true);
         this.setSize(1000, 800);
-        this.getContentPane().setBackground(Color.BLUE);
+        if (isDarkMode) {
+            this.getContentPane().setBackground(Color.BLUE); // Dark mode background
+        } else {
+            this.getContentPane().setBackground(new Color(204, 229, 255)); // Light mode background
+        }   
         this.setLayout(new BorderLayout());
 
         topPanel = getTopPanel();

@@ -88,7 +88,10 @@ public class TutorialScreen1 extends JFrame {
         //Button 1 Tutorial instructions
         RoundedButton button1 = new RoundedButton(0, 250, 250);
         button1.setPreferredSize(new Dimension(700, 550));
-        button1.setText("<html><center>INSTRUCTIONS<br>These are the instructions ...</center></html>");
+        button1.setText("<html><center>HOW TO PLAY<br></center>1. Zombies will fall from the top of the screen.​<br>" + //
+                        "2. Type the words exactly as they appear.​<br>" + //
+                        "3. The zombie will be killed if you type the word correctly​<br>" + //
+                        "4. Try to survive and clear the level!​</center></html>");
         button1.setFont(new Font("Courier New", Font.BOLD, 20));
         upPanel.add(button1);
 
@@ -123,11 +126,12 @@ public class TutorialScreen1 extends JFrame {
             @Override
             public void actionPerformed(ActionEvent e) {
                 SoundManager.playSound("clickButton.wav");
-                new TutorialScreen2(app);
+                new Menu(app);
                 SoundManager.stopLoopingSound();
                 TutorialScreen1.this.dispose();
             }
         });
+        button3.setEnabled(true);
         buttonContainer.add(button2);
         buttonContainer.add(button3);
         centrePanel.add(buttonContainer);

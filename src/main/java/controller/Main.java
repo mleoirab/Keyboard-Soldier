@@ -27,7 +27,7 @@ public class Main {
         //SwingUtilities.invokeLater(() -> new ScreenManager());
         //JLabel label = new JLabel("Keyboard Warrior");
         //SwingUtilities.invokeLater(() -> new PlayerScreenLevel2Frame());
-        SwingUtilities.invokeLater(() -> new PlayerScreenLevel1Frame());
+        //SwingUtilities.invokeLater(() -> new PlayerScreenLevel1Frame());
         //SwingUtilities.invokeLater(() -> new PlayerScreenLevel3Frame());
         //SwingUtilities.invokeLater(() -> new PlayerScreenLevel4Frame());
         //SwingUtilities.invokeLater(() -> new PlayerScreenLevel5Frame());

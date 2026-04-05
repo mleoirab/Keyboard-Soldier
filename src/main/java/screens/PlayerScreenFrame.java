@@ -8,6 +8,7 @@ import java.awt.event.KeyEvent;
 import java.awt.image.BufferedImage;
 
 import controller.GameEngine;
+import controller.ScreenManager;
 import models.Zombie;
 
 public class PlayerScreenFrame extends JFrame {
@@ -83,7 +84,7 @@ public class PlayerScreenFrame extends JFrame {
         exitButton.setText("EXIT");
         exitButton.addActionListener(e -> {
             gameEngine.stopGame();
-            dispose();
+            PlayerScreenFrame.this.dispose();
         });
 
         JPanel rightPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT));
