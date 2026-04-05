@@ -28,6 +28,8 @@ public class GameEngine {
     private static float totalTimeTyping;
     private static boolean hasStartedTyping; // ← tracks first keystroke
 
+    /** Initializes a new GameEngine
+     */
     static {
         activePlayer = null;
         currentLevel = 0;
@@ -152,6 +154,7 @@ public class GameEngine {
     }
 
     public void spawnZombie(String word) {
+        System.out.println(word);
         Zombie newZombie = new Zombie(word);
         Zombie[] tmpArray = new Zombie[activeZombies.length + 1];
         for (int i = 0; i < activeZombies.length; i++) {
@@ -161,13 +164,16 @@ public class GameEngine {
         activeZombies = tmpArray;
     }
 
+    /** Applies the given powerup
+     *  @param powerUp the powerup to be applied
+     */
     public void applyPowerUp(PowerUp powerUp) {
         powerUp.activate();
     }
 
-    public void gameOver() {
+    //public void gameOver() {
         //todo: Ping SceneManager to go to a GameOver scene
-    }
+    //}
     
     /** Calls the statistics subclass to calculate the current WPM
      * @param timerValue the current value of the timer in seconds
@@ -234,19 +240,10 @@ public class GameEngine {
         return false;
     }
 
+    /** Gets the active player
+     * @return the active player
+     */
     public Player getActivePlayer() { return activePlayer; }
-    
-    //public Level getCurrentLevel() { return levelList[currentLevel]; }
-    //public int getErrorCount() { return errorCount; }
-    //public Level[] getLevelList() { return levelList; }
-    //public static GameStatisticsCalculator getStatistics() { return statistics; }
-    //public int getHp() { return remainingHP; }
-    //public boolean isGameOver() { return isGameOver; }
-    //public int getTimeRemaining() { return timeRemaining; }
-    //public Zombie[] getActiveZombies() { return activeZombies; }
-    //public int getLevelStartTime() { return levelStartTime; }
-    //public int getTotalTyped() { return totalTyped; }
-    //public int getScore() { return statistics.getScore(); }
 
     /** Gets the current level
      * @return the the current level
@@ -338,9 +335,19 @@ public class GameEngine {
         hasStartedTyping = false; // ← reset so timer waits for first keystroke again
     }
 
+    /** Sets the active player
+     * @param activePlayer the new active player
+     */
     public void setActivePlayer(Player activePlayer) { this.activePlayer = activePlayer; }
+
+    /** Sets the current health
+     * @param health the new current health
+     */
     public void setHp(int health) { remainingHP = health; }
 
+    /** Removes a life when a zombie reaches the shore
+     * Decrements remaining HP and triggers game over if HP reaches 0
+     */
     public void removeLife() {
         remainingHP--;
         if (remainingHP <= 0) {
@@ -349,11 +356,29 @@ public class GameEngine {
         }
     }
 
+    /** Sets the current level
+     * @param levelNumber the new current level
+     */
     public void setCurrentLevel(int levelNumber) { this.currentLevel = levelNumber; }
+
+    /** Sets the error count
+     * @param errorCount the new error count 
+     */
     public void setErrorCount(int errorCount) { this.errorCount = errorCount; }
+
+    /** Sets the level list
+     * @param levelList sets the new level list
+     */
     public void setLevelList(Level[] levelList) { this.levelList = levelList; }
+
+    /** Sets the total typed
+     * @param levelList sets the new total typed
+     */
     public void setTotalTyped(int newTotalTyped) { this.totalTyped = newTotalTyped; }
 
+    /** Sets the level starting time 
+     * @param newStartTime the new level starting time
+     */
     public static void setLevelStartTime(int newStartTime) {
         levelStartTime = newStartTime;
         timeRemaining = newStartTime;
