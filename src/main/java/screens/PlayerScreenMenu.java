@@ -8,6 +8,7 @@ import controller.SoundManager;
 import models.Player;
 import models.ScreenPlayerDatabase;
 import controller.GameEngine;
+import controller.SoundManager;
 
 /** The main menu screen that the player sees after logging in. From here they can select a level to play, view their stats, or go to the shop. 
  * @author Fatima Bala
@@ -30,6 +31,7 @@ public class PlayerScreenMenu extends JPanel  {
     private JToggleButton soundToggle;
     /** Toggle button for dark mode settings. */
     private JToggleButton darkModeToggle;
+    public boolean isDarkMode = true;
 
     private GameEngine gameEngine;
 
@@ -47,13 +49,15 @@ public class PlayerScreenMenu extends JPanel  {
      * Sets the current player and updates the toggle button states to reflect the player's settings.
      * @param currentPlayer The player whose settings will be reflected in the UI.
      */
-    public void setCurrentPlayer(Player currentPlayer) {
+    public void setCurrentPlayer(Player currentPlayer, boolean isDarkMode) {
         this.currentPlayer = app.getActivePlayer();
+        this.isDarkMode = isDarkMode;
         syncToggleState();
     }
 
     /** Sets up the UI components for the player screen menu. */
     public void setUI() {
+        SoundManager.stopLoopingSound();
         this.setLayout(new BorderLayout());
         this.setBackground(Color.BLUE);
 
@@ -116,7 +120,11 @@ public class PlayerScreenMenu extends JPanel  {
         selectLevelButton.setFont(new Font("Courier New", Font.BOLD, 20));
         selectLevelButton.addActionListener(e -> {
             SoundManager.playSound("clickButton.wav");
-            ChoseLevelFrame1 gameFrame = new ChoseLevelFrame1(app, currentPlayer);
+            if (isDarkMode) {
+                new ChoseLevelFrame1(app, currentPlayer);
+            } else {
+                new ChoseLevelFrame1Light(app, currentPlayer);
+            }
         });
 
         statsButton = new RoundedButton(160, 120, 200);
@@ -125,7 +133,7 @@ public class PlayerScreenMenu extends JPanel  {
         statsButton.setFont(new Font("Courier New", Font.BOLD, 20));
         statsButton.addActionListener(e -> {
                     SoundManager.playSound("clickButton.wav");
-                    StatisticsFrame statsFrame = new StatisticsFrame(app, this.currentPlayer);
+                    StatisticsFrame statsFrame = new StatisticsFrame(app, this.currentPlayer, isDarkMode);
                 });
 
 
@@ -199,10 +207,22 @@ public class PlayerScreenMenu extends JPanel  {
             }
 
             currentPlayer.getSettings().setDarkMode(isOn);
-
+            
             ScreenPlayerDatabase.updatePlayer(currentPlayer);
 
             darkModeToggle.setText(isOn ? "DARK MODE: ON" : "DARK MODE: OFF");
+            isDarkMode = isOn;
+            app.isDarkMode = isOn;
+            
+            this.setBackground(isOn ? Color.BLUE : new Color(204, 229, 255)); 
+            updateAllBackgrounds(this, getBackground());
+            // Recreate screens that depend on dark mode
+            if (app.shop != null) {
+                 app.screenContainer.remove(app.shop);
+                app.shop = new Shop(app, isOn);
+                app.screenContainer.add(app.shop, ScreenManager.SHOP);
+    }
+            
         });
         panel.add(soundToggle);
         panel.add(darkModeToggle);
@@ -210,5 +230,19 @@ public class PlayerScreenMenu extends JPanel  {
         syncToggleState();
 
         return panel;
+    }
+
+    private void updateAllBackgrounds(Component comp, Color bg) {
+    comp.setBackground(bg);
+    if (comp instanceof Container) {
+        for (Component child : ((Container) comp).getComponents()) {
+            updateAllBackgrounds(child, bg);
+        }
+    }
+}
+
+
+    public static void main(String[] args) {
+        ScreenManager app = new ScreenManager();
     }
 }

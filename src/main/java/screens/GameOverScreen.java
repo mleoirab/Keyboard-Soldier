@@ -10,7 +10,7 @@ import models.ScreenPlayerDatabase;
 /**
  * GameOverScreen displays the end-of-level screen with stats and navigation options.
  * Shows either "GAME OVER" or "LEVEL COMPLETED" depending on how the level ended.
- * @author
+ * @author Fatima Bala
  * @version 1.0
  */
 public class GameOverScreen extends JPanel {
@@ -33,9 +33,16 @@ public class GameOverScreen extends JPanel {
      * @param activePlayer The player whose stats we're displaying
      * @param currentLevel The level that just ended
      * @param levelCompleted Whether the level was completed or failed
+     * @throws IllegalArgumentException if gameEngine or activePlayer is null
+     * Modified from debugging code with ChatGPT
      */
-    public GameOverScreen(GameEngine gameEngine, Player activePlayer,
-                          int currentLevel, boolean levelCompleted) {
+    public GameOverScreen(GameEngine gameEngine, Player activePlayer, int currentLevel, boolean levelCompleted) {
+        if (gameEngine == null) {
+            throw new IllegalArgumentException("gameEngine cannot be null");
+        }
+        if (activePlayer == null) {
+            throw new IllegalArgumentException("activePlayer cannot be null");
+        }
         this.gameEngine     = gameEngine;
         this.activePlayer   = activePlayer;
         this.currentLevel   = currentLevel;
@@ -63,9 +70,7 @@ public class GameOverScreen extends JPanel {
         scoreLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
 
         // 3. Zombie image
-        JLabel imageLabel = new JLabel(PlayerScreenIconLoader.loadScaled(
-            100, 100,
-            "zombie1.png"
+        JLabel imageLabel = new JLabel(PlayerScreenIconLoader.loadScaled(100, 100,"zombie1.png"
         ));
         imageLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
 
@@ -122,7 +127,7 @@ public class GameOverScreen extends JPanel {
         panel.add(makeStatLabel(String.format("WPM:            %.1f", currentWPM)));
         panel.add(makeStatLabel(String.format("ACCURACY:       %.1f%%", accuracy)));
         panel.add(makeStatLabel(String.format("ERRORS:         %d", errorCount)));
-        panel.add(makeStatLabel(String.format("TIME REMAINING: %d s", Math.max(0, timeRemaining))));
+        panel.add(makeStatLabel(String.format("TIME REMAINING: %d s", Math.max(0, timeRemaining)))); //suggested by chatGPT to avoid negative time display
         panel.add(makeStatLabel(String.format("LEVEL:          %d / 5", currentLevel)));
 
         return panel;
@@ -153,20 +158,20 @@ public class GameOverScreen extends JPanel {
         // Back button
         RoundedButton backButton = new RoundedButton(160, 120, 200);
         backButton.setText("BACK");
-        backButton.setPreferredSize(new Dimension(120, 50));
+        backButton.setPreferredSize(new Dimension(140, 50));
         backButton.setFont(new Font("Courier New", Font.BOLD, 16));
         backButton.setFocusPainted(false);
         backButton.addActionListener(e -> {
+            GameEngine.resetGameState();
             GameEngine.stopGame();
-            ScreenManager app = new ScreenManager();
-            app.showScreen(ScreenManager.MENU);
+            // Use existing ScreenManager instead of creating new instance
             SwingUtilities.getWindowAncestor(this).dispose();
         });
 
         // Restart button
         RoundedButton restartButton = new RoundedButton(160, 120, 200);
         restartButton.setText("RESTART");
-        restartButton.setPreferredSize(new Dimension(120, 50));
+        restartButton.setPreferredSize(new Dimension(140, 50));
         restartButton.setFont(new Font("Courier New", Font.BOLD, 16));
         restartButton.setFocusPainted(false);
         restartButton.addActionListener(e -> restartCurrentLevel());
@@ -174,7 +179,7 @@ public class GameOverScreen extends JPanel {
         // Save button
         RoundedButton saveButton = new RoundedButton(160, 120, 200);
         saveButton.setText("SAVE");
-        saveButton.setPreferredSize(new Dimension(120, 50));
+        saveButton.setPreferredSize(new Dimension(140, 50));
         saveButton.setFont(new Font("Courier New", Font.BOLD, 16));
         saveButton.setFocusPainted(false);
         saveButton.addActionListener(e -> saveProgress());
@@ -182,11 +187,11 @@ public class GameOverScreen extends JPanel {
         panel.add(backButton);
         panel.add(restartButton);
 
-        // Next button — only shown if level completed and not last level
+        // Only shown if level completed and not last level
         if (levelCompleted && currentLevel < 5) {
             RoundedButton nextButton = new RoundedButton(160, 120, 200);
             nextButton.setText("NEXT");
-            nextButton.setPreferredSize(new Dimension(120, 50));
+            nextButton.setPreferredSize(new Dimension(140, 50));
             nextButton.setFont(new Font("Courier New", Font.BOLD, 16));
             nextButton.setFocusPainted(false);
             nextButton.addActionListener(e -> advanceToNextLevel());
@@ -200,27 +205,52 @@ public class GameOverScreen extends JPanel {
 
     /**
      * Saves the player's progress and shows a confirmation message
+     * <p> Saves: current level, max level unlocked, high score, and typing statistics <p>
      */
     private void saveProgress() {
         if (activePlayer == null) {
             return;
         }
 
+        // Save progress
         activePlayer.getProgress().setCurrentLevel(currentLevel);
-
         if (levelCompleted && currentLevel < 5) {
             activePlayer.getProgress().setMaxLevelUnlocked(currentLevel + 1);
         }
 
+        // Save high score
         activePlayer.getStatistics().setPlayerMaxHighScore(
             Math.max(activePlayer.getStatistics().getPlayerMaxHighScore(), finalScore)
         );
 
+        // Save typing statistics from this session
+        float currentWPM = GameEngine.calculateCurrentWPM();
+        float currentAccuracy = GameEngine.getStatistics().getCurrentAccuracy();
+        int currentErrorCount = GameEngine.getStatistics().getErrorCount();
+        
+        // Update peak WPM if applicable
+        float peakWPM = activePlayer.getStatistics().getPlayerPeakWpm();
+        if (currentWPM > peakWPM) {
+            activePlayer.getStatistics().setPlayerPeakWpm(currentWPM);
+        }
+        
+        // Update accuracy
+        activePlayer.getStatistics().setPlayerAccuracy(currentAccuracy);
+
+        // Update total error count
+        activePlayer.getStatistics().setPlayerTotalErrorCount(
+            activePlayer.getStatistics().getPlayerTotalErrorCount() + currentErrorCount
+        );
+
+        // Persist to database
         ScreenPlayerDatabase.updatePlayer(activePlayer);
 
-        confirmationLabel.setText("✓ Progress saved successfully!");
+        // Show confirmation with details
+        String message = String.format("✓ Progress saved! WPM: %.1f | Accuracy: %.1f%% | Errors: %d", currentWPM, currentAccuracy, currentErrorCount);
+        confirmationLabel.setText(message);
 
-        Timer timer = new Timer(3000, e -> confirmationLabel.setText(" "));
+        // Auto-hide message after 4 seconds
+        Timer timer = new Timer(4000, e -> confirmationLabel.setText(" "));
         timer.setRepeats(false);
         timer.start();
     }
@@ -229,14 +259,18 @@ public class GameOverScreen extends JPanel {
      * Restarts the current level
      */
     private void restartCurrentLevel() {
+        // Reset game state BEFORE starting new level
+        GameEngine.resetGameState();
         GameEngine.stopGame();
         switch (currentLevel) {
-            case 1: new PlayerScreenLevel1Frame(); break;
-            case 2: new PlayerScreenLevel2Frame(); break;
-            case 3: new PlayerScreenLevel3Frame(); break;
-            case 4: new PlayerScreenLevel4Frame(); break;
-            case 5: new PlayerScreenLevel5Frame(); break;
+            case 1: new PlayerScreenLevel1Frame(activePlayer); break;
+            case 2: new PlayerScreenLevel2Frame(activePlayer); break;
+            case 3: new PlayerScreenLevel3Frame(activePlayer); break;
+            case 4: new PlayerScreenLevel4Frame(activePlayer); break;
+            case 5: new PlayerScreenLevel5Frame(activePlayer); break;
         }
+        // Start the game timer for the restarted level
+        GameEngine.startGame();
         SwingUtilities.getWindowAncestor(this).dispose();
     }
 
@@ -248,13 +282,24 @@ public class GameOverScreen extends JPanel {
             return;
         }
 
-        GameEngine.stopGame();
-        switch (currentLevel + 1) {
-            case 2: new PlayerScreenLevel2Frame(); break;
-            case 3: new PlayerScreenLevel3Frame(); break;
-            case 4: new PlayerScreenLevel4Frame(); break;
-            case 5: new PlayerScreenLevel5Frame(); break;
-        }
-        SwingUtilities.getWindowAncestor(this).dispose();
+        // Save progress before advancing to next level
+        saveProgress();
+        
+        // Brief pause to show save confirmation before loading next level
+        Timer delayTimer = new Timer(500, e -> {
+            // Set the next level (currentLevel is 1-based, GameEngine expects 0-based index)
+            GameEngine.setCurrentLevel(currentLevel);  // Sets to index for level currentLevel+1
+            GameEngine.resetGameState();
+            GameEngine.stopGame();
+            switch (currentLevel + 1) {
+                case 2: new PlayerScreenLevel2Frame(activePlayer); break;
+                case 3: new PlayerScreenLevel3Frame(activePlayer); break;
+                case 4: new PlayerScreenLevel4Frame(activePlayer); break;
+                case 5: new PlayerScreenLevel5Frame(activePlayer); break;
+            }
+            SwingUtilities.getWindowAncestor(this).dispose();
+        });
+        delayTimer.setRepeats(false);
+        delayTimer.start();
     }
 }

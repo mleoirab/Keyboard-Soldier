@@ -88,7 +88,10 @@ public class TutorialScreen2 extends JFrame {
         //Button 1 Tutorial instructions
         RoundedButton button1 = new RoundedButton(0, 250, 250);
         button1.setPreferredSize(new Dimension(700, 550));
-        button1.setText("<html><center>INSTRUCTIONS<br>These are the instructions ...</center></html>");
+        button1.setText("<html><center>POWER UPS<br> The power ups do these in their order from left to right: <br>" +
+                        "The first power up helps you to kill the zombies​<br>" + //+ // + //
+                        "The next power up helps you reduce the remaining time​<br>" + // + // + //
+                        "The last power up helps you restore some health</center></html>");
         button1.setFont(new Font("Courier New", Font.BOLD, 20));
         upPanel.add(button1);
 
@@ -101,7 +104,7 @@ public class TutorialScreen2 extends JFrame {
             @Override
             public void actionPerformed(ActionEvent e) {
                 SoundManager.playSound("clickButton.wav");
-                new TutorialScreen2(app);
+                new TutorialScreen3(app);
                 SoundManager.stopLoopingSound();
                 TutorialScreen2.this.dispose();
             }

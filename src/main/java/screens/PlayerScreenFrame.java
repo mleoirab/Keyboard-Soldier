@@ -8,6 +8,7 @@ import java.awt.event.KeyEvent;
 import java.awt.image.BufferedImage;
 
 import controller.GameEngine;
+import controller.SoundManager;
 import models.Zombie;
 
 public class PlayerScreenFrame extends JFrame {
@@ -27,7 +28,6 @@ public class PlayerScreenFrame extends JFrame {
             this.zombiePanel = (TypingAwareZombiePanel) zombiePanel;
         }
 
-        gameEngine.setCurrentLevel(levelNumber);
         GameEngine.startGame(); 
     
         ImageIcon logo = new ImageIcon("/sprites/zombie1.png");
@@ -56,15 +56,22 @@ public class PlayerScreenFrame extends JFrame {
 
         Timer gameOverCheckTimer = new Timer(500, e -> {
             if (gameEngine.isGameOver()) {
-                this.dispose();
-                JFrame gameOverFrame = new JFrame("Game Over");
-                GameOverScreen gameOverScreen = new GameOverScreen(gameEngine, gameEngine.getActivePlayer(), levelNumber, false);
-                gameOverFrame.add(gameOverScreen);
-                gameOverFrame.setSize(1000, 700);
-                gameOverFrame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-                gameOverFrame.setLocationRelativeTo(null);
-                gameOverFrame.setVisible(true);
+                // Stop timer to prevent multiple dispose calls
                 ((Timer) e.getSource()).stop();
+                
+                // Only dispose if frame is still showing
+                if (PlayerScreenFrame.this.isVisible()) {
+                    PlayerScreenFrame.this.dispose();
+                    JFrame gameOverFrame = new JFrame("Game Over");
+                    // Determine if level was completed by checking if all zombies are cleared
+                    boolean levelCompleted = gameEngine.isLevelCompleted();
+                    GameOverScreen gameOverScreen = new GameOverScreen(gameEngine, gameEngine.getActivePlayer(), levelNumber, levelCompleted);
+                    gameOverFrame.add(gameOverScreen);
+                    gameOverFrame.setSize(1000, 700);
+                    gameOverFrame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+                    gameOverFrame.setLocationRelativeTo(null);
+                    gameOverFrame.setVisible(true);
+                }
             }
         });
         gameOverCheckTimer.start();
@@ -76,6 +83,7 @@ public class PlayerScreenFrame extends JFrame {
         topPanel.setBackground(Color.BLUE);
 
         PlayerScreenHeaderLabel header = new PlayerScreenHeaderLabel(titleLabel, gameEngine);
+        header.setZombiePanel(this.zombiePanel);
         topPanel.add(header, BorderLayout.NORTH);
 
         RoundedButton exitButton = new RoundedButton(255, 255, 255);
@@ -83,7 +91,7 @@ public class PlayerScreenFrame extends JFrame {
         exitButton.setText("EXIT");
         exitButton.addActionListener(e -> {
             gameEngine.stopGame();
-            dispose();
+            PlayerScreenFrame.this.dispose();
         });
 
         JPanel rightPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT));
@@ -181,6 +189,25 @@ public class PlayerScreenFrame extends JFrame {
                 if (e.getKeyCode() == KeyEvent.VK_BACK_SPACE) {
                     // Do nothing
                 } else if (zombieSelected) {
+                    // Check if selected zombie is still in active zombies (it may have fallen)
+                    boolean zombieStillActive = false;
+                    for (Zombie z : gameEngine.getActiveZombies()) {
+                        if (z.equals(selectedZombie)) {
+                            zombieStillActive = true;
+                            break;
+                        }
+                    }
+                    
+                    if (!zombieStillActive) {
+                        // Zombie fell, reset state and treat as error
+                        zombieSelected = false;
+                        selectedZombie = null;
+                        currentLetterPosition = 0;
+                        inputField.setText("");
+                        GameEngine.stopTyping();
+                        return;
+                    }
+                    
                     if (currentLetterPosition < text.length() && currentLetterPosition < selectedZombie.getWord().length()) {
                         if (text.toCharArray()[currentLetterPosition] != selectedZombie.getWord().toCharArray()[currentLetterPosition]) { 
                             gameEngine.setErrorCount(gameEngine.getErrorCount() + 1);
@@ -188,12 +215,13 @@ public class PlayerScreenFrame extends JFrame {
                         gameEngine.setTotalTyped(gameEngine.getTotalTyped() + 1);
                     }
                     if (text.length() == selectedZombie.getWord().length()) {
-                        boolean wasCorrect = text.equals(selectedZombie.getWord());
+                        boolean wasCorrect = text.equalsIgnoreCase(selectedZombie.getWord());
                         if (!wasCorrect) {
+                            SoundManager.playSound("wrong.wav");
                             gameEngine.setErrorCount(gameEngine.getErrorCount() + 1);
-                            gameEngine.setHp(gameEngine.getHp() - 1);
-                            if (gameEngine.getHp() <= 0) gameEngine.gameOver();
+                            gameEngine.removeLife();
                         } else {
+                            SoundManager.playSound("correct.wav");
                             gameEngine.removeZombie(selectedZombie);
                             gameEngine.addScore(25 * selectedZombie.getWord().length());
                             if (PlayerScreenFrame.this.zombiePanel != null) {
@@ -204,13 +232,17 @@ public class PlayerScreenFrame extends JFrame {
                         selectedZombie = null;
                         currentLetterPosition = 0;
                         inputField.setText("");
+                        if (PlayerScreenFrame.this.zombiePanel != null) {
+                            PlayerScreenFrame.this.zombiePanel.setCurrentTypedText("");
+                        }
                         GameEngine.stopTyping();
+                    } else {
+                        currentLetterPosition += 1;
                     }
-                    currentLetterPosition += 1;
                 } else {
                     boolean foundWord = false;
                     for (Zombie zombie : gameEngine.getActiveZombies()) {
-                        if (text.length() > 0 && zombie.getWord().length() > 0 && text.charAt(0) == zombie.getWord().charAt(0)) {
+                        if (text.length() > 0 && zombie.getWord().length() > 0 && Character.toLowerCase(text.charAt(0)) == Character.toLowerCase(zombie.getWord().charAt(0))) {
                             zombie.setIsFocused(true);
                             zombieSelected = true;
                             foundWord = true;

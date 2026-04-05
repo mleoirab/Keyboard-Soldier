@@ -5,6 +5,7 @@ import java.awt.event.*;
 import java.awt.*;
 import controller.ScreenManager;
 import controller.SoundManager;
+import java.awt.Container;
 
 
 /**
@@ -37,8 +38,8 @@ public class Menu extends JPanel {
     private void setupUI() {
         
         this.setLayout(new BorderLayout());
-        this.setBackground(Color.BLUE); 
-
+        this.setBackground(Color.BLUE);
+        
         //Set up title and credits
         this.add(getTopPanel(), BorderLayout.NORTH);
 
@@ -117,7 +118,8 @@ public class Menu extends JPanel {
         tutorialButton.setFont(new Font("Courier New", Font.BOLD, 18));
         tutorialButton.addActionListener(e -> {
             SoundManager.playSound("clickButton.wav");
-            app.showScreen(ScreenManager.TUTORIAL);
+            new TutorialScreen1(app);
+            
         });
 
         parentalControlsButton = new RoundedButton(160, 120, 200);
@@ -186,6 +188,10 @@ public class Menu extends JPanel {
         centerPanel.add(buttonContainer,BorderLayout.CENTER);
 
         return centerPanel;
+        }
+
+               public static void main(String[] args) {
+            new Menu(new ScreenManager());
         }
 
 }
