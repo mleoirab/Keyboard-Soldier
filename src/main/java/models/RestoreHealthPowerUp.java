@@ -2,6 +2,7 @@ package models;
 
 import interfaces.PowerUp;
 import controller.GameEngine;
+import controller.SoundManager;
 /**
  * Powerup implementation that restores a given amount of health to the player.
  * @author Declan Hallam
@@ -30,6 +31,7 @@ public class RestoreHealthPowerUp implements PowerUp{
      * In this case, restores health
      */
     public void activate(){
+        SoundManager.playSound("life.wav");
         gameEngine.setHp(gameEngine.getHp() + replenishAmount);
     }
 

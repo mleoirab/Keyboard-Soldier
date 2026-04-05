@@ -2,6 +2,7 @@ package models;
 
 import interfaces.PowerUp;
 import controller.GameEngine;
+import controller.SoundManager;
 /**
  * Powerup implementation that clears all active zombies on screen.
  * @author Declan Hallam
@@ -28,6 +29,7 @@ public class ClearZombiePowerUp implements PowerUp{
      * In this case, clears all the zombies
      */
     public void activate(){
+        SoundManager.playSound("kill zombie.wav");
         gameEngine.clearZombies();
     }
 

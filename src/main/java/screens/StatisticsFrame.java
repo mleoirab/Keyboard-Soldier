@@ -159,7 +159,7 @@ public class StatisticsFrame extends JFrame {
 
         exit.addActionListener(e -> {
             SoundManager.playSound("clickButton.wav");
-            PlayerScreenMenu playerScreenMenu = new PlayerScreenMenu(app);
+            app.showScreen(ScreenManager.PLAYER_SCREEN_MENU);
             StatisticsFrame.this.dispose();
         });
         

@@ -61,7 +61,8 @@ public class ZombiePanelLevel1 extends JPanel implements ActionListener, TypingA
         int x = (int) (Math.random() * (PANEL_WIDTH - zombie1Icon.getIconWidth()));
         int y = 0; // spawn at top
 
-        String word = db.getRandomWord(1, 3, 10); // get word from DB
+        int[] wordLengthRange = GameEngine.getWordLengthRange();
+        String word = db.getRandomWord(1, wordLengthRange[0], wordLengthRange[1]); // get word from DB based on level
         if (word == null) word = "???"; // fallback
         Zombie tmpZombie = new Zombie(x, y, word);
         zombies.add(tmpZombie);
@@ -72,15 +73,6 @@ public class ZombiePanelLevel1 extends JPanel implements ActionListener, TypingA
     public void setCurrentTypedText(String text) {
         currentTypedText = text == null ? "" : text;
         repaint();
-    }
-
-    public void removeZombieByWord(String word) {
-        for (int i = zombies.size() - 1; i >= 0; i--) {
-            if (zombies.get(i).word.equalsIgnoreCase(word)) {
-                zombies.remove(i);
-                break;
-            }
-        }
     }
 
     @Override
@@ -104,6 +96,17 @@ public class ZombiePanelLevel1 extends JPanel implements ActionListener, TypingA
         }
     }
 
+    public void removeZombieByWord(String word) {
+        zombies.removeIf(z -> z.word.equalsIgnoreCase(word));
+        repaint();
+    }
+
+    @Override
+    public void clearAllZombies() {
+        zombies.clear();
+        repaint();
+    }
+
     @Override
     public void actionPerformed(ActionEvent e) {
         // Move zombies down
@@ -113,6 +116,7 @@ public class ZombiePanelLevel1 extends JPanel implements ActionListener, TypingA
 
             // Remove if reaches shore and lose a life
             if (z.y >= PANEL_HEIGHT - 60) {
+                gameEngine.removeZombieByWord(z.word);
                 zombies.remove(i);
                 gameEngine.removeLife();
             }

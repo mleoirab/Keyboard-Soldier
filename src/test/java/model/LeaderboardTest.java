@@ -55,7 +55,7 @@ class LeaderboardTest {
         assertEquals(30, leaderboard.getLowestScore());
     }
  
-    // ── removeScore ──────────────────────────────────────────────────────────
+    
  
     @Test
     void removeScore_existingUser_isRemoved() {
@@ -83,7 +83,7 @@ class LeaderboardTest {
         assertTrue(leaderboard.getHighScores().isEmpty());
     }
  
-    // ── getHighestScore ───────────────────────────────────────────────────────
+    
  
     @Test
     void getHighestScore_emptyLeaderboard_returnsZero() {
@@ -98,7 +98,7 @@ class LeaderboardTest {
         assertEquals(300, leaderboard.getHighestScore());
     }
  
-    // ── getLowestScore ────────────────────────────────────────────────────────
+    
  
     @Test
     void getLowestScore_emptyLeaderboard_returnsZero() {
@@ -113,7 +113,7 @@ class LeaderboardTest {
         assertEquals(50, leaderboard.getLowestScore());
     }
  
-    // ── setScoresLimit ────────────────────────────────────────────────────────
+    
  
     @Test
     void setScoresLimit_reducesExistingEntries() {
@@ -149,7 +149,7 @@ class LeaderboardTest {
         assertEquals(2, leaderboard.getHighScores().size());
     }
  
-    // ── adjustLeaderboard ─────────────────────────────────────────────────────
+   
  
     @Test
     void adjustLeaderboard_sortsDescendingAfterManualCall() {
@@ -165,7 +165,7 @@ class LeaderboardTest {
         assertEquals(50,  scores.get(2).getScore());
     }
  
-    // ── clearScores ───────────────────────────────────────────────────────────
+   
  
     @Test
     void clearScores_removesAllEntries() {

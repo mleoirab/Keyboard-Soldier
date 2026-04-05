@@ -2,18 +2,22 @@ package screens;
 
 import javax.swing.*;
 import java.awt.*;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
 import controller.ScreenManager;
 import controller.SoundManager;
-import models.ParentalControlDatabase;
-import models.ParentalControl;
 import models.Player;
 import models.ScreenPlayerDatabase;
 import java.util.Random;
 
+/** CreateAccount screen that allows users to create a new account
+ * <p> Students must enter a valid parent code to link their account to a parent's account
+ * Parents must set a parental control password that will be required for students to link to their account </p>
+ * @author Fatima Bala, Mathew Horack
+ * @version 1.0
+ * @see Player
+ * @see ScreenPlayerDatabase
+ */
+public class CreateAccount extends JPanel{
 
-public class CreateAccount extends JPanel implements ActionListener {
     private JLabel userLabel;
     private JLabel passwordLabel;
     private JTextField userText;
@@ -42,12 +46,16 @@ public class CreateAccount extends JPanel implements ActionListener {
     private JLabel emptyParentalPasswordText;
     private JPanel conditionalFieldsPanel;
    
-
+    /** Constructor for CreateAccount screen
+     * @param app ScreenManager instance
+     */
     public CreateAccount(ScreenManager app) {
         this.app = app;
         this.setUI();
     }
 
+    /** Sets the UI for the CreateAccount screen
+     */
     public void setUI() {
         this.setLayout(new BorderLayout());
         this.setBackground(Color.BLUE);
@@ -55,7 +63,9 @@ public class CreateAccount extends JPanel implements ActionListener {
         this.add(getTopPanel(), BorderLayout.NORTH);
         this.add(getMiddlePanel(), BorderLayout.CENTER);
     }
-
+    /** Returns the top panel for the CreateAccount screen
+     * @return JPanel containing the top panel
+     */
     public JPanel getTopPanel() {
         JPanel topPanel = new JPanel();
         topPanel.setBackground(Color.BLUE);
@@ -71,7 +81,10 @@ public class CreateAccount extends JPanel implements ActionListener {
 
         return topPanel;
     }
-
+    /** Returns the middle panel for the CreateAccount screen
+     * <p> Contains fields for username, password, account type selection, conditional fields for student/parent, and buttons for creating account and going back </p>
+     * @return JPanel containing the middle panel
+     */
     public JPanel getMiddlePanel() {
         JPanel panel = new JPanel();
         panel.setBackground(Color.BLUE);
@@ -208,26 +221,6 @@ public class CreateAccount extends JPanel implements ActionListener {
         ));
         enterValidationText.setVisible(false);
 
-        // Parental control password
-        parentalControlPasswordLabel = new JLabel("Parental Control Password:");
-        parentalControlPasswordLabel.setFont(new Font("Courier New", Font.PLAIN, 12));
-        parentalControlPasswordLabel.setForeground(Color.WHITE);
-        parentalControlPasswordLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
-        parentalControlPasswordLabel.setMaximumSize(new Dimension(450, 20));
-        parentalControlPasswordLabel.setVisible(false);
-
-        parentalControlPasswordText = new JPasswordField();
-        parentalControlPasswordText.setFont(new Font("Courier New", Font.PLAIN, 15));
-        parentalControlPasswordText.setPreferredSize(new Dimension(350, 35));
-        parentalControlPasswordText.setMaximumSize(new Dimension(350, 35));
-        parentalControlPasswordText.setAlignmentX(Component.CENTER_ALIGNMENT);
-        parentalControlPasswordText.setBackground(new Color(230, 230, 255));
-        parentalControlPasswordText.setForeground(Color.BLACK);
-        parentalControlPasswordText.setBorder(BorderFactory.createCompoundBorder(
-            BorderFactory.createLineBorder(Color.YELLOW, 1),
-            BorderFactory.createEmptyBorder(2, 6, 2, 6)
-        ));
-        parentalControlPasswordText.setVisible(false);
 
         // Parent code display
         code = generateCode();
@@ -247,10 +240,6 @@ public class CreateAccount extends JPanel implements ActionListener {
         conditionalFieldsPanel.add(Box.createVerticalStrut(5));
         conditionalFieldsPanel.add(enterValidationText);
         conditionalFieldsPanel.add(Box.createVerticalStrut(5));
-        conditionalFieldsPanel.add(parentalControlPasswordLabel);
-        conditionalFieldsPanel.add(Box.createVerticalStrut(5));
-        conditionalFieldsPanel.add(parentalControlPasswordText);
-        conditionalFieldsPanel.add(Box.createVerticalStrut(5));
         conditionalFieldsPanel.add(codeText);
 
         // Status labels
@@ -266,20 +255,6 @@ public class CreateAccount extends JPanel implements ActionListener {
         invalidCodeText.setAlignmentX(Component.CENTER_ALIGNMENT);
         invalidCodeText.setMaximumSize(new Dimension(450, 20));
         invalidCodeText.setVisible(false);
-
-        emptyPasswordText = new JLabel("Password cannot be empty.");
-        emptyPasswordText.setFont(new Font("Courier New", Font.BOLD, 12));
-        emptyPasswordText.setForeground(Color.RED);
-        emptyPasswordText.setAlignmentX(Component.CENTER_ALIGNMENT);
-        emptyPasswordText.setMaximumSize(new Dimension(450, 20));
-        emptyPasswordText.setVisible(false);
-
-        emptyParentalPasswordText = new JLabel("Parental Control Password cannot be empty.");
-        emptyParentalPasswordText.setFont(new Font("Courier New", Font.BOLD, 12));
-        emptyParentalPasswordText.setForeground(Color.RED);
-        emptyParentalPasswordText.setAlignmentX(Component.CENTER_ALIGNMENT);
-        emptyParentalPasswordText.setMaximumSize(new Dimension(450, 20));
-        emptyParentalPasswordText.setVisible(false);
 
         // Buttons
         createAccountButton = new RoundedButton(160, 120, 200);
@@ -320,8 +295,6 @@ public class CreateAccount extends JPanel implements ActionListener {
         panel.add(Box.createVerticalStrut(10));
         panel.add(statusLabel);
         panel.add(invalidCodeText);
-        panel.add(emptyPasswordText);
-        panel.add(emptyParentalPasswordText);
         panel.add(Box.createVerticalStrut(15));
         panel.add(createAccountButton);
         panel.add(Box.createVerticalStrut(10));
@@ -334,7 +307,9 @@ public class CreateAccount extends JPanel implements ActionListener {
 
         return wrapper;
     }
-
+    /** Updates the visibility of conditional fields based on whether student or parent is selected
+     * <p> If student is selected, show parent code field. If parent is selected, show security question field and generated code </p>
+     */
     private void updateConditionalFields() {
         if (studentBtn.isSelected()) {
             enterCodeLabel.setVisible(true);
@@ -349,12 +324,14 @@ public class CreateAccount extends JPanel implements ActionListener {
             enterCodeText.setVisible(false);
             enterValidationLabel.setVisible(true);
             enterValidationText.setVisible(true);
-            parentalControlPasswordLabel.setVisible(true);
-            parentalControlPasswordText.setVisible(true);
+            parentalControlPasswordLabel.setVisible(false);
+            parentalControlPasswordText.setVisible(false);
             codeText.setVisible(true);
         }
     }
-
+    /** Handles the logic for creating an account when the create account button is clicked
+     * <p> Validates input fields, checks for existing username, and creates new Player object if all validations pass </p>
+     */
     private void handleCreateAccount() {
         username = userText.getText().trim();
         password = new String(passwordText.getPassword());
@@ -365,7 +342,6 @@ public class CreateAccount extends JPanel implements ActionListener {
             statusLabel.setForeground(Color.RED);
             invalidCodeText.setVisible(false);
             emptyPasswordText.setVisible(false);
-            emptyParentalPasswordText.setVisible(false);
             return;
         }
         statusLabel.setText(" ");
@@ -374,7 +350,6 @@ public class CreateAccount extends JPanel implements ActionListener {
         if (password.isEmpty()) {
             emptyPasswordText.setVisible(true);
             invalidCodeText.setVisible(false);
-            emptyParentalPasswordText.setVisible(false);
             return;
         }
         emptyPasswordText.setVisible(false);
@@ -390,7 +365,6 @@ public class CreateAccount extends JPanel implements ActionListener {
             if (codeOwnerPlayer == null || codeOwnerPlayer.getRole() != Player.Role.PARENT) {
                 invalidCodeText.setVisible(true);
                 emptyPasswordText.setVisible(false);
-                emptyParentalPasswordText.setVisible(false);
                 return;
             }
             invalidCodeText.setVisible(false);
@@ -399,26 +373,15 @@ public class CreateAccount extends JPanel implements ActionListener {
             ID = code;
             recoveryQ = "What's your mother's maiden name?";
             recoveryA = enterValidationText.getText();
-            String parentalControlPassword = new String(parentalControlPasswordText.getPassword());
-
-            // Check if parental control password is empty
-            if (parentalControlPassword.isEmpty()) {
-                emptyParentalPasswordText.setVisible(true);
+            
+            // Check if recovery answer is empty
+            if (recoveryA.isEmpty()) {
                 invalidCodeText.setVisible(false);
                 emptyPasswordText.setVisible(false);
                 return;
             }
-            emptyParentalPasswordText.setVisible(false);
 
             player = new Player(username, password, ID, recoveryA);
-
-            // Store the parental control password in the database
-            ParentalControlDatabase pcd = new ParentalControlDatabase("src/main/resources/data/parentalControl.json");
-            if (!pcd.addParentalControlEntry(username, ID, parentalControlPassword)) {
-                statusLabel.setText("Error saving parental control password. Please try again.");
-                statusLabel.setForeground(Color.RED);
-                return;
-            }
         }
 
         if (ScreenPlayerDatabase.addPlayer(player)) {
@@ -428,7 +391,9 @@ public class CreateAccount extends JPanel implements ActionListener {
             statusLabel.setForeground(Color.RED);
         }
     }
-
+    /** Generates a random 4-character code to represent the parent's account code that students must enter to link their account
+     * @return String representing the generated code
+     */
     private String generateCode() {
         String characters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
         Random random = new Random();

@@ -107,19 +107,19 @@ public class PlayThisLevelForResumeFrameLight extends JFrame{
             public void actionPerformed(ActionEvent e) {
                 SoundManager.playSound("clickButton.wav");
                 switch (playThisLevel) {
-                    case 1: PlayerScreenLevel1Frame playerScreenLevel1Frame = new PlayerScreenLevel1Frame();
+                    case 1: PlayerScreenLevel1Frame playerScreenLevel1Frame = new PlayerScreenLevel1Frame(player);
                             PlayThisLevelForResumeFrameLight.this.dispose();
                             break;
-                    case 2: PlayerScreenLevel2Frame playerScreenLevel2Frame = new PlayerScreenLevel2Frame();
+                    case 2: PlayerScreenLevel2Frame playerScreenLevel2Frame = new PlayerScreenLevel2Frame(player);
                             PlayThisLevelForResumeFrameLight.this.dispose();
                             break;
-                    case 3: PlayerScreenLevel3Frame playerScreenLevel3Frame = new PlayerScreenLevel3Frame();
+                    case 3: PlayerScreenLevel3Frame playerScreenLevel3Frame = new PlayerScreenLevel3Frame(player);
                             PlayThisLevelForResumeFrameLight.this.dispose();
                             break;
-                    case 4: PlayerScreenLevel4Frame playerScreenLevel4Frame = new PlayerScreenLevel4Frame();
+                    case 4: PlayerScreenLevel4Frame playerScreenLevel4Frame = new PlayerScreenLevel4Frame(player);
                             PlayThisLevelForResumeFrameLight.this.dispose();
                             break;
-                    case 5: PlayerScreenLevel5Frame playerScreenLevel5Frame = new PlayerScreenLevel5Frame();
+                    case 5: PlayerScreenLevel5Frame playerScreenLevel5Frame = new PlayerScreenLevel5Frame(player);
                             PlayThisLevelForResumeFrameLight.this.dispose();
                             break;
                 }
