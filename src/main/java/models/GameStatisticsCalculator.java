@@ -130,7 +130,7 @@ public class GameStatisticsCalculator {
 
         float accuracyFactor = this.currentAccuracy / 100.0f;
         float calculatedScore = ((this.currentWPM / 40) * accuracyFactor) / timerValue * difficultyMultiplier * 1000;
-
+        
         return Math.round(calculatedScore);
     }
 

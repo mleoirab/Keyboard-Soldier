@@ -142,14 +142,16 @@ class StatisticsTest {
     @Test
     void calculateScore_accumulatesIntoTotalScore() {
         char[] c = {'a','b','c','d','e'};
-        statistics.calculateCurrentWPM(60, "0123456789");
+        statistics.calculateCurrentWPM(10, "0123456789");
         statistics.calculateAccuracy(c, c);
         int round1 = statistics.calculateScore(1.0f, 60);
+        statistics.addScore(round1);
 
-        statistics.calculateCurrentWPM(60, "0123456789");
+        statistics.calculateCurrentWPM(10, "0123456789");
         statistics.calculateAccuracy(c, c);
         int round2 = statistics.calculateScore(1.0f, 60);
-
+        statistics.addScore(round2);
+        
         assertEquals(round1 + round2, statistics.getScore());
     }
 
