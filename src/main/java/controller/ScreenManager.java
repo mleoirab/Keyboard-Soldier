@@ -7,6 +7,10 @@ package controller;
  * @version 1.0
  */ 
 import java.awt.CardLayout;
+import java.awt.Color;
+import java.awt.Component;
+import java.awt.Container;
+
 import javax.swing.JFrame;
 import javax.swing.JPanel;
 import models.Player;
@@ -21,12 +25,12 @@ import screens.Shop;
 //class layout taken from this AI conversation: https://claude.ai/share/7d7e69b6-1746-42e0-8abe-be60baf1f664
 public class ScreenManager extends JFrame {
     private CardLayout cardLayout;
-    private JPanel screenContainer;
+    public JPanel screenContainer;
     private Player activePlayer;
     private PlayerScreenMenu playerScreenMenu;
-    private Shop shop;
-    private JFrame frame;
-
+    public Shop shop;
+    public boolean isDarkMode = true;
+    
     public static final String MENU = "MENU";
     public static final String LOGIN = "LOGIN";
     public static final String PLAYER = "PLAYER";
@@ -42,7 +46,7 @@ public class ScreenManager extends JFrame {
     public ScreenManager() {
         cardLayout = new CardLayout();
         screenContainer = new JPanel(cardLayout);
-        frame = new JFrame("Keyboard Soldier");
+        this.setTitle("Keyboard Soldier");
 
         // adds all the screens we have
         screenContainer.add(new Menu(this), MENU);
@@ -58,10 +62,10 @@ public class ScreenManager extends JFrame {
 
         //screenContainer.add(new Tutorial(this), TUTORIAL);
         //screenContainer.add(new PlayThisLevelFrame(this), PLAY_THIS_LEVEL);
-        frame.add(screenContainer);
-        frame.setSize(800, 600);
-        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        frame.setVisible(true);
+        this.add(screenContainer);
+        this.setSize(800, 600);
+        this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        this.setVisible(true);
 
         // screen that opens when you boot up the game
         showScreen(MENU);
@@ -82,8 +86,8 @@ public class ScreenManager extends JFrame {
     public void showScreen(String screenName, Player player) {
         if (player != null) {
             setActivePlayer(player);
-            playerScreenMenu.setCurrentPlayer(player);
-            shop = new Shop(this);
+            playerScreenMenu.setCurrentPlayer(player, isDarkMode);
+            shop = new Shop(this, isDarkMode);
             screenContainer.add(shop, SHOP);
         }
         cardLayout.show(screenContainer, screenName);
@@ -123,11 +127,13 @@ public class ScreenManager extends JFrame {
         return activePlayer;
     }
 
-    // public void darkModeToggle(boolean isDarkModeOn) {
-    //     if (isDarkModeOn) {
-    //         frame.getContentPane().setBackground(Color.DARK_GRAY);
-    //     } else {
-    //         frame.getContentPane().setBackground(Color.BLUE);
-    //     }
-    // }
+    public boolean isDarkMode() {
+        return playerScreenMenu.isDarkMode;
+    }
+    
+
+
+
 }
+
+    

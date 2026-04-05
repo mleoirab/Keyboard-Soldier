@@ -8,6 +8,7 @@ package screens;
 
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.awt.Color;
 
 import javax.swing.JLabel;
 import javax.swing.JPanel;
@@ -44,10 +45,17 @@ public class Shop extends JPanel implements ActionListener {
      * Called by ScreenManager to make the screen visible
      * @param app the ScreenManager class that is passed between all screens and makes all screens callable from one place
      */
-    public Shop(ScreenManager app){
+    public Shop(ScreenManager app,  boolean isDarkMode) {
 
         this.app = app;
         setLayout(null);
+
+        // Set background depending on dark mode
+        if (isDarkMode) {
+            setBackground(Color.BLUE); // dark mode color
+        } else {
+            setBackground(new Color(204, 229, 255)); // light mode color
+        }
 
         price1 = 10;
         price2 = 20;

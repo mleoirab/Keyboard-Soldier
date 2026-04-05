@@ -99,7 +99,7 @@ public class ChoseLevelFrame2Light extends JFrame {
             @Override
             public void actionPerformed(ActionEvent e) {
                 SoundManager.playSound("clickButton.wav");
-                PlayThisLevelFrame playThisLevelFrame = new PlayThisLevelFrame(1, app, player);
+                PlayThisLevelFrameLight playThisLevelFrame = new PlayThisLevelFrameLight(1, app, player);
                 ChoseLevelFrame2Light.this.dispose();
             }
         });
@@ -115,7 +115,7 @@ public class ChoseLevelFrame2Light extends JFrame {
             @Override
             public void actionPerformed(ActionEvent e) {
                 SoundManager.playSound("clickButton.wav");
-                PlayThisLevelFrame playThisLevelFrame = new PlayThisLevelFrame(2, app, player);
+                PlayThisLevelFrameLight playThisLevelFrame = new PlayThisLevelFrameLight(2, app, player);
                 ChoseLevelFrame2Light.this.dispose();
             }
         });
@@ -131,7 +131,7 @@ public class ChoseLevelFrame2Light extends JFrame {
             @Override
             public void actionPerformed(ActionEvent e) {
                 SoundManager.playSound("clickButton.wav");
-                PlayThisLevelFrame playThisLevelFrame = new PlayThisLevelFrame(3, app, player);
+                PlayThisLevelFrameLight playThisLevelFrame = new PlayThisLevelFrameLight(3, app, player);
                 ChoseLevelFrame2Light.this.dispose();
             }
         });
@@ -149,7 +149,7 @@ public class ChoseLevelFrame2Light extends JFrame {
             @Override
             public void actionPerformed(ActionEvent e) {
                 SoundManager.playSound("clickButton.wav");
-                PlayThisLevelFrame playThisLevelFrame = new PlayThisLevelFrame(4, app, player);
+                PlayThisLevelFrameLight playThisLevelFrame = new PlayThisLevelFrameLight(4, app, player);
                 ChoseLevelFrame2Light.this.dispose();
             }
         });
@@ -165,7 +165,7 @@ public class ChoseLevelFrame2Light extends JFrame {
             @Override
             public void actionPerformed(ActionEvent e) {
                 SoundManager.playSound("clickButton.wav");
-                PlayThisLevelFrame playThisLevelFrame = new PlayThisLevelFrame(5, app, player);
+                PlayThisLevelFrameLight playThisLevelFrame = new PlayThisLevelFrameLight(5, app, player);
                 ChoseLevelFrame2Light.this.dispose();
             }
         });

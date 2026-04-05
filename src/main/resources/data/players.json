@@ -6,7 +6,7 @@
     "role": "PARENT",
     "settings": {
       "isDarkMode": true,
-      "isOnSoundMode": false
+      "isOnSoundMode": true
     },
     "progress": {
       "currentLevel": 2,

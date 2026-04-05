@@ -107,25 +107,30 @@ public class PlayThisLevelFrameLight extends JFrame {
             public void actionPerformed(ActionEvent e) {
                 SoundManager.playSound("clickButton.wav");
                 switch (playThisLevel) {
-                    case 1: GameEngine.setCurrentLevel(0);
-                            PlayerScreenLevel1Frame playerScreenLevel1Frame = new PlayerScreenLevel1Frame(player);
+                    case 1: gameEngine.setCurrentLevel(1);
+                            gameEngine.startGame();
+                            PlayerScreenLevel1FrameLight playerScreenLevel1Frame = new PlayerScreenLevel1FrameLight();
                             PlayThisLevelFrameLight.this.dispose();
                             break;
-                    case 2: GameEngine.setCurrentLevel(1);
-                            PlayerScreenLevel2Frame playerScreenLevel2Frame = new PlayerScreenLevel2Frame(player);
+                    case 2: gameEngine.setCurrentLevel(2);
+                            gameEngine.startGame();
+                            PlayerScreenLevel2FrameLight playerScreenLevel2Frame = new PlayerScreenLevel2FrameLight();
                             PlayThisLevelFrameLight.this.dispose();
                             break;
-                    case 3: GameEngine.setCurrentLevel(2);
-                            PlayerScreenLevel3Frame playerScreenLevel3Frame = new PlayerScreenLevel3Frame(player);
+                    case 3: gameEngine.setCurrentLevel(3);
+                            gameEngine.startGame();
+                            PlayerScreenLevel3FrameLight playerScreenLevel3Frame = new PlayerScreenLevel3FrameLight();
                             SoundManager.stopLoopingSound();
                             PlayThisLevelFrameLight.this.dispose();
                             break;
-                    case 4: GameEngine.setCurrentLevel(3);
-                            PlayerScreenLevel4Frame playerScreenLevel4Frame = new PlayerScreenLevel4Frame(player);
+                    case 4: gameEngine.setCurrentLevel(4);
+                            gameEngine.startGame();
+                            PlayerScreenLevel4FrameLight playerScreenLevel4Frame = new PlayerScreenLevel4FrameLight();
                             PlayThisLevelFrameLight.this.dispose();
                             break;
-                    case 5: GameEngine.setCurrentLevel(4);
-                            PlayerScreenLevel5Frame playerScreenLevel5Frame = new PlayerScreenLevel5Frame(player);
+                    case 5: gameEngine.setCurrentLevel(5);
+                            gameEngine.startGame();
+                            PlayerScreenLevel5FrameLight playerScreenLevel5Frame = new PlayerScreenLevel5FrameLight();
                             PlayThisLevelFrameLight.this.dispose();
                             break;
                 }
@@ -148,7 +153,7 @@ public class PlayThisLevelFrameLight extends JFrame {
             @Override
             public void actionPerformed(ActionEvent e) {
                 SoundManager.playSound("clickButton.wav");
-                new ChoseLevelFrame2(app, player);
+                new ChoseLevelFrame2Light(app, player);
                 SoundManager.stopLoopingSound();
                 PlayThisLevelFrameLight.this.dispose();
             }

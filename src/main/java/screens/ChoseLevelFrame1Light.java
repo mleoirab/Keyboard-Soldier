@@ -103,7 +103,7 @@ public class ChoseLevelFrame1Light extends JFrame {
             @Override
             public void actionPerformed(ActionEvent e) {
                 SoundManager.playSound("clickButton.wav");
-                new PlayThisLevelForResumeFrame(lastLevel, app, player);
+                new PlayThisLevelForResumeFrameLight(lastLevel, app, player);
                 ChoseLevelFrame1Light.this.dispose();
             }
         });
@@ -120,7 +120,7 @@ public class ChoseLevelFrame1Light extends JFrame {
             @Override
             public void actionPerformed(ActionEvent e) {
                 SoundManager.playSound("clickButton.wav");
-                ChoseLevelFrame2 goToChoseLevelFrame2 = new ChoseLevelFrame2(app, player);
+                ChoseLevelFrame2Light goToChoseLevelFrame2 = new ChoseLevelFrame2Light(app, player);
                 ChoseLevelFrame1Light.this.dispose();
             }
         });
@@ -145,7 +145,7 @@ public class ChoseLevelFrame1Light extends JFrame {
             public void actionPerformed(ActionEvent e) {
                 Player player = app.getActivePlayer();
                 SoundManager.playSound("clickButton.wav");
-                PlayerScreenMenu playerScreenMenu = new PlayerScreenMenu(app);
+                PlayerScreenMenuLight playerScreenMenu = new PlayerScreenMenuLight(app);
                 ChoseLevelFrame1Light.this.dispose();
             }
         });
