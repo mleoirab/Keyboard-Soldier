@@ -80,17 +80,18 @@ public class GameEngine {
     public static void stopGame(){
         countdownTimer.stop();
         SoundManager.stopLoopingSound();
+        WPMAccuracyTimer.stop();
     }
     /** Starts the timer for the WPM calculation
      */
     public static void startTyping(){
-        WPMAccuracyTimer.start();
+       // WPMAccuracyTimer.start();
     }
 
     /** Stops the timer for the WPM calculation
      */
     public static void stopTyping(){
-        WPMAccuracyTimer.stop();
+        //WPMAccuracyTimer.stop();
     }
 
     /**
