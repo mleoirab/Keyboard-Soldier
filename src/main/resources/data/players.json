@@ -6,11 +6,11 @@
     "role": "PARENT",
     "settings": {
       "isDarkMode": true,
-      "isOnSoundMode": true
+      "isOnSoundMode": false
     },
     "progress": {
-      "currentLevel": 1,
-      "maxLevelUnlocked": 1,
+      "currentLevel": 2,
+      "maxLevelUnlocked": 2,
       "coins": 0,
       "hasHealthPowerUp": false,
       "hasTimePowerUp": false,
@@ -18,10 +18,10 @@
     },
     "statistics": {
       "playerAverageWpm": 0.0,
-      "playerPeakWpm": 0.0,
+      "playerPeakWpm": 174.00014,
       "playerAccuracy": 0.0,
       "playerTotalErrorCount": 0,
-      "playerMaxHighScore": 100,
+      "playerMaxHighScore": 1250,
       "playerTotalGameplayTime": 0.0,
       "playerTotalWordsTypedCorrectly": 0
     },
@@ -92,8 +92,8 @@
       "isOnSoundMode": true
     },
     "progress": {
-      "currentLevel": 0,
-      "maxLevelUnlocked": 0,
+      "currentLevel": 1,
+      "maxLevelUnlocked": 2,
       "coins": 20,
       "hasHealthPowerUp": true,
       "hasTimePowerUp": true,
@@ -101,10 +101,10 @@
     },
     "statistics": {
       "playerAverageWpm": 0.0,
-      "playerPeakWpm": 0.0,
+      "playerPeakWpm": 170.11508,
       "playerAccuracy": 0.0,
       "playerTotalErrorCount": 0,
-      "playerMaxHighScore": 5,
+      "playerMaxHighScore": 1050,
       "playerTotalGameplayTime": 0.0,
       "playerTotalWordsTypedCorrectly": 0
     }

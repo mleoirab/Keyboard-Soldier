@@ -7,8 +7,14 @@ import controller.SoundManager;
 
 import java.awt.*;
 
+import models.Player;
+
 public class PlayerScreenLevel4Frame {
     public PlayerScreenLevel4Frame() {
+        this(null);
+    }
+
+    public PlayerScreenLevel4Frame(Player activePlayer) {
         //play music
         SoundManager.playLoopingSound("level music.wav");
 
@@ -19,10 +25,14 @@ public class PlayerScreenLevel4Frame {
         levelTitle.setAlignmentX(Component.CENTER_ALIGNMENT);
 
         //Add the player screen style
-        // Create shared GameEngine for this level
+        // Set current level using static method
+        GameEngine.setCurrentLevel(3); // Level 4 is index 3
         GameEngine gameEngine = new GameEngine();
+        if (activePlayer != null) {
+            gameEngine.setActivePlayer(activePlayer);
+        }
         ZombiePanelLevel4 zombiePanelLevel4 = new ZombiePanelLevel4(gameEngine);
-        PlayerScreenFrame playerLevel4ScreenFrame = new PlayerScreenFrame(levelTitle, zombiePanelLevel4, 4, gameEngine);;
+        PlayerScreenFrame playerLevel4ScreenFrame = new PlayerScreenFrame(levelTitle, zombiePanelLevel4, 4, gameEngine);
 
 
         playerLevel4ScreenFrame.setVisible(true);

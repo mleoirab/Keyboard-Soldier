@@ -4,6 +4,7 @@ import javax.swing.*;
 
 import controller.GameEngine;
 import controller.SoundManager;
+import models.Player;
 
 import java.awt.*;
 
@@ -11,6 +12,10 @@ import java.awt.*;
 public class PlayerScreenLevel1Frame {
 
     public PlayerScreenLevel1Frame() {
+        this(null);
+    }
+
+    public PlayerScreenLevel1Frame(Player activePlayer) {
         //play music
         SoundManager.playLoopingSound("level music.wav");
 
@@ -20,8 +25,12 @@ public class PlayerScreenLevel1Frame {
         levelTitle.setFont(new Font("Courier New", Font.BOLD, 25));
         levelTitle.setAlignmentX(Component.CENTER_ALIGNMENT);
 
-        // Create shared GameEngine for this level
+        // Set current level (static method called on class)
+        GameEngine.setCurrentLevel(0); // Level 1 is index 0
         GameEngine gameEngine = new GameEngine();
+        if (activePlayer != null) {
+            gameEngine.setActivePlayer(activePlayer);
+        }
         ZombiePanelLevel1 zombiePanelLevel1 = new ZombiePanelLevel1(gameEngine);
 
         //Add the player screen style
