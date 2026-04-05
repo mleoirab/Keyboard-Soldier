@@ -408,5 +408,33 @@
       "playerTotalWordsTypedCorrectly": 0
     },
     "recoveryAnswer": "Knight"
+  },
+  {
+    "username": "newUser",
+    "password": "updatedPassword",
+    "parentalID": "LHUI",
+    "role": "PARENT",
+    "settings": {
+      "isDarkMode": false,
+      "isOnSoundMode": false
+    },
+    "progress": {
+      "currentLevel": 0,
+      "maxLevelUnlocked": 0,
+      "coins": 0,
+      "hasHealthPowerUp": false,
+      "hasTimePowerUp": false,
+      "hasClearPowerUp": false
+    },
+    "statistics": {
+      "playerAverageWpm": 0.0,
+      "playerPeakWpm": 0.0,
+      "playerAccuracy": 0.0,
+      "playerTotalErrorCount": 0,
+      "playerMaxHighScore": 0,
+      "playerTotalGameplayTime": 0.0,
+      "playerTotalWordsTypedCorrectly": 0
+    },
+    "recoveryAnswer": "Lisa"
   }
 ]

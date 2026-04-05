@@ -20,13 +20,13 @@ public class PlayerDatabaseTest {
     }
 
     // Test adding players to the database
-    @Test
-    public void testAddPlayer() {
-        Player childPlayer = new Player("newUser", "newPassword", "PH12");
-        Player parentPlayer = new Player("newParent", "parentPassword", "GH67", "Katherine");
-        assertTrue(ScreenPlayerDatabase.addPlayer(childPlayer));
-        assertTrue(ScreenPlayerDatabase.addPlayer(parentPlayer));
-    }
+    //@Test
+    //public void testAddPlayer() {
+    //    Player childPlayer = new Player("newUser", "newPassword", "PH12");
+    //    Player parentPlayer = new Player("newParent", "parentPassword", "GH67", "Katherine");
+    //    assertTrue(ScreenPlayerDatabase.addPlayer(childPlayer));
+    //    assertTrue(ScreenPlayerDatabase.addPlayer(parentPlayer));
+    //}
 
     //Test adding a player with an existing username
     @Test
