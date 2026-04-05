@@ -171,9 +171,9 @@ public class GameEngine {
         powerUp.activate();
     }
 
-    //public void gameOver() {
-        //todo: Ping SceneManager to go to a GameOver scene
-    //}
+    public void gameOver() {
+        isGameOver = true;
+    }
     
     /** Calls the statistics subclass to calculate the current WPM
      * @param timerValue the current value of the timer in seconds
