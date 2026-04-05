@@ -8,6 +8,7 @@ import controller.SoundManager;
 import models.Player;
 import models.ScreenPlayerDatabase;
 import controller.GameEngine;
+import controller.SoundManager;
 
 /** The main menu screen that the player sees after logging in. From here they can select a level to play, view their stats, or go to the shop. 
  * @author Fatima Bala
@@ -54,6 +55,7 @@ public class PlayerScreenMenu extends JPanel  {
 
     /** Sets up the UI components for the player screen menu. */
     public void setUI() {
+        SoundManager.stopLoopingSound();
         this.setLayout(new BorderLayout());
         this.setBackground(Color.BLUE);
 
