@@ -89,10 +89,11 @@ public class ZombiePanelLevel4 extends JPanel implements ActionListener, TypingA
         int x = (int) (Math.random() * (PANEL_WIDTH - zombie1Icon.getIconWidth()));
         int y = 0; // spawn at top
 
-        String word = db.getRandomWord(1, 3, 10); // get word from DB
+        int[] wordLengthRange = GameEngine.getWordLengthRange();
+        String word = db.getRandomWord(4, wordLengthRange[0], wordLengthRange[1]); // get word from DB based on level
         if (word == null) word = "???"; // fallback
         Zombie1 tmpZombie = new Zombie1(x, y, word);
-        zombies1.add(new Zombie1(x, y, word));
+        zombies1.add(tmpZombie);
         gameEngine.spawnZombie(word);
     }
 
@@ -101,7 +102,7 @@ public class ZombiePanelLevel4 extends JPanel implements ActionListener, TypingA
         int x = (int) (Math.random() * (PANEL_WIDTH - zombie1Icon.getIconWidth()));
         int y = 0; // spawn at top
 
-        String word = db.getRandomWord(1, 3, 10); // get word from DB
+        String word = db.getRandomWord(1, 3, 5); // get Level 1 words for difficulty balance
         if (word == null) word = "???"; // fallback
         Zombie2 tmpZombie = new Zombie2(x, y, word);
         zombies2.add(new Zombie2(x, y, word));
@@ -128,6 +129,7 @@ public class ZombiePanelLevel4 extends JPanel implements ActionListener, TypingA
                 break;
             }
         }
+        repaint();
     }
 
 
@@ -172,6 +174,7 @@ public class ZombiePanelLevel4 extends JPanel implements ActionListener, TypingA
 
             // Remove if reaches shore and lose a life
             if (z.y >= PANEL_HEIGHT - 60) {
+                gameEngine.removeZombieByWord(z.word);
                 zombies1.remove(i);
                 gameEngine.removeLife();
             }
@@ -188,6 +191,7 @@ public class ZombiePanelLevel4 extends JPanel implements ActionListener, TypingA
 
             // Remove if reaches shore and lose a life
             if (z.y >= PANEL_HEIGHT - 60) {
+                gameEngine.removeZombieByWord(z.word);
                 zombies2.remove(i);
                 gameEngine.removeLife();
             }

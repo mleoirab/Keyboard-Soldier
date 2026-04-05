@@ -46,8 +46,9 @@ public class GameEngine {
         statistics = new GameStatisticsCalculator();
         countdownTimer = new Timer(1000, e -> {
             timeRemaining -= 1;
-            if(timeRemaining <= 0){;
+            if(timeRemaining <= 0){
                 isGameOver = true;
+                stopGame();
             }
         });
         WPMAccuracyTimer = new Timer(10, e -> {
@@ -285,6 +286,24 @@ public class GameEngine {
         return isGameOver;
     }
 
+    /** Checks if the level was completed (player finished with lives remaining)
+     * @return true if game is over and player still has HP > 0, false otherwise
+     */
+    public boolean isLevelCompleted() {
+        // Level is completed if game is over AND player has health remaining
+        // This handles both cases:
+        // 1. Timer runs out with HP > 0 → Level Completed (advance to next level)
+        // 2. Player loses all lives (HP <= 0) → Level Lost (game over screen)
+        return isGameOver && remainingHP > 0;
+    }
+
+    /** Gets whether the level was lost (game over but not all zombies cleared)
+     * @return true if game is over but level was not completed
+     */
+    public boolean isLevelLost() {
+        return isGameOver && !isLevelCompleted();
+    }
+
     /** Gets the time remaining
      * @return the time remaining
      */
@@ -330,6 +349,12 @@ public class GameEngine {
         totalTyped = 0;
         isGameOver = false;
         totalTimeTyping = 0;
+        // Clear active zombies from previous level
+        activeZombies = new Zombie[0];
+        // Reset time remaining based on current level
+        if (currentLevel >= 0 && currentLevel < levelList.length) {
+            timeRemaining = levelList[currentLevel].getLevelTime();
+        }
     }
 
     /** Sets the active player
@@ -357,11 +382,28 @@ public class GameEngine {
         }
     }
 
-    /** Sets the current level
-     * @param levelNumber the new current level
+    /** Removes a zombie from activeZombies by its word
+     * Used when a zombie falls to the shore without being typed
+     * @param word the word of the zombie to remove
      */
-    public void setCurrentLevel(int levelNumber) {
-        this.currentLevel = levelNumber;
+    public void removeZombieByWord(String word) {
+        if (word == null) return;
+        for (int i = 0; i < activeZombies.length; i++) {
+            if (activeZombies[i] != null) {
+                Zombie z = activeZombies[i];
+                if (z.getWord() != null && z.getWord().equalsIgnoreCase(word)) {
+                    removeZombie(z);
+                    break;
+                }
+            }
+        }
+    }
+
+    /** Sets the current level
+     * @param levelNumber the new current level (0-indexed: 0=Level1, 1=Level2, etc.)
+     */
+    public static void setCurrentLevel(int levelNumber) {
+        currentLevel = levelNumber;
     }
 
     /** Sets the error count
@@ -391,5 +433,15 @@ public class GameEngine {
     public static void setLevelStartTime(int newStartTime){
         levelStartTime = newStartTime;
         timeRemaining = newStartTime;
+    }
+
+    /** Gets the word length range for the current level
+     * @return array with [minLength, maxLength] for words in current level
+     */
+    public static int[] getWordLengthRange() {
+        if (currentLevel >= 0 && currentLevel < levelList.length) {
+            return levelList[currentLevel].getWordLengthRange();
+        }
+        return new int[]{3, 5}; // Default fallback
     }
 }

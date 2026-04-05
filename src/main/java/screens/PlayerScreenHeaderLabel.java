@@ -78,6 +78,9 @@ public class PlayerScreenHeaderLabel extends JPanel {
         title.setHorizontalAlignment(JLabel.CENTER);
         title.setForeground(Color.WHITE);
         this.add(title, BorderLayout.NORTH);
+        
+        // Start timer for live updates
+        timer.start();
 
         // Grid that will arrange the stats (6 columns)
         JPanel statsPanel = new JPanel(new GridLayout(2, 6));
