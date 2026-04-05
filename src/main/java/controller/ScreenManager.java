@@ -7,9 +7,6 @@ package controller;
  * @version 1.0
  */ 
 import java.awt.CardLayout;
-import java.awt.Color;
-import java.awt.Component;
-import java.awt.Container;
 
 import javax.swing.JFrame;
 import javax.swing.JPanel;
@@ -126,7 +123,10 @@ public class ScreenManager extends JFrame {
     public Player getActivePlayer() {
         return activePlayer;
     }
-
+    /**
+     * Checks if the application is in dark mode
+     * @return true if dark mode is enabled, false otherwise
+     */
     public boolean isDarkMode() {
         return playerScreenMenu.isDarkMode;
     }

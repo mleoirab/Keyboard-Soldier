@@ -11,6 +11,10 @@ import controller.GameEngine;
 import controller.SoundManager;
 import models.Zombie;
 
+/* A class representing the main game frame for the player screen. 
+ * @author Fatima Bala, Miracle
+ * @version 1.0
+ */
 public class PlayerScreenFrame extends JFrame {
     private JPanel topPanel; // Panel for the header and title
     private JPanel warZone;
@@ -36,7 +40,7 @@ public class PlayerScreenFrame extends JFrame {
         this.getContentPane().setBackground(Color.BLUE); 
         this.setLayout(new BorderLayout()); 
 
-        // Merged: Logic to add title and header with the Exit button
+        // Logic to add title and header with the Exit button
         this.addToTopPanel(titleLabel);
         this.add(topPanel, BorderLayout.NORTH);
 
@@ -77,7 +81,7 @@ public class PlayerScreenFrame extends JFrame {
         gameOverCheckTimer.start();
     }
 
-    // Merged: Keeps your Exit button and Header layout
+    // Keeps your Exit button and Header layout
     public void addToTopPanel(JLabel titleLabel) {
         topPanel = new JPanel(new BorderLayout());
         topPanel.setBackground(Color.BLUE);
@@ -101,7 +105,7 @@ public class PlayerScreenFrame extends JFrame {
         topPanel.add(rightPanel, BorderLayout.EAST);
     }
 
-    // Merged: Integrated teammate's BackgroundPanel logic
+    // Adds the war zone background and centers the zombie panel
     public JPanel addWarZone(JPanel zombiePanel, int levelNumber) {
         BufferedImage backgroundImage = BackgroundGenerator.getBackgroundForLevel(levelNumber, 1000, 500);
         

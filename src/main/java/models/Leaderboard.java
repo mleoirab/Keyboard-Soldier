@@ -4,6 +4,11 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
+/**
+ * A class for managing and displaying high scores.
+ * @author Cheung Yu Fan
+ * @version 1.0
+ */
 
 public class Leaderboard {
     private List<ScoreObj> highScores;
