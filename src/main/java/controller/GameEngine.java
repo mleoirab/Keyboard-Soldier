@@ -352,6 +352,12 @@ public class GameEngine {
         errorCount = 0;
         totalTyped = 0;
         totalTimeTyping = 0;
+        // Clear active zombies from previous level
+        activeZombies = new Zombie[0];
+        // Reset time remaining based on current level
+        if (currentLevel >= 0 && currentLevel < levelList.length) {
+            timeRemaining = levelList[currentLevel].getLevelTime();
+        }
         isGameOver = false;
         hasStartedTyping = false; // ← reset so timer waits for first keystroke again
     }
