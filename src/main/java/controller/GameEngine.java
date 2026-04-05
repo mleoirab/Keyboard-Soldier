@@ -79,6 +79,7 @@ public class GameEngine {
      */
     public static void stopGame(){
         countdownTimer.stop();
+        SoundManager.stopLoopingSound();
     }
     /** Starts the timer for the WPM calculation
      */
