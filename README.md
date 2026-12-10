@@ -1,6 +1,6 @@
 
 ------------------------------------------------{Descripton}---------------------------------------------------------
-Keyboard soldier is a project created for CS2212, and serves as a typing game to help those who lack proficency with
+Keyboard soldier is a project that serves as a typing game to help those who lack proficency with
 computers to level up their typing abilities. Destroy hordes of zombies by typing the correct words on your keyboard,
 before they reach you and eat your brains!
 
